@@ -117,6 +117,15 @@ class Profile(ImageResizeMixin, SingletonModel):
         return self.full_name
 
     @property
+    def initials(self) -> str:
+        parts = [part for part in self.full_name.split() if part]
+        if not parts:
+            return "H"
+        if len(parts) == 1:
+            return parts[0][:2].upper()
+        return f"{parts[0][0]}{parts[-1][0]}".upper()
+
+    @property
     def years_in_it(self) -> int:
         """Use the earliest experience start when it is earlier than the field."""
         earliest = (
@@ -415,3 +424,20 @@ class SiteSettings(ImageResizeMixin, SingletonModel):
 
     def __str__(self) -> str:
         return "Site settings"
+
+    @property
+    def accent_contrast(self) -> str:
+        """Return a readable foreground color for the configured accent."""
+        value = (self.accent_color or "").strip().lstrip("#")
+        if len(value) != 6:
+            return "#ffffff"
+        try:
+            channels = [int(value[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+        except ValueError:
+            return "#ffffff"
+
+        def linear(channel: float) -> float:
+            return channel / 12.92 if channel <= 0.03928 else ((channel + 0.055) / 1.055) ** 2.4
+
+        luminance = sum(weight * linear(c) for weight, c in zip((0.2126, 0.7152, 0.0722), channels))
+        return "#0b1120" if luminance > 0.42 else "#ffffff"
