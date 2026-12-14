@@ -1,0 +1,161 @@
+/* Print view and @media print rules. */
+
+.cv-toolbar {
+  width: min(100% - 32px, 900px);
+  margin: 24px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cv-document {
+  width: min(100% - 32px, 900px);
+  margin: 24px auto 60px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 40px;
+}
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.cv-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+}
+.cv-role {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.cv-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  flex: none;
+}
+.cv-section {
+  margin-bottom: 22px;
+}
+.cv-section h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+html[lang="fa"] .cv-section h2 {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.cv-summary {
+  margin: 0;
+  white-space: pre-line;
+}
+.cv-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+.cv-skill-group h3 {
+  font-size: 0.9rem;
+  margin: 0 0 2px;
+}
+.cv-skill-group p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.cv-entry {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+.cv-dates {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.cv-company {
+  margin: 2px 0 4px;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.cv-entry p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+.cv-entry ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  font-size: 0.9rem;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  .cv-toolbar {
+    display: none !important;
+  }
+  .cv-document {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--print-bg);
+    color: var(--print-text);
+  }
+  .cv-header {
+    border-color: #cbd5e1;
+  }
+  .cv-role,
+  .cv-company {
+    color: #1d4ed8;
+  }
+  .cv-section h2 {
+    color: #1d4ed8;
+    border-color: #cbd5e1;
+  }
+  .cv-contact,
+  .cv-dates,
+  .cv-skill-group p {
+    color: #374151;
+  }
+  .cv-photo {
+    width: 85px;
+    height: 85px;
+  }
+  .cv-section {
+    margin-bottom: 14px;
+  }
+  .cv-entry {
+    margin-bottom: 10px;
+  }
+}

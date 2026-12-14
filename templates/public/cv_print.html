@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load i18n resume_extras %}
+
+{% block title %}{{ profile.full_name }} — {% translate "Curriculum Vitae" %}{% endblock %}
+{% block meta_description %}{{ summary|truncatewords:40 }}{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}cv-page{% endblock %}
+{% block chrome %}{% endblock %}
+
+{% block content %}
+<div class="cv-toolbar no-print">
+  <a class="btn btn-ghost" href="{% url 'home' %}">
+    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    {% translate "Back to resume" %}
+  </a>
+  <button class="btn btn-primary" type="button" data-print-cv>
+    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-print"/></svg>
+    {% translate "Print / Save as PDF" %}
+  </button>
+</div>
+
+<article class="cv-document" lang="{{ LANG }}" dir="{{ DIR }}">
+  <header class="cv-header">
+    <div class="cv-header-main">
+      <h1>{{ profile.full_name }}</h1>
+      <p class="cv-role">{{ job_title }}</p>
+      <div class="cv-contact">
+        {% if profile.email %}<span class="email" data-no-fa-digits>{{ profile.email }}</span>{% endif %}
+        {% if profile.phone and profile.show_phone %}<span class="ltr" dir="ltr">{{ profile.phone }}</span>{% endif %}
+        {% if location %}<span>{{ location }}</span>{% endif %}
+        {% if profile.github_url %}<span class="url" data-no-fa-digits>{{ profile.github_url }}</span>{% endif %}
+      </div>
+    </div>
+    {% if profile.photo %}
+    <img class="cv-photo" src="{{ profile.photo.url }}" alt="{{ profile.full_name }}" width="512" height="512">
+    {% endif %}
+  </header>
+
+  {% if summary %}
+  <section class="cv-section">
+    <h2>{% translate "Summary" %}</h2>
+    <p class="cv-summary">{{ summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if skill_groups %}
+  <section class="cv-section">
+    <h2>{% translate "Skills" %}</h2>
+    <div class="cv-skills">
+      {% for group in skill_groups %}
+      <div class="cv-skill-group">
+        <h3>{{ group.label }}</h3>
+        <p>{% for skill in group.skills %}{{ skill.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if experiences %}
+  <section class="cv-section">
+    <h2>{% translate "Experience" %}</h2>
+    {% for experience in experiences %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <strong>{% if IS_FA %}{{ experience.obj.role_fa }}{% else %}{{ experience.obj.role_en }}{% endif %}</strong>
+        <span class="cv-dates">
+          {% if experience.obj.start_date %}{{ experience.obj.start_date|fmonth }} — {% endif %}
+          {% if experience.obj.is_current %}{% translate "Present" %}{% elif experience.obj.end_date %}{{ experience.obj.end_date|fmonth }}{% endif %}
+        </span>
+      </div>
+      {% if experience.company %}<p class="cv-company">{{ experience.company }}</p>{% endif %}
+      {% if IS_FA and experience.obj.description_fa %}<p>{{ experience.obj.description_fa }}</p>{% elif not IS_FA and experience.obj.description_en %}<p>{{ experience.obj.description_en }}</p>{% endif %}
+      {% if experience.achievements %}
+      <ul>
+        {% for achievement in experience.achievements %}
+        <li>{% if IS_FA %}{{ achievement.text_fa }}{% else %}{{ achievement.text_en }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if education or certifications %}
+  <section class="cv-section">
+    <h2>{% translate "Education & certifications" %}</h2>
+    {% for item in education %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <strong>{% if IS_FA %}{{ item.degree_fa }}{% else %}{{ item.degree_en }}{% endif %}</strong>
+        <span class="cv-dates">
+          {% if item.start_date %}{{ item.start_date|fmonth }}{% endif %}
+          {% if item.end_date %} — {{ item.end_date|fmonth }}{% endif %}
+        </span>
+      </div>
+      <p class="cv-company">{{ item.institution }}{% if IS_FA and item.field_fa %} · {{ item.field_fa }}{% elif not IS_FA and item.field_en %} · {{ item.field_en }}{% endif %}</p>
+    </div>
+    {% endfor %}
+    {% for item in certifications %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <strong>{{ item.name }}</strong>
+        <span class="cv-dates">{% if item.issue_date %}{{ item.issue_date|fdate }}{% endif %}</span>
+      </div>
+      <p class="cv-company">{{ item.issuer }}{% if item.credential_id %} · {{ item.credential_id }}{% endif %}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if projects %}
+  <section class="cv-section">
+    <h2>{% translate "Projects" %}</h2>
+    {% for project in projects %}
+    <div class="cv-entry">
+      <div class="cv-entry-head">
+        <strong>{% if IS_FA %}{{ project.title_fa }}{% else %}{{ project.title_en }}{% endif %}</strong>
+        <span class="cv-dates">{{ project.get_status_display }}</span>
+      </div>
+      {% if project.tech_stack %}<p class="cv-company">{{ project.tech_stack }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</article>
+
+<script>
+  (function () {
+    var button = document.querySelector('[data-print-cv]');
+    if (button) button.addEventListener('click', function () { window.print(); });
+    if (window.location.search.indexOf('noauto') === -1) {
+      window.addEventListener('load', function () {
+        setTimeout(function () { window.print(); }, 500);
+      });
+    }
+  })();
+</script>
+{% endblock %}
+{% block footer %}{% endblock %}

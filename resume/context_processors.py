@@ -8,7 +8,7 @@ from django.conf import settings
 from django.utils import translation
 from django.utils.translation import gettext as _
 
-from resume.models import SiteSettings
+from resume.models import Profile, SiteSettings
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +66,7 @@ def _js_strings(lang: str) -> dict:
         "sortDescending": _("Sort descending"),
         "all": _("All"),
         "none": _("None"),
+        "blank": _("Blank"),
         "chooseFile": _("Choose a file"),
         "noFile": _("No file selected"),
         "confirmDelete": _("Are you sure you want to delete this item?"),
@@ -125,11 +126,14 @@ def site_context(request):
         lang = "fa"
     try:
         site = SiteSettings.load()
+        profile = Profile.load()
     except Exception as exc:  # database not migrated yet / first boot
         logger.info("Site settings unavailable (%s).", exc)
         site = None
+        profile = None
     return {
         "site": site,
+        "profile": profile,
         "LANG": lang,
         "IS_FA": lang == "fa",
         "DIR": "rtl" if lang == "fa" else "ltr",
