@@ -1,0 +1,1514 @@
+# Persian (fa) translations for django-resume.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 21:00+0330\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: fa <LL@li.org>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: dashboard/auth.py:78 dashboard/auth.py:92
+#, python-format
+msgid "Too many failed attempts. Try again in %(minutes)s minutes."
+msgstr "تلاش‌های ناموفق بیش از حد بود. %(minutes)s دقیقه دیگر دوباره تلاش کنید."
+
+#: dashboard/auth.py:95
+msgid "Sign-in failed. Please check your username and password."
+msgstr "ورود ناموفق بود. نام کاربری و گذرواژه را بررسی کنید."
+
+#: dashboard/auth.py:100
+msgid "Welcome back."
+msgstr "خوش آمدید."
+
+#: dashboard/middleware.py:38
+msgid "You were signed out due to inactivity."
+msgstr "به دلیل بی‌فعالیتی از حساب خود خارج شدید."
+
+#: dashboard/registry.py:75 resume/models.py:187 resume/views.py:177
+#: templates/dashboard/base_dashboard.html:125
+#: templates/dashboard/overview.html:67
+#: templates/partials/navbar_public.html:13 templates/public/cv_print.html:48
+msgid "Skills"
+msgstr "مهارت‌ها"
+
+#: dashboard/registry.py:76 resume/models.py:186
+msgid "Skill"
+msgstr "مهارت"
+
+#: dashboard/registry.py:82 resume/models.py:169
+msgid "Name (English)"
+msgstr "نام (انگلیسی)"
+
+#: dashboard/registry.py:83 resume/models.py:170
+msgid "Name (Persian)"
+msgstr "نام (فارسی)"
+
+#: dashboard/registry.py:84 resume/models.py:172
+msgid "Category"
+msgstr "دسته‌بندی"
+
+#: dashboard/registry.py:85 resume/models.py:175
+msgid "Level"
+msgstr "سطح"
+
+#: dashboard/registry.py:86 dashboard/registry.py:104 dashboard/registry.py:120
+#: dashboard/registry.py:139 dashboard/registry.py:157
+#: dashboard/registry.py:174 dashboard/registry.py:191
+#: dashboard/registry.py:207 resume/models.py:180 resume/models.py:204
+#: resume/models.py:221 resume/models.py:261 resume/models.py:298
+#: resume/models.py:318 resume/models.py:339 resume/models.py:364
+msgid "Order"
+msgstr "ترتیب"
+
+#: dashboard/registry.py:92 dashboard/registry.py:93 dashboard/registry.py:117
+#: resume/models.py:208 resume/models.py:209
+#: templates/dashboard/base_dashboard.html:128
+#: templates/dashboard/overview.html:68
+#: templates/partials/navbar_public.html:14 templates/public/cv_print.html:62
+#: templates/public/index.html:186
+msgid "Experience"
+msgstr "سابقه کاری"
+
+#: dashboard/registry.py:99 resume/models.py:194
+msgid "Company"
+msgstr "شرکت"
+
+#: dashboard/registry.py:100 resume/models.py:195
+msgid "Role (English)"
+msgstr "نقش (انگلیسی)"
+
+#: dashboard/registry.py:101 dashboard/registry.py:137
+#: dashboard/registry.py:155 resume/models.py:197 resume/models.py:259
+#: resume/models.py:294
+msgid "Start date"
+msgstr "تاریخ شروع"
+
+#: dashboard/registry.py:102 dashboard/registry.py:138
+#: dashboard/registry.py:156 resume/models.py:198 resume/models.py:260
+#: resume/models.py:295
+msgid "End date"
+msgstr "تاریخ پایان"
+
+#: dashboard/registry.py:103
+msgid "Current"
+msgstr "کنونی"
+
+#: dashboard/registry.py:110 dashboard/views.py:115 resume/models.py:226
+#: templates/dashboard/base_dashboard.html:131
+msgid "Achievements"
+msgstr "دستاوردها"
+
+#: dashboard/registry.py:111 resume/models.py:225
+msgid "Achievement"
+msgstr "دستاورد"
+
+#: dashboard/registry.py:118 resume/models.py:219
+msgid "Achievement (English)"
+msgstr "دستاورد (انگلیسی)"
+
+#: dashboard/registry.py:119 resume/models.py:220
+msgid "Achievement (Persian)"
+msgstr "دستاورد (فارسی)"
+
+#: dashboard/registry.py:126 resume/models.py:266 resume/views.py:171
+#: templates/dashboard/base_dashboard.html:134
+#: templates/dashboard/overview.html:69
+#: templates/partials/navbar_public.html:15 templates/public/cv_print.html:115
+msgid "Projects"
+msgstr "پروژه‌ها"
+
+#: dashboard/registry.py:127 resume/models.py:265
+msgid "Project"
+msgstr "پروژه"
+
+#: dashboard/registry.py:133 resume/models.py:239
+msgid "Title (English)"
+msgstr "عنوان (انگلیسی)"
+
+#: dashboard/registry.py:134 resume/models.py:240
+msgid "Title (Persian)"
+msgstr "عنوان (فارسی)"
+
+#: dashboard/registry.py:135 resume/models.py:243
+#: templates/dashboard/message_detail.html:49
+msgid "Status"
+msgstr "وضعیت"
+
+#: dashboard/registry.py:136 resume/models.py:258
+msgid "Featured"
+msgstr "ویژه"
+
+#: dashboard/registry.py:145 dashboard/registry.py:146 resume/models.py:302
+#: resume/models.py:303 templates/dashboard/base_dashboard.html:137
+#: templates/partials/navbar_public.html:16
+msgid "Education"
+msgstr "تحصیلات"
+
+#: dashboard/registry.py:152 resume/models.py:289
+msgid "Degree (English)"
+msgstr "مدرک (انگلیسی)"
+
+#: dashboard/registry.py:153 resume/models.py:290
+msgid "Degree (Persian)"
+msgstr "مدرک (فارسی)"
+
+#: dashboard/registry.py:154 resume/models.py:293
+msgid "Institution"
+msgstr "مؤسسه"
+
+#: dashboard/registry.py:163 dashboard/views.py:100 resume/models.py:323
+#: templates/dashboard/base_dashboard.html:140
+#: templates/dashboard/overview.html:70
+msgid "Certifications"
+msgstr "گواهینامه‌ها"
+
+#: dashboard/registry.py:164 resume/models.py:322
+msgid "Certification"
+msgstr "گواهینامه"
+
+#: dashboard/registry.py:170 dashboard/registry.py:224 resume/models.py:312
+#: resume/models.py:376
+msgid "Name"
+msgstr "نام"
+
+#: dashboard/registry.py:171 resume/models.py:313
+msgid "Issuer"
+msgstr "صادرکننده"
+
+#: dashboard/registry.py:172 resume/models.py:314
+msgid "Issue date"
+msgstr "تاریخ صدور"
+
+#: dashboard/registry.py:173 resume/models.py:315
+#: templates/public/index.html:303
+msgid "Credential ID"
+msgstr "شناسه گواهینامه"
+
+#: dashboard/registry.py:180 dashboard/views.py:106 resume/models.py:344
+#: templates/dashboard/base_dashboard.html:143
+msgid "Testimonials"
+msgstr "توصیه‌نامه‌ها"
+
+#: dashboard/registry.py:181 resume/models.py:343
+msgid "Testimonial"
+msgstr "توصیه‌نامه"
+
+#: dashboard/registry.py:187 resume/models.py:332
+msgid "Author"
+msgstr "نویسنده"
+
+#: dashboard/registry.py:188 resume/models.py:333
+msgid "Role and company"
+msgstr "نقش و شرکت"
+
+#: dashboard/registry.py:189 resume/models.py:336
+msgid "Date"
+msgstr "تاریخ"
+
+#: dashboard/registry.py:190 resume/models.py:338
+msgid "Published"
+msgstr "منتشرشده"
+
+#: dashboard/registry.py:197 resume/models.py:369
+#: templates/dashboard/base_dashboard.html:146
+msgid "Social links"
+msgstr "شبکه‌های اجتماعی"
+
+#: dashboard/registry.py:198 resume/models.py:368
+msgid "Social link"
+msgstr "شبکه اجتماعی"
+
+#: dashboard/registry.py:204 resume/models.py:359
+msgid "Platform"
+msgstr "پلتفرم"
+
+#: dashboard/registry.py:205 resume/models.py:360
+msgid "URL"
+msgstr "نشانی"
+
+#: dashboard/registry.py:206 resume/models.py:362
+msgid "Icon"
+msgstr "نماد"
+
+#: dashboard/registry.py:213 resume/models.py:387
+#: templates/dashboard/base_dashboard.html:151
+#: templates/dashboard/overview.html:71
+msgid "Messages"
+msgstr "پیام‌ها"
+
+#: dashboard/registry.py:214 resume/forms.py:37 resume/models.py:379
+#: resume/models.py:386
+msgid "Message"
+msgstr "پیام"
+
+#: dashboard/registry.py:223 resume/forms.py:36 resume/models.py:378
+msgid "Subject"
+msgstr "موضوع"
+
+#: dashboard/registry.py:225 dashboard/views.py:77 resume/models.py:72
+#: resume/models.py:355 resume/models.py:377
+#: templates/dashboard/message_detail.html:35 templates/public/index.html:122
+msgid "Email"
+msgstr "ایمیل"
+
+#: dashboard/registry.py:226 resume/models.py:380
+#: templates/dashboard/message_detail.html:39
+msgid "Received"
+msgstr "دریافت"
+
+#: dashboard/registry.py:227
+msgid "Time of day"
+msgstr "زمان روز"
+
+#: dashboard/registry.py:228 resume/models.py:382
+#: templates/dashboard/message_detail.html:51
+msgid "Read"
+msgstr "خوانده‌شده"
+
+#: dashboard/views.py:73 resume/models.py:147
+msgid "Profile photo"
+msgstr "عکس پروفایل"
+
+#: dashboard/views.py:73
+msgid "EDIT: upload a professional photo."
+msgstr "ویرایش: یک عکس حرفه‌ای بارگذاری کنید."
+
+#: dashboard/views.py:75 resume/models.py:62
+msgid "Full name"
+msgstr "نام کامل"
+
+#: dashboard/views.py:75
+msgid "EDIT: add the full display name employers should see."
+msgstr ""
+"ویرایش: نام و نام خانوادگی کامل را که کارفرمایان باید ببینند اضافه کنید."
+
+#: dashboard/views.py:77
+msgid "EDIT: add the email address employers should use."
+msgstr "ویرایش: نشانی ایمیلی را که کارفرمایان باید استفاده کنند اضافه کنید."
+
+#: dashboard/views.py:79 resume/models.py:73 templates/public/index.html:128
+msgid "Phone"
+msgstr "تلفن"
+
+#: dashboard/views.py:79
+msgid "EDIT: add a phone number and enable its visibility."
+msgstr "ویرایش: شماره تلفن را اضافه کرده و نمایش آن را فعال کنید."
+
+#: dashboard/views.py:81 resume/models.py:354
+msgid "Telegram"
+msgstr "تلگرام"
+
+#: dashboard/views.py:81
+msgid "EDIT: add a Telegram profile URL."
+msgstr "ویرایش: نشانی پروفایل تلگرام را اضافه کنید."
+
+#: dashboard/views.py:83 resume/models.py:353
+msgid "LinkedIn"
+msgstr "لینکدین"
+
+#: dashboard/views.py:83
+msgid "EDIT: add a LinkedIn profile URL."
+msgstr "ویرایش: نشانی پروفایل لینکدین را اضافه کنید."
+
+#: dashboard/views.py:85 templates/public/index.html:116
+msgid "Location"
+msgstr "موقعیت مکانی"
+
+#: dashboard/views.py:85
+msgid "EDIT: add your city/country."
+msgstr "ویرایش: شهر/کشور خود را اضافه کنید."
+
+#: dashboard/views.py:87
+msgid "Tagline"
+msgstr "شعار"
+
+#: dashboard/views.py:87
+msgid "EDIT: add a one-line personal tagline."
+msgstr "ویرایش: یک شعار یک‌خطی شخصی اضافه کنید."
+
+#: dashboard/views.py:89
+msgid "CV file"
+msgstr "فایل رزومه"
+
+#: dashboard/views.py:89
+msgid "EDIT: upload a PDF CV (the print view is used until then)."
+msgstr ""
+"ویرایش: یک رزومه PDF بارگذاری کنید (تا آن زمان از نمای چاپ استفاده "
+"می‌شود).ویرایش: یک رزومه PDF بارگذاری کنید (تا آن زمان از نمای چاپ استفاده "
+"می‌شود)."
+
+#: dashboard/views.py:92
+msgid "Experience dates"
+msgstr "تاریخ‌های سابقه کاری"
+
+#: dashboard/views.py:93
+msgid "EDIT: year — add start/end dates for each experience."
+msgstr "ویرایش: سال — برای هر سابقه، تاریخ شروع/پایان را اضافه کنید."
+
+#: dashboard/views.py:97
+msgid "Education years"
+msgstr "سال‌های تحصیل"
+
+#: dashboard/views.py:97
+msgid "EDIT: start–end — add the study years."
+msgstr "ویرایش: شروع–پایان — سال‌های تحصیل را اضافه کنید."
+
+#: dashboard/views.py:101
+msgid "EDIT: add certifications such as MTCNA, AZ-800, RHCSA."
+msgstr "ویرایش: گواهینامه‌هایی مانند MTCNA، AZ-800، RHCSA اضافه کنید."
+
+#: dashboard/views.py:107
+msgid "EDIT: add references from colleagues or clients."
+msgstr "ویرایش: توصیه‌نامه‌هایی از همکاران یا مشتریان اضافه کنید."
+
+#: dashboard/views.py:112
+msgid "Employer name"
+msgstr "نام کارفرما"
+
+#: dashboard/views.py:116
+msgid "EDIT: add quantified achievements for this experience."
+msgstr "ویرایش: دستاوردهای قابل اندازه‌گیری برای این سابقه اضافه کنید."
+
+#: dashboard/views.py:124
+msgid "Project details"
+msgstr "جزئیات پروژه"
+
+#: dashboard/views.py:143 templates/dashboard/base_dashboard.html:118
+#: templates/dashboard/overview.html:4 templates/dashboard/overview.html:9
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: dashboard/views.py:173
+msgid "Yes"
+msgstr "بله"
+
+#: dashboard/views.py:173
+msgid "No"
+msgstr "خیر"
+
+#: dashboard/views.py:255
+msgid "Filter, sort and manage every record."
+msgstr "هر رکورد را فیلتر، مرتب و مدیریت کنید."
+
+#: dashboard/views.py:288
+msgid "Record created."
+msgstr "رکورد ایجاد شد."
+
+#: dashboard/views.py:293
+#, python-format
+msgid "Add %(name)s"
+msgstr "افزودن %(name)s"
+
+#: dashboard/views.py:309
+msgid "Changes saved."
+msgstr "تغییرات ذخیره شد."
+
+#: dashboard/views.py:314
+#, python-format
+msgid "Edit %(name)s"
+msgstr "ویرایش %(name)s"
+
+#: dashboard/views.py:329
+msgid "Record deleted."
+msgstr "رکورد حذف شد."
+
+#: dashboard/views.py:344
+msgid "Profile updated."
+msgstr "پروفایل به‌روزرسانی شد."
+
+#: dashboard/views.py:346 resume/models.py:113 resume/models.py:114
+#: templates/dashboard/base_dashboard.html:93
+#: templates/dashboard/base_dashboard.html:121 templates/public/index.html:107
+msgid "Profile"
+msgstr "پروفایل"
+
+#: dashboard/views.py:357
+msgid "Site settings updated."
+msgstr "تنظیمات سایت به‌روزرسانی شد."
+
+#: dashboard/views.py:359 resume/models.py:422 resume/models.py:423
+#: templates/dashboard/base_dashboard.html:155
+#: templates/dashboard/overview.html:72
+msgid "Site settings"
+msgstr "تنظیمات سایت"
+
+#: dashboard/views.py:388
+msgid "Marked as read."
+msgstr "به‌عنوان خوانده‌شده علامت زده شد."
+
+#: dashboard/views.py:388
+msgid "Marked as unread."
+msgstr "به‌عنوان خوانده‌نشده علامت زده شد."
+
+#: dashboard/views.py:410 templates/dashboard/base_dashboard.html:97
+#: templates/dashboard/base_dashboard.html:158
+#: templates/dashboard/security.html:4 templates/dashboard/security.html:9
+msgid "Security"
+msgstr "امنیت"
+
+#: dashboard/views.py:418
+msgid "Password changed successfully."
+msgstr "گذرواژه با موفقیت تغییر کرد."
+
+#: dashboard/widgets.py:22 resume/context_processors.py:26
+msgid "Select date"
+msgstr "انتخاب تاریخ"
+
+#: dashboard/widgets.py:23 resume/context_processors.py:27
+msgid "Select time"
+msgstr "انتخاب زمان"
+
+#: dashboard/widgets.py:24
+msgid "Select date and time"
+msgstr "انتخاب تاریخ و زمان"
+
+#: resume/context_processors.py:21
+msgid "Today"
+msgstr "امروز"
+
+#: resume/context_processors.py:22
+msgid "Clear"
+msgstr "پاک کردن"
+
+#: resume/context_processors.py:23 templates/dashboard/form.html:78
+#: templates/dashboard/form.html:80
+msgid "Cancel"
+msgstr "انصراف"
+
+#: resume/context_processors.py:24
+msgid "OK"
+msgstr "تأیید"
+
+#: resume/context_processors.py:25
+msgid "Close"
+msgstr "بستن"
+
+#: resume/context_processors.py:28
+msgid "Previous month"
+msgstr "ماه قبل"
+
+#: resume/context_processors.py:29
+msgid "Next month"
+msgstr "ماه بعد"
+
+#: resume/context_processors.py:30
+msgid "Hours"
+msgstr "ساعت"
+
+#: resume/context_processors.py:31
+msgid "Minutes"
+msgstr "دقیقه"
+
+#: resume/context_processors.py:32
+msgid "Seconds"
+msgstr "ثانیه"
+
+#: resume/context_processors.py:33
+msgid "Invalid date or time"
+msgstr "تاریخ یا زمان نامعتبر است"
+
+#: resume/context_processors.py:34 templates/dashboard/list.html:60
+msgid "Filter"
+msgstr "فیلتر"
+
+#: resume/context_processors.py:35
+msgid "Contains"
+msgstr "شامل"
+
+#: resume/context_processors.py:36
+msgid "Equals"
+msgstr "برابر"
+
+#: resume/context_processors.py:37
+msgid "Starts with"
+msgstr "شروع با"
+
+#: resume/context_processors.py:38
+msgid "Not equal"
+msgstr "نابرابر"
+
+#: resume/context_processors.py:39
+msgid "Greater than"
+msgstr "بزرگ‌تر از"
+
+#: resume/context_processors.py:40
+msgid "Less than"
+msgstr "کوچک‌تر از"
+
+#: resume/context_processors.py:41
+msgid "Between"
+msgstr "بین"
+
+#: resume/context_processors.py:42 templates/dashboard/message_detail.html:31
+msgid "From"
+msgstr "از"
+
+#: resume/context_processors.py:43
+msgid "To"
+msgstr "تا"
+
+#: resume/context_processors.py:44
+msgid "Select all"
+msgstr "انتخاب همه"
+
+#: resume/context_processors.py:45
+msgid "Search values"
+msgstr "جستجوی مقادیر"
+
+#: resume/context_processors.py:46
+msgid "Apply"
+msgstr "اعمال"
+
+#: resume/context_processors.py:47
+msgid "Active filters"
+msgstr "فیلترهای فعال"
+
+#: resume/context_processors.py:48 templates/dashboard/list.html:39
+msgid "Clear all filters"
+msgstr "پاک کردن همه فیلترها"
+
+#: resume/context_processors.py:49
+msgid "Clear this filter"
+msgstr "پاک کردن این فیلتر"
+
+#: resume/context_processors.py:50
+#, python-brace-format
+msgid "{shown} of {total} rows"
+msgstr "{shown} از {total} ردیف"
+
+#: resume/context_processors.py:51
+msgid "No matching rows"
+msgstr "ردیفی با این فیلترها یافت نشد"
+
+#: resume/context_processors.py:52
+msgid "No data yet"
+msgstr "هنوز داده‌ای نیست"
+
+#: resume/context_processors.py:53
+msgid "Page"
+msgstr "صفحه"
+
+#: resume/context_processors.py:54
+msgid "of"
+msgstr "از"
+
+#: resume/context_processors.py:55
+msgid "Previous"
+msgstr "قبلی"
+
+#: resume/context_processors.py:56
+msgid "Next"
+msgstr "بعدی"
+
+#: resume/context_processors.py:57
+msgid "More"
+msgstr "بیشتر"
+
+#: resume/context_processors.py:58
+msgid "You will be signed out due to inactivity."
+msgstr "به دلیل بی‌فعالیتی از حساب خارج می‌شوید."
+
+#: resume/context_processors.py:59
+#, python-brace-format
+msgid "Signing out in {seconds} seconds."
+msgstr "خروج در {seconds} ثانیه."
+
+#: resume/context_processors.py:60
+msgid "Sign out now"
+msgstr "همین حالا خارج شو"
+
+#: resume/context_processors.py:61
+msgid "Stay signed in"
+msgstr "در حساب بمان"
+
+#: resume/context_processors.py:62
+msgid "Time left"
+msgstr "زمان باقی‌مانده"
+
+#: resume/context_processors.py:63
+msgid "Copy"
+msgstr "کپی"
+
+#: resume/context_processors.py:64
+msgid "Copied"
+msgstr "کپی شد"
+
+#: resume/context_processors.py:65
+msgid "Sort ascending"
+msgstr "مرتب‌سازی صعودی"
+
+#: resume/context_processors.py:66
+msgid "Sort descending"
+msgstr "مرتب‌سازی نزولی"
+
+#: resume/context_processors.py:67
+msgid "All"
+msgstr "همه"
+
+#: resume/context_processors.py:68
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#: resume/context_processors.py:69
+msgid "Blank"
+msgstr "خالی"
+
+#: resume/context_processors.py:70
+msgid "Choose a file"
+msgstr "انتخاب فایل"
+
+#: resume/context_processors.py:71
+msgid "No file selected"
+msgstr "فایلی انتخاب نشده"
+
+#: resume/context_processors.py:72
+msgid "Are you sure you want to delete this item?"
+msgstr "آیا از حذف این مورد مطمئن هستید؟"
+
+#: resume/context_processors.py:74
+msgid "Saturday"
+msgstr "شنبه"
+
+#: resume/context_processors.py:75
+msgid "Sunday"
+msgstr "یکشنبه"
+
+#: resume/context_processors.py:76
+msgid "Monday"
+msgstr "دوشنبه"
+
+#: resume/context_processors.py:77
+msgid "Tuesday"
+msgstr "سه‌شنبه"
+
+#: resume/context_processors.py:78
+msgid "Wednesday"
+msgstr "چهارشنبه"
+
+#: resume/context_processors.py:79
+msgid "Thursday"
+msgstr "پنجشنبه"
+
+#: resume/context_processors.py:80
+msgid "Friday"
+msgstr "جمعه"
+
+#: resume/context_processors.py:83
+msgid "Sat"
+msgstr "شنبه"
+
+#: resume/context_processors.py:84
+msgid "Sun"
+msgstr "یکشنبه"
+
+#: resume/context_processors.py:85
+msgid "Mon"
+msgstr "دوشنبه"
+
+#: resume/context_processors.py:86
+msgid "Tue"
+msgstr "سه‌شنبه"
+
+#: resume/context_processors.py:87
+msgid "Wed"
+msgstr "چهارشنبه"
+
+#: resume/context_processors.py:88
+msgid "Thu"
+msgstr "پنجشنبه"
+
+#: resume/context_processors.py:89
+msgid "Fri"
+msgstr "جمعه"
+
+#: resume/forms.py:34 resume/forms.py:49
+msgid "Your name"
+msgstr "نام شما"
+
+#: resume/forms.py:35
+msgid "Your email"
+msgstr "ایمیل شما"
+
+#: resume/forms.py:50
+msgid "name@example.com"
+msgstr "name@example.com"
+
+#: resume/forms.py:51
+msgid "What is this about?"
+msgstr "موضوع چیست؟"
+
+#: resume/forms.py:52
+msgid "Write your message here…"
+msgstr "پیام خود را اینجا بنویسید…"
+
+#: resume/forms.py:61
+msgid "Please write at least 10 characters."
+msgstr "لطفاً حداقل ۱۰ کاراکتر بنویسید."
+
+#: resume/models.py:61
+msgid "Photo"
+msgstr "عکس"
+
+#: resume/models.py:63
+msgid "Job title (English)"
+msgstr "عنوان شغلی (انگلیسی)"
+
+#: resume/models.py:64
+msgid "Job title (Persian)"
+msgstr "عنوان شغلی (فارسی)"
+
+#: resume/models.py:65
+msgid "Tagline (English)"
+msgstr "شعار (انگلیسی)"
+
+#: resume/models.py:66
+msgid "Tagline (Persian)"
+msgstr "شعار (فارسی)"
+
+#: resume/models.py:67 resume/models.py:245
+msgid "Summary (English)"
+msgstr "خلاصه (انگلیسی)"
+
+#: resume/models.py:68 resume/models.py:246
+msgid "Summary (Persian)"
+msgstr "خلاصه (فارسی)"
+
+#: resume/models.py:70 resume/models.py:199
+msgid "Location (English)"
+msgstr "موقعیت مکانی (انگلیسی)"
+
+#: resume/models.py:71 resume/models.py:200
+msgid "Location (Persian)"
+msgstr "موقعیت مکانی (فارسی)"
+
+#: resume/models.py:74
+msgid "Show phone number"
+msgstr "نمایش شماره تلفن"
+
+#: resume/models.py:76
+msgid "Telegram URL"
+msgstr "نشانی تلگرام"
+
+#: resume/models.py:77
+msgid "GitHub URL"
+msgstr "نشانی گیت‌هاب"
+
+#: resume/models.py:78
+msgid "LinkedIn URL"
+msgstr "نشانی لینکدین"
+
+#: resume/models.py:79
+msgid "Website URL"
+msgstr "نشانی وب‌سایت"
+
+#: resume/models.py:81
+msgid "Open to work badge"
+msgstr "نشان آماده به کار"
+
+#: resume/models.py:82 templates/public/index.html:52
+msgid "Available from"
+msgstr "آماده از تاریخ"
+
+#: resume/models.py:83
+msgid "Open to remote work"
+msgstr "آماده کار دورکاری"
+
+#: resume/models.py:84 templates/public/index.html:44
+msgid "Willing to relocate"
+msgstr "تمایل به جابه‌جایی"
+
+#: resume/models.py:87 resume/views.py:165
+msgid "Years in IT"
+msgstr "سال‌های فعالیت در IT"
+
+#: resume/models.py:90
+msgid "Used for the headline 'years in IT' statistic."
+msgstr "برای آمار سرصفحه «سال‌های فعالیت در IT» استفاده می‌شود."
+
+#: resume/models.py:93
+msgid "Insurance record (years)"
+msgstr "سابقه بیمه (سال)"
+
+#: resume/models.py:96
+msgid "Private by default; shown only when the toggle is on."
+msgstr "به‌طور پیش‌فرض خصوصی است؛ فقط با روشن بودن گزینه نمایش داده می‌شود."
+
+#: resume/models.py:98
+msgid "Show insurance record"
+msgstr "نمایش سابقه بیمه"
+
+#: resume/models.py:100
+msgid "Contact hours from"
+msgstr "ساعات تماس از"
+
+#: resume/models.py:101
+msgid "Contact hours to"
+msgstr "ساعات تماس تا"
+
+#: resume/models.py:103
+msgid "CV (PDF)"
+msgstr "رزومه (PDF)"
+
+#: resume/models.py:105
+msgid "Show skills section"
+msgstr "نمایش بخش مهارت‌ها"
+
+#: resume/models.py:106
+msgid "Show experience section"
+msgstr "نمایش بخش سابقه کاری"
+
+#: resume/models.py:107
+msgid "Show projects section"
+msgstr "نمایش بخش پروژه‌ها"
+
+#: resume/models.py:108
+msgid "Show testimonials section"
+msgstr "نمایش بخش توصیه‌نامه‌ها"
+
+#: resume/models.py:110
+msgid "Updated at"
+msgstr "آخرین به‌روزرسانی"
+
+#: resume/models.py:148
+msgid "Professional summary"
+msgstr "خلاصه حرفه‌ای"
+
+#: resume/models.py:149
+msgid "At least three skills"
+msgstr "حداقل سه مهارت"
+
+#: resume/models.py:150
+msgid "Experience with achievements"
+msgstr "سابقه کاری همراه با دستاورد"
+
+#: resume/models.py:151
+msgid "At least one project"
+msgstr "حداقل یک پروژه"
+
+#: resume/models.py:152
+msgid "GitHub link"
+msgstr "پیوند گیت‌هاب"
+
+#: resume/models.py:153
+msgid "Email or phone"
+msgstr "ایمیل یا تلفن"
+
+#: resume/models.py:162
+msgid "Infrastructure"
+msgstr "زیرساخت"
+
+#: resume/models.py:163
+msgid "Backend"
+msgstr "بک‌اند"
+
+#: resume/models.py:164
+msgid "Networking"
+msgstr "شبکه"
+
+#: resume/models.py:165
+msgid "AI"
+msgstr "هوش مصنوعی"
+
+#: resume/models.py:166
+msgid "Automation"
+msgstr "اتوماسیون"
+
+#: resume/models.py:167
+msgid "Tools"
+msgstr "ابزارها"
+
+#: resume/models.py:178
+msgid "1 (basic) to 5 (expert)"
+msgstr "۱ (مقدماتی) تا ۵ (حرفه‌ای)"
+
+#: resume/models.py:181
+msgid "Note (English)"
+msgstr "یادداشت (انگلیسی)"
+
+#: resume/models.py:182
+msgid "Note (Persian)"
+msgstr "یادداشت (فارسی)"
+
+#: resume/models.py:196
+msgid "Role (Persian)"
+msgstr "نقش (فارسی)"
+
+#: resume/models.py:201 resume/models.py:247 resume/models.py:296
+msgid "Description (English)"
+msgstr "توضیحات (انگلیسی)"
+
+#: resume/models.py:202 resume/models.py:248 resume/models.py:297
+msgid "Description (Persian)"
+msgstr "توضیحات (فارسی)"
+
+#: resume/models.py:203
+msgid "Current role"
+msgstr "نقش کنونی"
+
+#: resume/models.py:234
+msgid "In progress"
+msgstr "در حال انجام"
+
+#: resume/models.py:235
+msgid "Completed"
+msgstr "تکمیل‌شده"
+
+#: resume/models.py:241
+msgid "Slug"
+msgstr "شناسه"
+
+#: resume/models.py:250
+msgid "Tech stack"
+msgstr "فناوری‌ها"
+
+#: resume/models.py:253
+msgid "Comma-separated tags, for example: Django, Python, RAG"
+msgstr "برچسب‌ها با کاما جدا شوند، برای مثال: Django، Python، RAG"
+
+#: resume/models.py:255 resume/models.py:317
+msgid "Image"
+msgstr "تصویر"
+
+#: resume/models.py:256
+msgid "Repository URL"
+msgstr "نشانی مخزن"
+
+#: resume/models.py:257
+msgid "Live URL"
+msgstr "نشانی نسخه زنده"
+
+#: resume/models.py:291
+msgid "Field (English)"
+msgstr "رشته (انگلیسی)"
+
+#: resume/models.py:292
+msgid "Field (Persian)"
+msgstr "رشته (فارسی)"
+
+#: resume/models.py:316
+msgid "Verification URL"
+msgstr "نشانی اعتبارسنجی"
+
+#: resume/models.py:334
+msgid "Quote (English)"
+msgstr "نقل‌قول (انگلیسی)"
+
+#: resume/models.py:335
+msgid "Quote (Persian)"
+msgstr "نقل‌قول (فارسی)"
+
+#: resume/models.py:337
+msgid "Avatar"
+msgstr "تصویر نمایه"
+
+#: resume/models.py:352
+msgid "GitHub"
+msgstr "گیت‌هاب"
+
+#: resume/models.py:356
+msgid "Website"
+msgstr "وب‌سایت"
+
+#: resume/models.py:381 templates/dashboard/message_detail.html:44
+msgid "IP address"
+msgstr "نشانی IP"
+
+#: resume/models.py:396
+msgid "Site name (English)"
+msgstr "نام سایت (انگلیسی)"
+
+#: resume/models.py:397
+msgid "Site name (Persian)"
+msgstr "نام سایت (فارسی)"
+
+#: resume/models.py:399
+msgid "Meta description (English)"
+msgstr "توضیحات متا (انگلیسی)"
+
+#: resume/models.py:402
+msgid "Meta description (Persian)"
+msgstr "توضیحات متا (فارسی)"
+
+#: resume/models.py:404
+msgid "Social share image"
+msgstr "تصویر اشتراک‌گذاری"
+
+#: resume/models.py:405
+msgid "Footer note (English)"
+msgstr "یادداشت پاورقی (انگلیسی)"
+
+#: resume/models.py:406
+msgid "Footer note (Persian)"
+msgstr "یادداشت پاورقی (فارسی)"
+
+#: resume/models.py:408
+msgid "Accent color"
+msgstr "رنگ تأکیدی"
+
+#: resume/models.py:411
+msgid "Hex color, for example #2563eb"
+msgstr "رنگ هگز، برای مثال #2563eb"
+
+#: resume/models.py:414
+msgid "Default language"
+msgstr "زبان پیش‌فرض"
+
+#: resume/models.py:416
+msgid "Automatic (IP based)"
+msgstr "خودکار (بر اساس IP)"
+
+#: resume/models.py:416
+msgid "Persian"
+msgstr "فارسی"
+
+#: resume/models.py:416
+msgid "English"
+msgstr "انگلیسی"
+
+#: resume/models.py:419
+msgid "Contact email"
+msgstr "ایمیل تماس"
+
+#: resume/views.py:186
+msgid "Years of insurance record"
+msgstr "سال‌های سابقه بیمه"
+
+#: resume/views.py:220
+msgid "Thank you! Your message has been delivered."
+msgstr "سپاسگزارم! پیام شما ارسال شد."
+
+#: resume/views.py:222
+msgid "Please correct the errors below and try again."
+msgstr "لطفاً خطاهای زیر را اصلاح کنید و دوباره تلاش کنید."
+
+#: templates/base.html:43 templates/dashboard/base_dashboard.html:39
+msgid "Skip to content"
+msgstr "پرش به محتوا"
+
+#: templates/base.html:58
+msgid "Built offline-first with Django."
+msgstr "ساخته‌شده به‌صورت آفلاین با جنگو."
+
+#: templates/base.html:69 templates/dashboard/base_dashboard.html:186
+msgid "Dismiss"
+msgstr "بستن"
+
+#: templates/dashboard/base_dashboard.html:7
+#: templates/dashboard/base_dashboard.html:53 templates/dashboard/form.html:4
+#: templates/dashboard/list.html:4 templates/dashboard/message_detail.html:4
+#: templates/dashboard/overview.html:4 templates/dashboard/security.html:4
+#: templates/registration/login.html:36
+msgid "Owner dashboard"
+msgstr "داشبورد مدیر"
+
+#: templates/dashboard/base_dashboard.html:48
+#: templates/partials/navbar_public.html:8
+msgid "Menu"
+msgstr "منو"
+
+#: templates/dashboard/base_dashboard.html:58
+msgid "View site"
+msgstr "مشاهده سایت"
+
+#: templates/dashboard/base_dashboard.html:61
+#: templates/partials/navbar_public.html:21
+#: templates/registration/login.html:14
+msgid "Language"
+msgstr "زبان"
+
+#: templates/dashboard/base_dashboard.html:75
+#: templates/partials/navbar_public.html:35
+#: templates/registration/login.html:28
+msgid "Toggle dark mode"
+msgstr "تغییر حالت تاریک"
+
+#: templates/dashboard/base_dashboard.html:80
+msgid "Account menu"
+msgstr "منوی حساب"
+
+#: templates/dashboard/base_dashboard.html:88
+msgid "Signed in"
+msgstr "واردشده"
+
+#: templates/dashboard/base_dashboard.html:104
+msgid "Sign out"
+msgstr "خروج"
+
+#: templates/dashboard/base_dashboard.html:115
+msgid "Dashboard navigation"
+msgstr "ناوبری داشبورد"
+
+#: templates/dashboard/base_dashboard.html:123
+msgid "Content"
+msgstr "محتوا"
+
+#: templates/dashboard/base_dashboard.html:148
+msgid "Inbox & settings"
+msgstr "صندوق پیام و تنظیمات"
+
+#: templates/dashboard/base_dashboard.html:164
+#: templates/dashboard/overview.html:27
+msgid "Profile completeness"
+msgstr "کامل بودن پروفایل"
+
+#: templates/dashboard/base_dashboard.html:170
+msgid "Complete your profile"
+msgstr "پروفایل خود را کامل کنید"
+
+#: templates/dashboard/form.html:16
+msgid "Back to list"
+msgstr "بازگشت به فهرست"
+
+#: templates/dashboard/form.html:21
+msgid "Back to overview"
+msgstr "بازگشت به نمای کلی"
+
+#: templates/dashboard/form.html:75
+msgid "Save changes"
+msgstr "ذخیره تغییرات"
+
+#: templates/dashboard/list.html:16
+msgid "Add new"
+msgstr "افزودن مورد جدید"
+
+#: templates/dashboard/list.html:25
+msgid "Showing achievements for one experience."
+msgstr "نمایش دستاوردهای یک سابقه کاری."
+
+#: templates/dashboard/list.html:26
+msgid "Clear filter"
+msgstr "پاک کردن فیلتر"
+
+#: templates/dashboard/list.html:68
+msgid "Actions"
+msgstr "عملیات"
+
+#: templates/dashboard/list.html:85
+msgid "View"
+msgstr "مشاهده"
+
+#: templates/dashboard/list.html:93 templates/dashboard/message_detail.html:62
+msgid "Mark as read"
+msgstr "علامت‌گذاری به‌عنوان خوانده‌شده"
+
+#: templates/dashboard/list.html:93 templates/dashboard/message_detail.html:62
+msgid "Mark as unread"
+msgstr "علامت‌گذاری به‌عنوان خوانده‌نشده"
+
+#: templates/dashboard/list.html:98
+msgid "Edit"
+msgstr "ویرایش"
+
+#: templates/dashboard/list.html:102
+msgid "Are you sure you want to delete this record?"
+msgstr "آیا از حذف این رکورد مطمئن هستید؟"
+
+#: templates/dashboard/list.html:104 templates/dashboard/message_detail.html:69
+msgid "Delete"
+msgstr "حذف"
+
+#: templates/dashboard/list.html:113
+msgid "No records yet. Add the first one."
+msgstr "هنوز رکوردی نیست. اولین مورد را اضافه کنید."
+
+#: templates/dashboard/list.html:119
+msgid "No rows match the active filters."
+msgstr "هیچ ردیفی با فیلترهای فعال مطابقت ندارد."
+
+#: templates/dashboard/list.html:127
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+#: templates/dashboard/message_detail.html:19
+msgid "Back to inbox"
+msgstr "بازگشت به صندوق پیام"
+
+#: templates/dashboard/message_detail.html:23
+msgid "Reply by email"
+msgstr "پاسخ با ایمیل"
+
+#: templates/dashboard/message_detail.html:51
+#: templates/dashboard/overview.html:86
+msgid "Unread"
+msgstr "خوانده‌نشده"
+
+#: templates/dashboard/message_detail.html:65
+msgid "Are you sure you want to delete this message?"
+msgstr "آیا از حذف این پیام مطمئن هستید؟"
+
+#: templates/dashboard/overview.html:10
+msgid "Welcome back. Here is the state of your resume and inbox."
+msgstr "خوش آمدید. وضعیت رزومه و صندوق پیام شما در ادامه آمده است."
+
+#: templates/dashboard/overview.html:15
+msgid "View public page"
+msgstr "مشاهده صفحه عمومی"
+
+#: templates/dashboard/overview.html:19
+msgid "Edit profile"
+msgstr "ویرایش پروفایل"
+
+#: templates/dashboard/overview.html:46
+msgid "Unread messages"
+msgstr "پیام‌های خوانده‌نشده"
+
+#: templates/dashboard/overview.html:47
+msgid "Open inbox"
+msgstr "باز کردن صندوق پیام"
+
+#: templates/dashboard/overview.html:53 templates/dashboard/security.html:59
+msgid "Last login"
+msgstr "آخرین ورود"
+
+#: templates/dashboard/overview.html:59
+msgid "Skills · Experience · Projects"
+msgstr "مهارت‌ها · سابقه کاری · پروژه‌ها"
+
+#: templates/dashboard/overview.html:64
+msgid "Quick links"
+msgstr "دسترسی سریع"
+
+#: templates/dashboard/overview.html:78
+msgid "Recent messages"
+msgstr "پیام‌های اخیر"
+
+#: templates/dashboard/overview.html:79
+msgid "View all"
+msgstr "مشاهده همه"
+
+#: templates/dashboard/overview.html:94
+msgid "No messages yet."
+msgstr "هنوز پیامی نیست."
+
+#: templates/dashboard/overview.html:101
+msgid "Content needing attention"
+msgstr "محتوای نیازمند توجه"
+
+#: templates/dashboard/overview.html:114
+msgid "Fix"
+msgstr "اصلاح"
+
+#: templates/dashboard/overview.html:122
+msgid "Everything looks complete."
+msgstr "همه‌چیز کامل به نظر می‌رسد."
+
+#: templates/dashboard/security.html:10
+msgid "Change the dashboard password and review the session policy."
+msgstr "گذرواژه داشبورد را تغییر دهید و سیاست نشست را بررسی کنید."
+
+#: templates/dashboard/security.html:17
+msgid "Change password"
+msgstr "تغییر گذرواژه"
+
+#: templates/dashboard/security.html:38
+msgid "Update password"
+msgstr "به‌روزرسانی گذرواژه"
+
+#: templates/dashboard/security.html:46
+msgid "Session policy"
+msgstr "سیاست نشست"
+
+#: templates/dashboard/security.html:51
+#, python-format
+msgid ""
+"You are signed out automatically after %(idle_timeout)s seconds of "
+"inactivity."
+msgstr "پس از %(idle_timeout)s ثانیه بی‌فعالیتی به‌طور خودکار خارج می‌شوید."
+
+#: templates/dashboard/security.html:55
+#, python-format
+msgid ""
+"Login is rate-limited: %(attempts)s failed attempts lock the account for "
+"%(minutes)s minutes."
+msgstr "ورود محدود شده است: %(attempts)s تلاش ناموفق حساب را برای %(minutes)s دقیقه قفل می‌کند."
+
+#: templates/dashboard/security.html:64
+msgid "Keep the admin account secure and do not share the default password."
+msgstr "حساب مدیر را امن نگه دارید و گذرواژه پیش‌فرض را به اشتراک نگذارید."
+
+#: templates/partials/navbar_public.html:2
+msgid "Main navigation"
+msgstr "ناوبری اصلی"
+
+#: templates/partials/navbar_public.html:12
+msgid "About"
+msgstr "درباره"
+
+#: templates/partials/navbar_public.html:17 templates/public/index.html:342
+msgid "Contact"
+msgstr "تماس"
+
+#: templates/partials/navbar_public.html:43
+#: templates/partials/navbar_public.html:48 templates/public/index.html:64
+#: templates/public/index.html:69
+msgid "Download CV"
+msgstr "دانلود رزومه"
+
+#: templates/public/cv_print.html:4
+msgid "Curriculum Vitae"
+msgstr "رزومه"
+
+#: templates/public/cv_print.html:14 templates/registration/login.html:69
+msgid "Back to resume"
+msgstr "بازگشت به رزومه"
+
+#: templates/public/cv_print.html:18
+msgid "Print / Save as PDF"
+msgstr "چاپ / ذخیره به‌صورت PDF"
+
+#: templates/public/cv_print.html:41
+msgid "Summary"
+msgstr "خلاصه"
+
+#: templates/public/cv_print.html:69 templates/public/index.html:198
+#: templates/public/index.html:200
+msgid "Present"
+msgstr "اکنون"
+
+#: templates/public/cv_print.html:88 templates/public/index.html:283
+msgid "Education & certifications"
+msgstr "تحصیلات و گواهینامه‌ها"
+
+#: templates/public/index.html:32
+msgid "Open to work"
+msgstr "آماده به کار"
+
+#: templates/public/index.html:41
+msgid "Remote friendly"
+msgstr "مناسب دورکاری"
+
+#: templates/public/index.html:59
+msgid "Contact me"
+msgstr "تماس با من"
+
+#: templates/public/index.html:108
+msgid "About me"
+msgstr "درباره من"
+
+#: templates/public/index.html:134
+msgid "Contact hours"
+msgstr "ساعات تماس"
+
+#: templates/public/index.html:139
+msgid "Work preference"
+msgstr "ترجیح کاری"
+
+#: templates/public/index.html:140
+msgid "Remote"
+msgstr "دورکاری"
+
+#: templates/public/index.html:142
+msgid "On-site / relocation"
+msgstr "حضوری / جابه‌جایی"
+
+#: templates/public/index.html:154
+msgid "Capabilities"
+msgstr "توانمندی‌ها"
+
+#: templates/public/index.html:155
+msgid "Skills matrix"
+msgstr "ماتریس مهارت‌ها"
+
+#: templates/public/index.html:156
+msgid ""
+"Hands-on infrastructure, networking and development skills — rated from 1 to "
+"5."
+msgstr "مهارت‌های عملی زیرساخت، شبکه و توسعه — با امتیاز ۱ تا ۵."
+
+#: templates/public/index.html:166
+#, python-format
+msgid "Level %(level)s"
+msgstr "سطح %(level)s"
+
+#: templates/public/index.html:168
+#, python-format
+msgid "%(name)s: level %(level)s of 5"
+msgstr "%(name)s: سطح %(level)s از ۵"
+
+#: templates/public/index.html:185
+msgid "Track record"
+msgstr "سوابق"
+
+#: templates/public/index.html:228
+msgid "Portfolio"
+msgstr "نمونه‌کارها"
+
+#: templates/public/index.html:229
+msgid "Featured projects"
+msgstr "پروژه‌های ویژه"
+
+#: templates/public/index.html:261
+msgid "Repository"
+msgstr "مخزن"
+
+#: templates/public/index.html:266
+msgid "Live demo"
+msgstr "نمایش زنده"
+
+#: templates/public/index.html:282
+msgid "Credentials"
+msgstr "اعتبارنامه‌ها"
+
+#: templates/public/index.html:304
+msgid "Verify"
+msgstr "اعتبارسنجی"
+
+#: templates/public/index.html:316
+msgid "References"
+msgstr "توصیه‌ها"
+
+#: templates/public/index.html:317
+msgid "What colleagues say"
+msgstr "همکاران چه می‌گویند"
+
+#: templates/public/index.html:343
+msgid "Let's work together"
+msgstr "بیایید با هم کار کنیم"
+
+#: templates/public/index.html:344
+msgid ""
+"Need someone who can take a server from bare metal to production? Send a "
+"message."
+msgstr ""
+"به کسی نیاز دارید که یک سرور را از صفر به محیط عملیاتی برساند؟ پیام بفرستید."
+
+#: templates/public/index.html:349
+msgid "Direct contact"
+msgstr "تماس مستقیم"
+
+#: templates/public/index.html:357
+msgid "Preferred contact hours"
+msgstr "ساعات تماس ترجیحی"
+
+#: templates/public/index.html:410
+msgid "Send message"
+msgstr "ارسال پیام"
+
+#: templates/registration/login.html:4 templates/registration/login.html:63
+msgid "Sign in"
+msgstr "ورود"
+
+#: templates/registration/login.html:37
+msgid "Sign in to manage the resume content."
+msgstr "برای مدیریت محتوای رزومه وارد شوید."
+
+#: templates/registration/login.html:52
+msgid "Username"
+msgstr "نام کاربری"
+
+#: templates/registration/login.html:57
+msgid "Password"
+msgstr "گذرواژه"
+
+#: templates/registration/login.html:66
+msgid ""
+"Authorized access only. You will be signed out automatically after 15 "
+"minutes of inactivity."
+msgstr "فقط دسترسی مجاز. پس از ۱۵ دقیقه بی‌فعالیتی به‌طور خودکار خارج می‌شوید."
