@@ -1,0 +1,194 @@
+{% load i18n static resume_extras %}
+<!doctype html>
+<html lang="{{ LANG }}" dir="{{ DIR }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Owner dashboard" %} — {{ SITE_NAME }}{% endblock %}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preload" href="{% static 'fonts/Vazirmatn-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hc-picker.css' %}">
+  {{ i18n_strings|json_script:"i18n-data" }}
+  <script src="{% static 'vendor/jalaali.js' %}" defer></script>
+  <script src="{% static 'js/i18n.js' %}" defer></script>
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  <script src="{% static 'js/clock.js' %}" defer></script>
+  <script src="{% static 'js/hc-picker.js' %}" defer></script>
+  <script src="{% static 'js/table-filters.js' %}" defer></script>
+  <script src="{% static 'js/ui.js' %}" defer></script>
+  <script src="{% static 'js/session-idle.js' %}" defer></script>
+  <script src="{% static 'js/dashboard.js' %}" defer></script>
+</head>
+<body class="dashboard-body" data-idle-timeout="{{ idle_timeout }}"{% if site %} style="--accent: {{ site.accent_color }}; --accent-contrast: {{ site.accent_contrast }};"{% endif %}>
+{% include "partials/icons.html" %}
+<a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+<div class="clock-bar" role="status" aria-live="off">
+  <span class="clock-date" data-clock-date>—</span>
+  <span class="clock-sep" aria-hidden="true"></span>
+  <span class="clock-time" data-clock-time>--:--:--</span>
+</div>
+
+<header class="dashboard-topbar">
+  <div class="dashboard-topbar-inner">
+    <button type="button" class="icon-btn sidebar-toggle" data-sidebar-toggle aria-label="{% translate 'Menu' %}" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <a class="brand" href="{% url 'dash_home' %}">
+      <span class="brand-mark" aria-hidden="true">{{ profile.initials|default:"H" }}</span>
+      <span>{% translate "Owner dashboard" %}</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="{% url 'home' %}" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
+        <span class="btn-label">{% translate "View site" %}</span>
+      </a>
+      <details class="menu lang-menu">
+        <summary class="icon-btn" aria-label="{% translate 'Language' %}" title="{% translate 'Language' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="?{% query_replace lang='fa' %}" class="{% if IS_FA %}is-active{% endif %}" hreflang="fa" lang="fa">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-ir"/></svg>
+            <span>فارسی</span>
+          </a>
+          <a href="?{% query_replace lang='en' %}" class="{% if not IS_FA %}is-active{% endif %}" hreflang="en" lang="en">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-gb"/></svg>
+            <span>English</span>
+          </a>
+        </div>
+      </details>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" title="{% translate 'Toggle dark mode' %}">
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <details class="menu user-menu">
+        <summary class="user-chip" aria-label="{% translate 'Account menu' %}">
+          <span class="user-avatar" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+          <span class="user-name">{{ request.user.get_username }}</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <div class="menu-user-meta">
+            <strong>{{ request.user.get_username }}</strong>
+            <span>{% translate "Signed in" %}</span>
+          </div>
+          <div class="menu-divider"></div>
+          <a href="{% url 'dash_profile' %}">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-profile"/></svg>
+            {% translate "Profile" %}
+          </a>
+          <a href="{% url 'dash_security' %}">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg>
+            {% translate "Security" %}
+          </a>
+          <div class="menu-divider"></div>
+          <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-logout"/></svg>
+              {% translate "Sign out" %}
+            </button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="dashboard-main">
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar aria-label="{% translate 'Dashboard navigation' %}">
+      <nav class="sidebar-nav">
+        <a class="sidebar-link {% if active == 'overview' %}is-active{% endif %}" href="{% url 'dash_home' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span>{% translate "Overview" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'profile' %}is-active{% endif %}" href="{% url 'dash_profile' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg><span>{% translate "Profile" %}</span>
+        </a>
+        <div class="sidebar-group">{% translate "Content" %}</div>
+        <a class="sidebar-link {% if active == 'skills' %}is-active{% endif %}" href="{% url 'dash_list' slug='skills' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-skills"/></svg><span>{% translate "Skills" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'experience' %}is-active{% endif %}" href="{% url 'dash_list' slug='experience' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>{% translate "Experience" %}</span>
+        </a>
+        <a class="sidebar-link sidebar-sub {% if active == 'achievements' %}is-active{% endif %}" href="{% url 'dash_list' slug='achievements' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span>{% translate "Achievements" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'projects' %}is-active{% endif %}" href="{% url 'dash_list' slug='projects' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-projects"/></svg><span>{% translate "Projects" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'education' %}is-active{% endif %}" href="{% url 'dash_list' slug='education' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-education"/></svg><span>{% translate "Education" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'certifications' %}is-active{% endif %}" href="{% url 'dash_list' slug='certifications' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><span>{% translate "Certifications" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'testimonials' %}is-active{% endif %}" href="{% url 'dash_list' slug='testimonials' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg><span>{% translate "Testimonials" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'social-links' %}is-active{% endif %}" href="{% url 'dash_list' slug='social-links' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>{% translate "Social links" %}</span>
+        </a>
+        <div class="sidebar-group">{% translate "Inbox & settings" %}</div>
+        <a class="sidebar-link {% if active == 'messages' %}is-active{% endif %}" href="{% url 'dash_list' slug='messages' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+          <span>{% translate "Messages" %}</span>
+          {% if unread_count %}<span class="nav-badge" data-unread-badge>{{ unread_count|digits }}</span>{% endif %}
+        </a>
+        <a class="sidebar-link {% if active == 'settings' %}is-active{% endif %}" href="{% url 'dash_settings' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>{% translate "Site settings" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'security' %}is-active{% endif %}" href="{% url 'dash_security' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{% translate "Security" %}</span>
+        </a>
+      </nav>
+      {% if completeness %}
+      <div class="sidebar-meter">
+        <div class="sidebar-meter-top">
+          <span>{% translate "Profile completeness" %}</span>
+          <strong>{{ completeness.percent|digits }}%</strong>
+        </div>
+        <div class="progress" role="progressbar" aria-valuenow="{{ completeness.percent }}" aria-valuemin="0" aria-valuemax="100">
+          <span style="width: {{ completeness.percent }}%"></span>
+        </div>
+        <a class="sidebar-meter-link" href="{% url 'dash_profile' %}">{% translate "Complete your profile" %}</a>
+      </div>
+      {% endif %}
+    </aside>
+    <div class="app-content">
+      {% block dashboard_content %}{% endblock %}
+    </div>
+  </div>
+</main>
+<div class="sidebar-backdrop" data-sidebar-backdrop></div>
+
+<div class="toasts" data-toasts aria-live="polite">
+  {% for message in messages %}
+  <div class="toast toast-{{ message.tags|default:'info' }}" role="status">
+    <svg class="icon" aria-hidden="true"><use href="#i-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}alert{% elif message.tags == 'warning' %}alert{% else %}info{% endif %}"/></svg>
+    <span>{{ message }}</span>
+    <button type="button" class="toast-close" data-toast-close aria-label="{% translate 'Dismiss' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% block scripts_extra %}{% endblock %}
+</body>
+</html>

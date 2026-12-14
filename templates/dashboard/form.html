@@ -1,0 +1,84 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n dashboard_extras %}
+
+{% block title %}{{ page_title }} — {% translate "Owner dashboard" %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="page-head">
+  <div>
+    <h1>{{ page_title }}</h1>
+    {% if page_subtitle %}<p>{{ page_subtitle }}</p>{% endif %}
+  </div>
+  <div class="page-actions">
+    {% if spec %}
+    <a class="btn btn-ghost" href="{% url 'dash_list' slug=spec.slug %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      {% translate "Back to list" %}
+    </a>
+    {% else %}
+    <a class="btn btn-ghost" href="{% url 'dash_home' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      {% translate "Back to overview" %}
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+{% if form.non_field_errors %}
+<div class="alert alert-error">
+  <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+  <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="panel record-form" novalidate>
+  {% csrf_token %}
+  <div class="form-grid">
+    {% for field in form %}
+    {% if field.is_hidden %}
+      {{ field }}
+    {% else %}
+    {% with kind=field|widget_kind %}
+    <div class="field {% if field.errors %}has-error{% endif %} {% if field|field_full %}field-full{% endif %} {% if kind == 'checkbox' %}field-checkbox{% endif %}">
+      {% if kind == 'checkbox' %}
+      <label class="checkbox-row" for="{{ field.id_for_label }}">
+        {{ field }}
+        <span>{{ field.label }}</span>
+      </label>
+      {% else %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+      {% if kind == 'file' %}
+        {% if field.name != "cv_pdf" %}
+        <div class="image-upload">
+          {% with url=field.value|file_url %}
+          <img id="preview_{{ field.name }}" class="upload-preview" src="{{ url }}" alt="" {% if not url %}hidden{% endif %}>
+          {% endwith %}
+          {{ field }}
+        </div>
+        {% else %}
+        {{ field }}
+        {% endif %}
+      {% else %}
+        {{ field }}
+      {% endif %}
+      {% endif %}
+      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      {{ field.errors }}
+    </div>
+    {% endwith %}
+    {% endif %}
+    {% endfor %}
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-save"/></svg>
+      {% translate "Save changes" %}
+    </button>
+    {% if spec %}
+    <a class="btn btn-ghost" href="{% url 'dash_list' slug=spec.slug %}">{% translate "Cancel" %}</a>
+    {% else %}
+    <a class="btn btn-ghost" href="{% url 'dash_home' %}">{% translate "Cancel" %}</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

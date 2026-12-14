@@ -1,0 +1,74 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n resume_extras %}
+
+{% block title %}{{ message_obj.subject }} — {% translate "Owner dashboard" %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="page-head">
+  <div>
+    <h1>{{ message_obj.subject }}</h1>
+    <p>
+      {{ message_obj.name }} ·
+      <a class="email" data-no-fa-digits href="mailto:{{ message_obj.email }}">{{ message_obj.email }}</a>
+      · {{ message_obj.created_at|fdatetime }}
+    </p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost" href="{% url 'dash_list' slug='messages' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      {% translate "Back to inbox" %}
+    </a>
+    <a class="btn btn-primary" href="mailto:{{ message_obj.email }}?subject=Re: {{ message_obj.subject|urlencode }}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg>
+      {% translate "Reply by email" %}
+    </a>
+  </div>
+</div>
+
+<section class="panel message-panel">
+  <div class="message-meta">
+    <div>
+      <span class="meta-label">{% translate "From" %}</span>
+      <strong>{{ message_obj.name }}</strong>
+    </div>
+    <div>
+      <span class="meta-label">{% translate "Email" %}</span>
+      <a class="email" data-no-fa-digits href="mailto:{{ message_obj.email }}">{{ message_obj.email }}</a>
+    </div>
+    <div>
+      <span class="meta-label">{% translate "Received" %}</span>
+      <span>{{ message_obj.created_at|fdatetime }}</span>
+    </div>
+    {% if message_obj.ip %}
+    <div>
+      <span class="meta-label">{% translate "IP address" %}</span>
+      <span class="ltr" dir="ltr">{{ message_obj.ip }}</span>
+    </div>
+    {% endif %}
+    <div>
+      <span class="meta-label">{% translate "Status" %}</span>
+      <span class="badge {% if message_obj.is_read %}badge-success{% else %}badge-warning{% endif %}">
+        {% if message_obj.is_read %}{% translate "Read" %}{% else %}{% translate "Unread" %}{% endif %}
+      </span>
+    </div>
+  </div>
+  <div class="message-body">{{ message_obj.body|linebreaks }}</div>
+  <div class="form-actions">
+    <form method="post" action="{% url 'dash_message_toggle_read' pk=message_obj.pk %}" class="inline-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" class="btn btn-ghost">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-{% if message_obj.is_read %}eye-off{% else %}eye{% endif %}"/></svg>
+        {% if message_obj.is_read %}{% translate "Mark as unread" %}{% else %}{% translate "Mark as read" %}{% endif %}
+      </button>
+    </form>
+    <form method="post" action="{% url 'dash_delete' slug='messages' pk=message_obj.pk %}" class="inline-form" data-confirm="{% translate 'Are you sure you want to delete this message?' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>
+        {% translate "Delete" %}
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}

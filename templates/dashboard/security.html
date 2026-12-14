@@ -1,0 +1,68 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n dashboard_extras resume_extras %}
+
+{% block title %}{% translate "Security" %} — {% translate "Owner dashboard" %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Security" %}</h1>
+    <p>{% translate "Change the dashboard password and review the session policy." %}</p>
+  </div>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{% translate "Change password" %}</h2>
+    </div>
+    {% if form.non_field_errors %}
+    <div class="alert alert-error">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+    </div>
+    {% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="field {% if field.errors %}has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg>
+          {% translate "Update password" %}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{% translate "Session policy" %}</h2>
+    </div>
+    <ul class="info-list">
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>{% blocktranslate %}You are signed out automatically after {{ idle_timeout }} seconds of inactivity.{% endblocktranslate %}</span>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>{% blocktranslate with attempts=login_attempts minutes=login_lock_minutes %}Login is rate-limited: {{ attempts }} failed attempts lock the account for {{ minutes }} minutes.{% endblocktranslate %}</span>
+      </li>
+      <li>
+        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+        <span>{% translate "Last login" %}: {% if last_login %}{{ last_login|fdatetime }}{% else %}—{% endif %}</span>
+      </li>
+    </ul>
+    <div class="alert alert-info">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>{% translate "Keep the admin account secure and do not share the default password." %}</span>
+    </div>
+  </section>
+</div>
+{% endblock %}

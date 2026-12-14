@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load i18n static resume_extras %}
+
+{% block title %}{% translate "Sign in" %} — {{ SITE_NAME }}{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block chrome %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-toolbar">
+      <details class="menu lang-menu">
+        <summary class="icon-btn" aria-label="{% translate 'Language' %}" title="{% translate 'Language' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="?{% query_replace lang='fa' %}" class="{% if IS_FA %}is-active{% endif %}" hreflang="fa" lang="fa">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-ir"/></svg>
+            <span>فارسی</span>
+          </a>
+          <a href="?{% query_replace lang='en' %}" class="{% if not IS_FA %}is-active{% endif %}" hreflang="en" lang="en">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-gb"/></svg>
+            <span>English</span>
+          </a>
+        </div>
+      </details>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" title="{% translate 'Toggle dark mode' %}">
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+    <div class="auth-brand">
+      <span class="brand-mark" aria-hidden="true">{{ profile.initials|default:"H" }}</span>
+      <div>
+        <h1>{% translate "Owner dashboard" %}</h1>
+        <p>{% translate "Sign in to manage the resume content." %}</p>
+      </div>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-error" role="alert">
+      <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" novalidate class="auth-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field {% if form.username.errors %}has-error{% endif %}">
+        <label for="{{ form.username.id_for_label }}">{% translate "Username" %}</label>
+        <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}" value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required maxlength="150" dir="ltr">
+        {{ form.username.errors }}
+      </div>
+      <div class="field {% if form.password.errors %}has-error{% endif %}">
+        <label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label>
+        <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}" autocomplete="current-password" required dir="ltr">
+        {{ form.password.errors }}
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-logout"/></svg>
+        {% translate "Sign in" %}
+      </button>
+    </form>
+    <p class="auth-note">{% translate "Authorized access only. You will be signed out automatically after 15 minutes of inactivity." %}</p>
+    <a class="auth-back" href="{% url 'home' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      {% translate "Back to resume" %}
+    </a>
+  </div>
+</div>
+{% endblock %}

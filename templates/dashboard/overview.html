@@ -1,0 +1,126 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load i18n resume_extras %}
+
+{% block title %}{% translate "Overview" %} — {% translate "Owner dashboard" %}{% endblock %}
+
+{% block dashboard_content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Overview" %}</h1>
+    <p>{% translate "Welcome back. Here is the state of your resume and inbox." %}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost" href="{% url 'home' %}" target="_blank" rel="noopener">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
+      {% translate "View public page" %}
+    </a>
+    <a class="btn btn-primary" href="{% url 'dash_profile' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit"/></svg>
+      {% translate "Edit profile" %}
+    </a>
+  </div>
+</div>
+
+<div class="overview-grid">
+  <section class="panel completeness-panel">
+    <div class="panel-head">
+      <h2>{% translate "Profile completeness" %}</h2>
+      <span class="meter-value">{{ completeness.percent|digits }}%</span>
+    </div>
+    <div class="progress progress-lg" role="progressbar" aria-valuenow="{{ completeness.percent }}" aria-valuemin="0" aria-valuemax="100">
+      <span style="width: {{ completeness.percent }}%"></span>
+    </div>
+    <ul class="checklist">
+      {% for key, label, ok in completeness.checks %}
+      <li class="{% if ok %}is-done{% else %}is-todo{% endif %}">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-{% if ok %}check-circle{% else %}alert{% endif %}"/></svg>
+        <span>{{ label }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel stat-panel stat-unread">
+    <div class="panel-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"/></svg></div>
+    <div class="stat-number">{{ counts.unread|digits }}</div>
+    <div class="stat-caption">{% translate "Unread messages" %}</div>
+    <a class="panel-link" href="{% url 'dash_list' slug='messages' %}">{% translate "Open inbox" %} →</a>
+  </section>
+
+  <section class="panel stat-panel">
+    <div class="panel-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-clock"/></svg></div>
+    <div class="stat-number stat-number-sm">{% if last_login %}{{ last_login|fdatetime }}{% else %}—{% endif %}</div>
+    <div class="stat-caption">{% translate "Last login" %}</div>
+  </section>
+
+  <section class="panel stat-panel">
+    <div class="panel-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-database"/></svg></div>
+    <div class="stat-number">{{ counts.skills|digits }} · {{ counts.experience|digits }} · {{ counts.projects|digits }}</div>
+    <div class="stat-caption">{% translate "Skills · Experience · Projects" %}</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{% translate "Quick links" %}</h2>
+    </div>
+    <div class="quick-links">
+      <a class="quick-link" href="{% url 'dash_list' slug='skills' %}"><svg class="icon" aria-hidden="true"><use href="#i-skills"/></svg>{% translate "Skills" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='experience' %}"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>{% translate "Experience" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='projects' %}"><svg class="icon" aria-hidden="true"><use href="#i-projects"/></svg>{% translate "Projects" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='certifications' %}"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>{% translate "Certifications" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='messages' %}"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg>{% translate "Messages" %}</a>
+      <a class="quick-link" href="{% url 'dash_settings' %}"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>{% translate "Site settings" %}</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>{% translate "Recent messages" %}</h2>
+      <a class="panel-link" href="{% url 'dash_list' slug='messages' %}">{% translate "View all" %}</a>
+    </div>
+    {% if recent_messages %}
+    <ul class="recent-list">
+      {% for message in recent_messages %}
+      <li>
+        <a href="{% url 'dash_message_detail' pk=message.pk %}">
+          {% if not message.is_read %}<span class="unread-dot" aria-label="{% translate 'Unread' %}"></span>{% endif %}
+          <span class="recent-subject">{{ message.subject }}</span>
+          <span class="recent-meta">{{ message.name }} · {{ message.created_at|fdatetime_short }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty-state">{% translate "No messages yet." %}</div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel hints-panel">
+  <div class="panel-head">
+    <h2>{% translate "Content needing attention" %}</h2>
+    <span class="badge">{{ hints|length|digits }}</span>
+  </div>
+  {% if hints %}
+  <ul class="hint-list">
+    {% for hint in hints %}
+    <li>
+      <div class="hint-text">
+        <strong>{{ hint.label }}</strong>
+        <span>{{ hint.hint }}</span>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ hint.url }}">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit"/></svg>
+        {% translate "Fix" %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="alert alert-success">
+    <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+    <span>{% translate "Everything looks complete." %}</span>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
