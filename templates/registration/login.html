@@ -41,7 +41,7 @@
     {% if form.non_field_errors %}
     <div class="alert alert-error" role="alert">
       <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-      <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+      <div>{% for error in form.non_field_errors %}<div>{{ error|digits_html }}</div>{% endfor %}</div>
     </div>
     {% endif %}
 
@@ -51,12 +51,12 @@
       <div class="field {% if form.username.errors %}has-error{% endif %}">
         <label for="{{ form.username.id_for_label }}">{% translate "Username" %}</label>
         <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}" value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required maxlength="150" dir="ltr">
-        {{ form.username.errors }}
+        {{ form.username.errors|digits_html }}
       </div>
       <div class="field {% if form.password.errors %}has-error{% endif %}">
         <label for="{{ form.password.id_for_label }}">{% translate "Password" %}</label>
         <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}" autocomplete="current-password" required dir="ltr">
-        {{ form.password.errors }}
+        {{ form.password.errors|digits_html }}
       </div>
       <button class="btn btn-primary btn-lg btn-block" type="submit">
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-logout"/></svg>

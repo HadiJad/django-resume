@@ -1,5 +1,5 @@
 {% extends "dashboard/base_dashboard.html" %}
-{% load i18n dashboard_extras %}
+{% load i18n dashboard_extras resume_extras %}
 
 {% block title %}{{ page_title }} — {% translate "Owner dashboard" %}{% endblock %}
 
@@ -27,7 +27,7 @@
 {% if form.non_field_errors %}
 <div class="alert alert-error">
   <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-  <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+  <div>{% for error in form.non_field_errors %}<div>{{ error|digits_html }}</div>{% endfor %}</div>
 </div>
 {% endif %}
 
@@ -62,8 +62,8 @@
         {{ field }}
       {% endif %}
       {% endif %}
-      {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
-      {{ field.errors }}
+      {% if field.help_text %}<div class="help">{{ field.help_text|digits_html }}</div>{% endif %}
+      {{ field.errors|digits_html }}
     </div>
     {% endwith %}
     {% endif %}

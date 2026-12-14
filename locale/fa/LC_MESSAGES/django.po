@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 21:00+0330\n"
+"POT-Creation-Date: 2026-12-14 21:12+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fa <LL@li.org>\n"
@@ -1316,18 +1316,20 @@ msgid "Session policy"
 msgstr "سیاست نشست"
 
 #: templates/dashboard/security.html:51
+#: templates/dashboard/security.html:51
 #, python-format
 msgid ""
-"You are signed out automatically after %(idle_timeout)s seconds of "
-"inactivity."
-msgstr "پس از %(idle_timeout)s ثانیه بی‌فعالیتی به‌طور خودکار خارج می‌شوید."
+"You are signed out automatically after %(seconds)s seconds of inactivity."
+msgstr "پس از %(seconds)s ثانیه بی‌فعالیتی به‌طور خودکار خارج می‌شوید."
 
 #: templates/dashboard/security.html:55
 #, python-format
 msgid ""
 "Login is rate-limited: %(attempts)s failed attempts lock the account for "
 "%(minutes)s minutes."
-msgstr "ورود محدود شده است: %(attempts)s تلاش ناموفق حساب را برای %(minutes)s دقیقه قفل می‌کند."
+msgstr ""
+"ورود محدود شده است: %(attempts)s تلاش ناموفق حساب را برای %(minutes)s دقیقه "
+"قفل می‌کند."
 
 #: templates/dashboard/security.html:64
 msgid "Keep the admin account secure and do not share the default password."

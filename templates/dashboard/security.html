@@ -19,7 +19,7 @@
     {% if form.non_field_errors %}
     <div class="alert alert-error">
       <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
-      <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}</div>
+      <div>{% for error in form.non_field_errors %}<div>{{ error|digits_html }}</div>{% endfor %}</div>
     </div>
     {% endif %}
     <form method="post" novalidate>
@@ -28,8 +28,8 @@
       <div class="field {% if field.errors %}has-error{% endif %}">
         <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
         {{ field }}
-        {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
-        {{ field.errors }}
+        {% if field.help_text %}<div class="help">{{ field.help_text|digits_html|safe }}</div>{% endif %}
+        {{ field.errors|digits_html }}
       </div>
       {% endfor %}
       <div class="form-actions">
@@ -48,11 +48,11 @@
     <ul class="info-list">
       <li>
         <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-        <span>{% blocktranslate %}You are signed out automatically after {{ idle_timeout }} seconds of inactivity.{% endblocktranslate %}</span>
+        <span>{% blocktranslate with seconds=idle_timeout|digits %}You are signed out automatically after {{ seconds }} seconds of inactivity.{% endblocktranslate %}</span>
       </li>
       <li>
         <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-        <span>{% blocktranslate with attempts=login_attempts minutes=login_lock_minutes %}Login is rate-limited: {{ attempts }} failed attempts lock the account for {{ minutes }} minutes.{% endblocktranslate %}</span>
+        <span>{% blocktranslate with attempts=login_attempts|digits minutes=login_lock_minutes|digits %}Login is rate-limited: {{ attempts }} failed attempts lock the account for {{ minutes }} minutes.{% endblocktranslate %}</span>
       </li>
       <li>
         <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>

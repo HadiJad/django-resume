@@ -166,6 +166,12 @@ class DashboardPageTests(DashboardTestCase):
         response = self.client.get(reverse("dash_home"), {"lang": "fa"})
         self.assertContains(response, 'dir="rtl"')
 
+    def test_language_switch_translates_dashboard(self):
+        response = self.client.get(reverse("dash_security"), {"lang": "fa"})
+        self.assertContains(response, "پس از ۹۰۰ ثانیه بی‌فعالیتی")
+        self.assertContains(response, "۵ تلاش ناموفق")
+        self.assertNotContains(response, "900 ثانیه")
+
     def test_sign_out_icon_is_present(self):
         response = self.client.get(reverse("dash_home"))
         self.assertContains(response, reverse("logout"))

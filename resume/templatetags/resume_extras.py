@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import re
+
 from django import template
 from django.utils import translation
+from django.utils.safestring import mark_safe
 
 from resume import utils
 
@@ -24,6 +27,15 @@ def fa_digits(value):
 def digits(value):
     """Convert digits according to the active language."""
     return utils.localize_number(value, _lang())
+
+
+@register.filter(name="digits_html")
+def digits_html(value):
+    """Localize ASCII digits inside rendered HTML (help texts, error lists)."""
+    text = str(value)
+    if _lang() == "fa":
+        text = re.sub(r"[0-9]", lambda match: utils.to_fa_digits(match.group(0)), text)
+    return mark_safe(text)
 
 
 @register.filter(name="fdate")
