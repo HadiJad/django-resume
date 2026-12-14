@@ -127,6 +127,9 @@ html[data-theme="light"] {
   --overlay: rgba(15, 23, 42, 0.45);
   --print-bg: #ffffff;
   --print-text: #111827;
+  --print-border: #cbd5e1;
+  --print-accent: #1d4ed8;
+  --print-muted: #374151;
 }
 
 html[data-theme="dark"] {
@@ -171,6 +174,9 @@ html[data-theme="dark"] {
   --overlay: rgba(2, 6, 16, 0.68);
   --print-bg: #ffffff;
   --print-text: #111827;
+  --print-border: #cbd5e1;
+  --print-accent: #1d4ed8;
+  --print-muted: #374151;
 }
 
 html {

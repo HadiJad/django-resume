@@ -133,20 +133,20 @@ html[lang="fa"] .cv-section h2 {
     color: var(--print-text);
   }
   .cv-header {
-    border-color: #cbd5e1;
+    border-color: var(--print-border);
   }
   .cv-role,
   .cv-company {
-    color: #1d4ed8;
+    color: var(--print-accent);
   }
   .cv-section h2 {
-    color: #1d4ed8;
-    border-color: #cbd5e1;
+    color: var(--print-accent);
+    border-color: var(--print-border);
   }
   .cv-contact,
   .cv-dates,
   .cv-skill-group p {
-    color: #374151;
+    color: var(--print-muted);
   }
   .cv-photo {
     width: 85px;
