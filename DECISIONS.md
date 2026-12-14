@@ -57,8 +57,8 @@ Dashboard tables render the complete result set (capped at 2000 rows) into the
 page once, and JavaScript performs Excel-like filtering, sorting and
 pagination client-side. This is what makes instant filtering, distinct-value
 checklists and an accurate "X of Y rows" counter possible without a round
-trip. The cap is a safety valve for pathological inbox sizes; it is stated in
-the table toolbar when reached.
+trip. The cap is a safety valve for pathological inbox sizes; it is a
+configuration constant in `dashboard/registry.py`.
 
 ## D5. Language resolution
 
@@ -132,3 +132,26 @@ the table toolbar when reached.
 
 `install.sh` creates `admin` / `admin+123456` exactly as required by C19. The
 final install summary warns the owner to change it.
+
+## D12. Pillow pin
+
+Pillow **12.3.0** is pinned instead of the newer 13.0.0 because the 13.x line
+does not publish cp310 wheels; the project must support Python 3.10. Version
+12.3.0 has wheels for CPython 3.10–3.14 on both target architectures and
+supports every resize/encode call the dashboard makes.
+
+## D13. QA port
+
+The default remains **8000** in `.env.example`, `install.sh` and all scripts.
+Port 8000 was already owned by an unrelated project on the QA host, so the
+end-to-end acceptance run used `PORT=8010`. Moving the service was verified by
+switching to 8011 and back with `restart.sh`. This is an environment conflict,
+not an application default.
+
+## D14. Architecture coverage
+
+The QA host is x86_64. The full offline install was executed on x86_64. For
+aarch64, both wheelhouses were validated by resolving every pinned requirement
+with `pip install --dry-run --no-index --find-links vendor/wheels/aarch64`
+using the `manylinux_2_28_aarch64` platform tag for CPython 3.10 and 3.14.
+Executing aarch64 binaries requires an aarch64 host, which was not available.
