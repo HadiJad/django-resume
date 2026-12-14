@@ -15,7 +15,7 @@ machine, no browser) are listed at the end and recorded in `DECISIONS.md`.
 - `python manage.py check --deploy` — 4 HTTPS-only warnings, reviewed below.
 - Offline audit — **zero matches**.
 - Installer transcript — **zero Persian characters**.
-- Git history — 13 conventional commits, pushed to `HadiJad/django-resume`.
+- Git history — 14 conventional commits, pushed to `HadiJad/django-resume`.
 
 ## Acceptance criteria
 
@@ -42,7 +42,7 @@ machine, no browser) are listed at the end and recorded in `DECISIONS.md`.
 | 19 | Every icon/font renders fully offline | All 16 referenced static assets (fonts, CSS, JS, images) returned 200 from the running server. Fonts are vendored woff2 with `@font-face`; icons are an inline SVG sprite. The offline audit `grep -rEn "https?://" templates/ static/ | grep -vE "example|localhost"` produced **no output** (exit 1). |
 | 20 | Tests green; `check --deploy` reviewed | `Ran 56 tests ... OK`; `check` clean. `check --deploy` reports W004/W008/W012/W016 only, because HSTS, SSL redirect and secure cookies are intentionally off for the default HTTP/LAN install; they are `.env` switches for a TLS reverse proxy. |
 | 21 | `README.md` and `README.fa.md` complete and accurate | Both cover features, architecture, quickstart, offline install, environment variables, scripts, security, tests, extension guide, troubleshooting, layout and license. Every command and variable matches the implementation. |
-| 22 | Conventional commits; repo pushed; no secrets | 13 commits use `feat|test|chore|refactor(scope): ...`. `.env`, `db.sqlite3`, `media/`, `logs/`, `run/` and `staticfiles/` are ignored; `git ls-files` contains only `.env.example` (no secret), and a grep for hard-coded `SECRET_KEY` values found none. Push target `HadiJad/django-resume`. |
+| 22 | Conventional commits; repo pushed; no secrets | 14 commits use `feat|test|chore|refactor(scope): ...`. `.env`, `db.sqlite3`, `media/`, `logs/`, `run/` and `staticfiles/` are ignored; `git ls-files` contains only `.env.example` (no secret), and a grep for hard-coded `SECRET_KEY` values found none. Push target `HadiJad/django-resume`. |
 
 ### Security review
 

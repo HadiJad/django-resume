@@ -341,7 +341,6 @@ msgstr "فایل رزومه"
 msgid "EDIT: upload a PDF CV (the print view is used until then)."
 msgstr ""
 "ویرایش: یک رزومه PDF بارگذاری کنید (تا آن زمان از نمای چاپ استفاده "
-"می‌شود).ویرایش: یک رزومه PDF بارگذاری کنید (تا آن زمان از نمای چاپ استفاده "
 "می‌شود)."
 
 #: dashboard/views.py:92
