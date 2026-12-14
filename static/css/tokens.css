@@ -1,0 +1,178 @@
+/* Design tokens and vendored fonts.
+   Every component consumes these variables; component CSS uses no raw colors. */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-fa: "Vazirmatn", "DejaVu Sans", sans-serif;
+  --font-en: "Inter", "DejaVu Sans", sans-serif;
+  --font-mono: "DejaVu Sans Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --container: 1160px;
+  --clock-bar-height: 32px;
+  --nav-height: 64px;
+  --transition: 160ms ease;
+  --z-clock: 60;
+  --z-nav: 50;
+  --z-popover: 80;
+  --z-modal: 90;
+}
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f6fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --surface-3: #e2e8f3;
+  --text: #0f172a;
+  --text-muted: #556276;
+  --text-faint: #6b778a;
+  --border: #d9e0ec;
+  --border-strong: #bcc7d9;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #e3ecff;
+  --accent-contrast: #ffffff;
+
+  --success: #157a3c;
+  --success-soft: #ddf5e6;
+  --danger: #b42318;
+  --danger-soft: #fde7e5;
+  --warning: #9a5b00;
+  --warning-soft: #fff1d6;
+  --info: #1d5fa8;
+  --info-soft: #e1efff;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+
+  --hero-glow: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.14), transparent 50%);
+  --timeline-line: #c9d5e8;
+  --table-head: #f0f4fb;
+  --table-stripe: #f8fafd;
+  --selection: #cfe0ff;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  --overlay: rgba(15, 23, 42, 0.45);
+  --print-bg: #ffffff;
+  --print-text: #111827;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a1120;
+  --bg-elevated: #101a2e;
+  --surface: #111c32;
+  --surface-2: #16233d;
+  --surface-3: #1e2e4d;
+  --text: #e7eefb;
+  --text-muted: #a7b6cc;
+  --text-faint: #8b9bb3;
+  --border: #243453;
+  --border-strong: #344a72;
+
+  --accent: #6aa7ff;
+  --accent-hover: #8dbaff;
+  --accent-soft: #172b4f;
+  --accent-contrast: #06101f;
+
+  --success: #4ade80;
+  --success-soft: #103322;
+  --danger: #f87b70;
+  --danger-soft: #3a1717;
+  --warning: #fbbf24;
+  --warning-soft: #3a2b0c;
+  --info: #7cc0ff;
+  --info-soft: #132c4a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.55);
+
+  --hero-glow: radial-gradient(circle at 20% 20%, rgba(106, 167, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.12), transparent 50%);
+  --timeline-line: #2b3e63;
+  --table-head: #15233e;
+  --table-stripe: #0e1829;
+  --selection: #24437a;
+  --focus-ring: 0 0 0 3px rgba(106, 167, 255, 0.45);
+  --overlay: rgba(2, 6, 16, 0.68);
+  --print-bg: #ffffff;
+  --print-text: #111827;
+}
+
+html {
+  font-size: 16px;
+}

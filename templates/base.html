@@ -1,0 +1,77 @@
+{% load static i18n resume_extras %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ DIR }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% if site %}{% if IS_FA %}{{ site.meta_description_fa }}{% else %}{{ site.meta_description_en }}{% endif %}{% endif %}{% endblock %}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preload" href="{% static 'fonts/Vazirmatn-Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hc-picker.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+  {% block head_extra %}{% endblock %}
+  {{ i18n_strings|json_script:"i18n-data" }}
+  <script src="{% static 'vendor/jalaali.js' %}" defer></script>
+  <script src="{% static 'js/i18n.js' %}" defer></script>
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  <script src="{% static 'js/clock.js' %}" defer></script>
+  <script src="{% static 'js/hc-picker.js' %}" defer></script>
+  <script src="{% static 'js/table-filters.js' %}" defer></script>
+  <script src="{% static 'js/ui.js' %}" defer></script>
+  <script src="{% static 'js/session-idle.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" {% block body_attrs %}{% if site %}style="--accent: {{ site.accent_color }}; --accent-contrast: {{ site.accent_contrast }};"{% endif %}{% endblock %}>
+{% include "partials/icons.html" %}
+<a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+<div class="clock-bar" role="status" aria-live="off">
+  <span class="clock-date" data-clock-date>—</span>
+  <span class="clock-sep" aria-hidden="true"></span>
+  <span class="clock-time" data-clock-time>--:--:--</span>
+</div>
+{% block chrome %}{% include "partials/navbar_public.html" %}{% endblock %}
+<main id="main">
+  {% block content %}{% endblock %}
+</main>
+{% block footer %}
+<footer class="site-footer">
+  <div class="container">
+    <span>
+      {% if site %}{% if IS_FA %}{{ site.footer_note_fa }}{% else %}{{ site.footer_note_en }}{% endif %}{% endif %}
+      {% if not site or not site.footer_note_en and not site.footer_note_fa %}{% translate "Built offline-first with Django." %}{% endif %}
+    </span>
+    <span>© {% now "Y" as current_year %}{{ current_year|digits }} {{ SITE_NAME }}</span>
+  </div>
+</footer>
+{% endblock %}
+<div class="toasts" data-toasts aria-live="polite">
+  {% for message in messages %}
+  <div class="toast toast-{{ message.tags|default:'info' }}" role="status">
+    <svg class="icon" aria-hidden="true"><use href="#i-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}alert{% elif message.tags == 'warning' %}alert{% else %}info{% endif %}"/></svg>
+    <span>{{ message }}</span>
+    <button type="button" class="toast-close" data-toast-close aria-label="{% translate 'Dismiss' %}">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% block scripts_extra %}{% endblock %}
+</body>
+</html>

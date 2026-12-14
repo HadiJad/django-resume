@@ -1,0 +1,54 @@
+{% load i18n static resume_extras %}
+<nav class="navbar" data-navbar aria-label="{% translate 'Main navigation' %}">
+  <div class="navbar-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-mark" aria-hidden="true">{{ profile.initials|default:"H" }}</span>
+      <span>{{ SITE_NAME }}</span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="{% translate 'Menu' %}">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#about">{% translate "About" %}</a>
+      {% if not profile or profile.show_skills %}<a href="#skills">{% translate "Skills" %}</a>{% endif %}
+      {% if not profile or profile.show_experience %}<a href="#experience">{% translate "Experience" %}</a>{% endif %}
+      {% if not profile or profile.show_projects %}<a href="#projects">{% translate "Projects" %}</a>{% endif %}
+      <a href="#education">{% translate "Education" %}</a>
+      <a href="#contact">{% translate "Contact" %}</a>
+    </div>
+    <div class="nav-actions">
+      <details class="menu lang-menu">
+        <summary class="icon-btn" aria-label="{% translate 'Language' %}" title="{% translate 'Language' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="?{% query_replace lang='fa' %}" class="{% if IS_FA %}is-active{% endif %}" hreflang="fa" lang="fa">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-ir"/></svg>
+            <span>فارسی</span>
+          </a>
+          <a href="?{% query_replace lang='en' %}" class="{% if not IS_FA %}is-active{% endif %}" hreflang="en" lang="en">
+            <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><use href="#i-flag-gb"/></svg>
+            <span>English</span>
+          </a>
+        </div>
+      </details>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="{% translate 'Toggle dark mode' %}" title="{% translate 'Toggle dark mode' %}">
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      {% if profile %}
+        {% if profile.cv_pdf %}
+          <a class="btn btn-primary" href="{{ profile.cv_pdf.url }}" download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            <span class="btn-label">{% translate "Download CV" %}</span>
+          </a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'cv_print' %}" target="_blank" rel="noopener">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            <span class="btn-label">{% translate "Download CV" %}</span>
+          </a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</nav>
