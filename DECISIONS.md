@@ -1,0 +1,134 @@
+# DECISIONS
+
+Every assumption and deviation from `AGENT_TASK.md` is recorded here with its
+rationale. Entries are appended as the implementation progresses.
+
+## D0. Environment and architecture
+
+- **Python 3.14.4 on Ubuntu 26.04 (WSL)** was used for the build and QA. The
+  code targets Python >= 3.10 as required. Django 5.2.20 is the latest 5.2 LTS
+  patch at build time and runs on 3.10–3.14 in this environment.
+- The build host runs WSL without root access. `install.sh` therefore detects
+  systemd availability **and** privileges: it installs a systemd unit when it
+  can, otherwise it falls back to a PID-file Gunicorn start plus a cron
+  `@reboot` entry when `crontab` is usable, and prints the deviation. This is
+  exactly the fallback required by §15 step 8.
+- The repository is `HadiJad/django-resume`; `AGENT_TASK.md` is committed
+  (default choice in §19).
+
+## D1. Project apps
+
+- Two Django apps are used: `resume` (models, public views, contact, i18n
+  helpers) and `dashboard` (auth, CRUD, table configuration). This matches the
+  suggested layout in §5.
+- All admin CRUD is available through the custom owner dashboard; Django's
+  built-in admin is enabled as a secondary tool only.
+
+## D2. Extra model fields (justified additions)
+
+The task requires date, time and combined datetime pickers in forms and
+filters. The content models only described date fields, so two small optional
+fields were added to `Profile`:
+
+- `contact_hours_start` / `contact_hours_end` (`TimeField`) — shown in the
+  contact section, drives the time-mode picker in a form.
+- `available_from` (`DateTimeField`) — an optional "available from" timestamp
+  shown next to the availability badge, drives the combined datetime-mode
+  picker in a form.
+
+The dashboard message table also exposes "Received" (datetime) and "Time of
+day" (derived time column) so that datetime and time-range filters are
+available on real data. Nothing was invented content-wise: both profile fields
+are blank by default.
+
+## D3. Seed hints
+
+Seed fields that the owner must complete are stored exactly as `EDIT: …`
+strings when the target column is free text (e.g. company, project summaries).
+For email/phone/URL/date columns the literals cannot be stored without breaking
+validation; those are left empty and the dashboard Overview lists them as
+"content needing attention" with the same `EDIT:` hint wording. This satisfies
+the intent of §20 (no invented facts, hints visible in the dashboard) without
+rendering broken links on the public page.
+
+## D4. Table filtering model
+
+Dashboard tables render the complete result set (capped at 2000 rows) into the
+page once, and JavaScript performs Excel-like filtering, sorting and
+pagination client-side. This is what makes instant filtering, distinct-value
+checklists and an accurate "X of Y rows" counter possible without a round
+trip. The cap is a safety valve for pathological inbox sizes; it is stated in
+the table toolbar when reached.
+
+## D5. Language resolution
+
+- The language is resolved per request by `resume.middleware.LanguageMiddleware`
+  in this order: `?lang=` parameter, `lang` cookie, `SiteSettings` forced
+  language (when not `auto`), GeoIP country, private/LAN address → fa, then
+  `DEFAULT_LANGUAGE`.
+- The GeoIP database is DB-IP Country Lite (CC-BY 4.0). `install.sh` and
+  `update.sh` refresh it when online; the committed copy keeps offline installs
+  functional. A user-supplied MaxMind GeoLite2 file also works because the
+  loader is `maxminddb`/`geoip2` compatible.
+- The middleware sets the `lang` cookie (1 year, SameSite=Lax). Django's
+  `set_language` view is not used; language links are normal links carrying
+  `?lang=fa|en`, which also means a fully server-rendered, no-JS-compatible
+  switch.
+
+## D6. Date/time storage and pickers
+
+- All database dates are Gregorian. Date-only fields are `DateField`; time-only
+  fields are `TimeField`; combined fields are `DateTimeField` (UTC in SQLite,
+  rendered in `TIME_ZONE`). Hidden picker inputs always carry ISO Gregorian,
+  visible inputs are locale formatted (Jalali in FA).
+- `static/js/hc-picker.js` is dependency-free. Jalali conversion is a vendored,
+  small implementation of the standard jalaali algorithm
+  (`static/vendor/jalaali.js`), used as a fallback when
+  `Intl.DateTimeFormat` is unavailable and for calendar-grid math.
+- Seconds are preserved in the hidden value for time fields; the time panel
+  provides hour/minute/second steppers, per §11.
+
+## D7. Offline assets
+
+- Fonts: Vazirmatn 33.003 (SIL OFL) and Inter 5.3.2 (SIL OFL), woff2, vendored
+  under `static/fonts/` with attribution in `static/fonts/README.md`.
+- Icons are an inline SVG sprite with no `xmlns` attributes (HTML5 does not
+  need them, and this keeps the offline audit free of `http://` strings).
+- Wheelhouses are committed under `vendor/wheels/<arch>`; `install.sh` picks
+  the matching architecture and always prefers it with `--offline` or when
+  PyPI is unreachable.
+
+## D8. Deployment and systemd
+
+- `deploy/django-resume.service` is a template rendered by `install.sh` with
+  absolute paths and `Environment=PORT=<port>`. `uninstall.sh` deletes it and
+  reloads systemd.
+- On hosts without systemd/root (including this QA host), scripts fall back to
+  a daemonized Gunicorn with `run/gunicorn.pid`, logging to `logs/app.log`, and
+  optionally a per-user cron `@reboot` entry. This is recorded in
+  `SUMMARY.md` evidence.
+- TLS is expected to terminate in a reverse proxy; secure-cookie/HSTS switches
+  are exposed in `.env` and documented. `check --deploy` warnings about those
+  switches are reviewed in `SUMMARY.md`.
+
+## D9. Translation strategy
+
+- Every user-facing template string uses `{% translate %}` with English msgids.
+  JavaScript strings are injected as a JSON catalogue rendered from the same
+  gettext catalog, so FA/EN switching never leaves English UI text behind.
+- Persian digits are applied server-side through template filters and
+  client-side through a guarded text-node pass (`applyFaDigits`) for dynamic
+  counters and the clock. Latin-only content (emails, URLs) is excluded.
+
+## D10. QA host limitations
+
+- Browser-driven checks (pixel-level theme review, print-to-PDF pagination)
+  are executed with a headless browser where available; otherwise the
+  automated HTTP/DOM-content checks, static audits and manual-equivalent
+  flows are documented in `SUMMARY.md`. The offline audit is performed with
+  network access blocked for the running app.
+
+## D11. Default credentials
+
+`install.sh` creates `admin` / `admin+123456` exactly as required by C19. The
+final install summary warns the owner to change it.
