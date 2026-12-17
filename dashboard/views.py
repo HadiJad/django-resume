@@ -19,10 +19,12 @@ from django.views.generic.edit import FormView
 from dashboard.forms import ProfileForm, SiteSettingsForm, StyledPasswordChangeForm
 from dashboard.registry import SPECS, SPECS_BY_SLUG, ModelSpec
 from resume.models import (
+    Capability,
     Certification,
     Education,
     Experience,
     Message,
+    PageSection,
     Profile,
     Project,
     SiteSettings,
@@ -63,6 +65,8 @@ def _content_hints(profile: Profile) -> list[dict]:
         "testimonials": reverse("dash_list", kwargs={"slug": "testimonials"}),
         "projects": reverse("dash_list", kwargs={"slug": "projects"}),
         "achievements": reverse("dash_list", kwargs={"slug": "achievements"}),
+        "capabilities": reverse("dash_list", kwargs={"slug": "capabilities"}),
+        "page-sections": reverse("dash_list", kwargs={"slug": "page-sections"}),
         "profile": reverse("dash_profile"),
     }
 
@@ -87,6 +91,12 @@ def _content_hints(profile: Profile) -> list[dict]:
         add(_("Tagline"), _("EDIT: add a one-line personal tagline."))
     if not profile.cv_pdf:
         add(_("CV file"), _("EDIT: upload a PDF CV (the print view is used until then)."))
+    if not Capability.objects.exists():
+        add(
+            _("Capabilities"),
+            _("EDIT: add capability cards for the services you provide."),
+            "capabilities",
+        )
     if not Experience.objects.exclude(start_date=None).exists():
         add(
             _("Experience dates"),
@@ -135,6 +145,7 @@ def overview(request):
     unread = Message.objects.filter(is_read=False).count()
     counts = {
         "skills": Skill.objects.count(),
+        "capabilities": Capability.objects.count(),
         "experience": Experience.objects.count(),
         "projects": Project.objects.count(),
         "messages": Message.objects.count(),

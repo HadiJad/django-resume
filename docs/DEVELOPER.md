@@ -58,7 +58,7 @@ Change the password immediately from `/dashboard/security/`.
 | Script | Purpose |
 |--------|---------|
 | `install.sh` | Creates `.venv`, installs requirements (PyPI or offline wheelhouse), keeps/creates `.env`, runs migrations, collects static files, compiles translations, seeds content, creates `admin`, installs systemd unit or PID fallback, starts the service. |
-| `update.sh` | Fetches the latest `origin` branch from GitHub, backs up `db.sqlite3` (SQLite online backup API) and `media/` to `backups/update-<timestamp>/`, updates tracked source safely, installs dependencies, refreshes GeoIP, stops the service, migrates, collects static files, compiles translations and restarts. On a migration failure the database backup is restored automatically and the service is restarted. |
+| `update.sh` | Fetches the latest `origin` branch from GitHub, backs up `db.sqlite3` (SQLite online backup API) and `media/` to `backups/update-<timestamp>/`, updates tracked source safely, installs dependencies, refreshes GeoIP, stops the service, migrates, runs the idempotent seed for missing default capabilities and page sections, collects static files, compiles translations and restarts. On a migration failure the database backup is restored automatically and the service is restarted. |
 | `start.sh` / `stop.sh` / `restart.sh` | Service lifecycle using systemd when available, otherwise Gunicorn + PID file. |
 | `uninstall.sh` | Removes service/cron/venv/project; `--backup` archives `db.sqlite3` and `media/` first. |
 
@@ -119,6 +119,41 @@ both languages plus RTL/LTR.
 
 ## 7. Extending the project
 
+### Dashboard-managed content map
+
+Every public content area is editable from `/dashboard/`:
+
+- Singletons: `Profile` (Profile page) covers photo, identity, bilingual
+  summary/contact details, availability, work preferences, years, contact hours
+  and CV PDF; `SiteSettings` (Site settings page) covers bilingual site names,
+  meta descriptions, footer notes, OG image, accent color, default language and
+  contact email.
+- Generic tables (`dashboard/registry.py` → `ModelSpec`): `skills`,
+  `capabilities`, `experience`, `achievements`, `projects`, `education`,
+  `certifications`, `testimonials`, `social-links` and `messages`. Each table
+  gets search, filters, sorting, pagination and create/edit/delete actions
+  according to its `ModelSpec` flags.
+- `PageSection` (`page-sections`) is a fixed-key table edited in place: one row
+  per public section (`about`, `capabilities`, `skills`, `experience`,
+  `projects`, `education`, `testimonials`, `contact`) with visibility and
+  bilingual kicker/heading/subtitle. `can_create=False` and `can_delete=False`
+  keep the set of sections fixed; blank heading fields fall back to the
+  translated defaults in `resume/views.py::_default_sections()`.
+- Migration `0003_seed_page_sections` copies the legacy `Profile.show_*`
+  toggles into `PageSection`, and `0004_remove_profile_section_toggles` removes
+  the old fields. `seed_resume` seeds default `Capability` cards and missing
+  `PageSection` rows idempotently; `update.sh` runs it after migrations so
+  existing installations receive new defaults without overwriting edits.
+- `PageSection.ensure_defaults()` inserts any missing section keys at runtime,
+  so adding a new `PageSection.Key` needs no data migration for existing
+  databases.
+- Image uploads are re-encoded and resized by `ImageResizeMixin`: profile
+  512 px, capability 800 px, project 1200 px, certification 800 px, testimonial
+  256 px, OG image 1200 px.
+- `Capability` cards and `Certification` images are both rendered on the public
+  page and in the dashboard; the `cert-thumb` and `capability-media` styles use
+  theme tokens only.
+
 ### Add a dashboard-managed model
 
 1. Add the model in `resume/models.py` with bilingual fields and ordering.
@@ -149,6 +184,10 @@ both languages plus RTL/LTR.
 .venv/bin/python manage.py test
 .venv/bin/python manage.py check
 ```
+
+Current suite: **64 tests** (utilities, i18n/GeoIP, dashboard auth/CRUD,
+capability and page-section CMS coverage, certification images, PWA endpoints
+and offline asset audit).
 
 - Template/static offline audit: `templates/` and `static/` must contain no
   external URLs.

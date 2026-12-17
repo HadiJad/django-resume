@@ -10,8 +10,10 @@ from django.db import transaction
 
 from resume.models import (
     Achievement,
+    Capability,
     Education,
     Experience,
+    PageSection,
     Profile,
     Project,
     SiteSettings,
@@ -45,6 +47,65 @@ SKILLS = [
     ("BAT automation scripting (Windows batch)", "اسکریپت‌نویسی اتوماسیون bat", "automation", 5, 60),
     ("MikroTik RouterOS configuration", "کانفیگ میکروتیک", "networking", 3, 70),
     ("Django RAG / document AI", "هوش مصنوعی اسناد با RAG", "ai", 3, 80),
+]
+
+CAPABILITIES = [
+    {
+        "title_en": "Server & Infrastructure",
+        "title_fa": "سرور و زیرساخت",
+        "description_en": (
+            "Windows Server and Ubuntu Server administration, provisioning and "
+            "hardening from bare metal to production."
+        ),
+        "description_fa": (
+            "مدیریت، راه‌اندازی و ایمن‌سازی ویندوز سرور و اوبونتو سرور از صفر تا "
+            "محیط عملیاتی."
+        ),
+        "icon": "server",
+        "order": 10,
+    },
+    {
+        "title_en": "Networking & MikroTik",
+        "title_fa": "شبکه و میکروتیک",
+        "description_en": (
+            "Network design, routing, firewall rules and RouterOS configuration "
+            "for reliable internal connectivity."
+        ),
+        "description_fa": (
+            "طراحی شبکه، مسیریابی، قواعد فایروال و پیکربندی RouterOS برای "
+            "اتصال پایدار درون‌سازمانی."
+        ),
+        "icon": "network",
+        "order": 20,
+    },
+    {
+        "title_en": "Django Web Development",
+        "title_fa": "توسعه وب با جنگو",
+        "description_en": (
+            "Building bilingual, offline-first Django applications and internal "
+            "tools with clean data models and dashboards."
+        ),
+        "description_fa": (
+            "ساخت سامانه‌ها و ابزارهای داخلی دوزبانه و آفلاین‌محور با جنگو، "
+            "مدل‌های دادهٔ تمیز و داشبورد مدیریتی."
+        ),
+        "icon": "code",
+        "order": 30,
+    },
+    {
+        "title_en": "Automation & AI / RAG",
+        "title_fa": "اتوماسیون و هوش مصنوعی / RAG",
+        "description_en": (
+            "Windows batch automation and retrieval-augmented generation tools "
+            "that answer questions from company documents."
+        ),
+        "description_fa": (
+            "اتوماسیون با اسکریپت‌های دسته‌ای ویندوز و ابزارهای RAG برای پاسخ "
+            "به پرسش‌ها بر اساس اسناد سازمانی."
+        ),
+        "icon": "sparkles",
+        "order": 40,
+    },
 ]
 
 PROJECTS = [
@@ -99,16 +160,20 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         force = options["force"]
         if Profile.objects.exists() and not force:
-            self.stdout.write("Seed data already present; nothing to do.")
+            self._seed_capabilities()
+            self._seed_sections()
+            self.stdout.write("Seed data already present; missing defaults checked.")
             return
 
         self._seed_profile(force)
         self._seed_skills()
+        self._seed_capabilities()
         self._seed_experience()
         self._seed_projects()
         self._seed_education()
         self._seed_social_links()
         self._seed_site_settings(force)
+        self._seed_sections()
         self.stdout.write("Seed data is ready.")
 
     def _seed_profile(self, force: bool):
@@ -146,6 +211,22 @@ class Command(BaseCommand):
             )
             created += int(was_created)
         self.stdout.write(f"Skills: {created} created.")
+
+    def _seed_capabilities(self):
+        created = 0
+        for item in CAPABILITIES:
+            _obj, was_created = Capability.objects.get_or_create(
+                title_en=item["title_en"],
+                defaults=item,
+            )
+            created += int(was_created)
+        self.stdout.write(f"Capabilities: {created} created.")
+
+    def _seed_sections(self):
+        before = PageSection.objects.count()
+        PageSection.ensure_defaults()
+        created = PageSection.objects.count() - before
+        self.stdout.write(f"Page sections: {created} created.")
 
     def _seed_experience(self):
         experience, created = Experience.objects.get_or_create(

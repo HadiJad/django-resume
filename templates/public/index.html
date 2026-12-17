@@ -101,11 +101,13 @@
   </div>
 </section>
 
+{% if sections.about.visible %}
 <section class="section" id="about">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Profile" %}</div>
-      <h2>{% translate "About me" %}</h2>
+      <div class="section-kicker">{{ sections.about.kicker }}</div>
+      <h2>{{ sections.about.title }}</h2>
+      {% if sections.about.subtitle %}<p>{{ sections.about.subtitle }}</p>{% endif %}
     </div>
     <div class="about-grid">
       <div class="about-text">{% if IS_FA %}{{ profile.summary_fa }}{% else %}{{ profile.summary_en }}{% endif %}</div>
@@ -146,14 +148,41 @@
     </div>
   </div>
 </section>
+{% endif %}
 
-{% if profile.show_skills and skill_groups %}
+{% if sections.capabilities.visible and capabilities %}
+<section class="section" id="capabilities">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">{{ sections.capabilities.kicker }}</div>
+      <h2>{{ sections.capabilities.title }}</h2>
+      {% if sections.capabilities.subtitle %}<p>{{ sections.capabilities.subtitle }}</p>{% endif %}
+    </div>
+    <div class="capabilities-grid">
+      {% for capability in capabilities %}
+      <article class="capability-card">
+        {% if capability.image %}
+        <img class="capability-media" src="{{ capability.image.url }}" alt="{{ capability.public_title }}" loading="lazy" width="800" height="500">
+        {% endif %}
+        <div class="capability-body">
+          <div class="capability-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-{{ capability.icon }}"/></svg></div>
+          <h3>{{ capability.public_title }}</h3>
+          {% if capability.public_description %}<p>{{ capability.public_description }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if sections.skills.visible and skill_groups %}
 <section class="section section-alt" id="skills">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Capabilities" %}</div>
-      <h2>{% translate "Skills matrix" %}</h2>
-      <p>{% translate "Hands-on infrastructure, networking and development skills — rated from 1 to 5." %}</p>
+      <div class="section-kicker">{{ sections.skills.kicker }}</div>
+      <h2>{{ sections.skills.title }}</h2>
+      {% if sections.skills.subtitle %}<p>{{ sections.skills.subtitle }}</p>{% endif %}
     </div>
     <div class="skills-grid">
       {% for group in skill_groups %}
@@ -178,12 +207,13 @@
 </section>
 {% endif %}
 
-{% if profile.show_experience and experiences %}
+{% if sections.experience.visible and experiences %}
 <section class="section" id="experience">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Track record" %}</div>
-      <h2>{% translate "Experience" %}</h2>
+      <div class="section-kicker">{{ sections.experience.kicker }}</div>
+      <h2>{{ sections.experience.title }}</h2>
+      {% if sections.experience.subtitle %}<p>{{ sections.experience.subtitle }}</p>{% endif %}
     </div>
     <div class="timeline">
       {% for experience in experiences %}
@@ -221,12 +251,13 @@
 </section>
 {% endif %}
 
-{% if profile.show_projects and projects %}
+{% if sections.projects.visible and projects %}
 <section class="section section-alt" id="projects">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Portfolio" %}</div>
-      <h2>{% translate "Featured projects" %}</h2>
+      <div class="section-kicker">{{ sections.projects.kicker }}</div>
+      <h2>{{ sections.projects.title }}</h2>
+      {% if sections.projects.subtitle %}<p>{{ sections.projects.subtitle }}</p>{% endif %}
     </div>
     <div class="card-grid">
       {% for project in projects %}
@@ -276,11 +307,13 @@
 </section>
 {% endif %}
 
+{% if sections.education.visible %}
 <section class="section" id="education">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Credentials" %}</div>
-      <h2>{% translate "Education & certifications" %}</h2>
+      <div class="section-kicker">{{ sections.education.kicker }}</div>
+      <h2>{{ sections.education.title }}</h2>
+      {% if sections.education.subtitle %}<p>{{ sections.education.subtitle }}</p>{% endif %}
     </div>
     <div class="edu-grid">
       {% for item in education %}
@@ -302,19 +335,22 @@
           <div class="meta">{{ item.issuer }}{% if item.issue_date %} · {{ item.issue_date|fdate }}{% endif %}</div>
           {% if item.credential_id %}<p class="desc">{% translate "Credential ID" %}: <span class="ltr" dir="ltr">{{ item.credential_id }}</span></p>{% endif %}
           {% if item.url %}<a class="link-btn" href="{{ item.url }}" target="_blank" rel="noopener"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>{% translate "Verify" %}</a>{% endif %}
+          {% if item.image %}<img class="cert-thumb" src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy" width="800" height="500">{% endif %}
         </div>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
-{% if profile.show_testimonials and testimonials %}
+{% if sections.testimonials.visible and testimonials %}
 <section class="section section-alt" id="testimonials">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "References" %}</div>
-      <h2>{% translate "What colleagues say" %}</h2>
+      <div class="section-kicker">{{ sections.testimonials.kicker }}</div>
+      <h2>{{ sections.testimonials.title }}</h2>
+      {% if sections.testimonials.subtitle %}<p>{{ sections.testimonials.subtitle }}</p>{% endif %}
     </div>
     <div class="quote-grid">
       {% for testimonial in testimonials %}
@@ -336,12 +372,13 @@
 </section>
 {% endif %}
 
+{% if sections.contact.visible %}
 <section class="section" id="contact">
   <div class="container">
     <div class="section-head">
-      <div class="section-kicker">{% translate "Contact" %}</div>
-      <h2>{% translate "Let's work together" %}</h2>
-      <p>{% translate "Need someone who can take a server from bare metal to production? Send a message." %}</p>
+      <div class="section-kicker">{{ sections.contact.kicker }}</div>
+      <h2>{{ sections.contact.title }}</h2>
+      {% if sections.contact.subtitle %}<p>{{ sections.contact.subtitle }}</p>{% endif %}
     </div>
     <div class="contact-grid">
       <aside>
@@ -414,4 +451,5 @@
     </div>
   </div>
 </section>
+{% endif %}
 {% endblock %}

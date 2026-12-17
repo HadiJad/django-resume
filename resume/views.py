@@ -17,10 +17,12 @@ from django.views.decorators.http import require_POST
 
 from resume.forms import ContactForm
 from resume.models import (
+    Capability,
     Certification,
     Education,
     Experience,
     Message,
+    PageSection,
     Project,
     Profile,
     SiteSettings,
@@ -82,6 +84,88 @@ def _skill_groups(lang: str):
             }
         )
     return [group for group in groups.values() if group["skills"]]
+
+
+def _default_sections() -> dict[str, dict[str, str]]:
+    """Built-in bilingual fallback text for each public section."""
+    return {
+        "about": {
+            "kicker": _("Profile"),
+            "title": _("About me"),
+            "subtitle": "",
+        },
+        "capabilities": {
+            "kicker": _("Capabilities"),
+            "title": _("What I can do"),
+            "subtitle": _("Services and capabilities I deliver from infrastructure to production web applications."),
+        },
+        "skills": {
+            "kicker": _("Capabilities"),
+            "title": _("Skills matrix"),
+            "subtitle": _("Hands-on infrastructure, networking and development skills — rated from 1 to 5."),
+        },
+        "experience": {
+            "kicker": _("Track record"),
+            "title": _("Experience"),
+            "subtitle": "",
+        },
+        "projects": {
+            "kicker": _("Portfolio"),
+            "title": _("Featured projects"),
+            "subtitle": "",
+        },
+        "education": {
+            "kicker": _("Credentials"),
+            "title": _("Education & certifications"),
+            "subtitle": "",
+        },
+        "testimonials": {
+            "kicker": _("References"),
+            "title": _("What colleagues say"),
+            "subtitle": "",
+        },
+        "contact": {
+            "kicker": _("Contact"),
+            "title": _("Let's work together"),
+            "subtitle": _("Need someone who can take a server from bare metal to production? Send a message."),
+        },
+    }
+
+
+def _page_sections(lang: str) -> dict[str, dict]:
+    """Return editable section headings, subtitles and visibility flags."""
+    PageSection.ensure_defaults()
+    rows = {row.key: row for row in PageSection.objects.all()}
+    defaults = _default_sections()
+    sections: dict[str, dict] = {}
+    for key, fallback in defaults.items():
+        obj = rows.get(key)
+        entry: dict = {
+            "key": key,
+            "visible": obj.is_visible if obj else True,
+        }
+        for field in ("kicker", "title", "subtitle"):
+            value = getattr(obj, f"{field}_{lang}", "") if obj else ""
+            entry[field] = value.strip() if value and value.strip() else fallback[field]
+        sections[key] = entry
+    return sections
+
+
+def _capabilities(lang: str) -> list[Capability]:
+    items: list[Capability] = []
+    for capability in Capability.objects.filter(is_active=True):
+        primary = capability.title_fa if lang == "fa" else capability.title_en
+        secondary = capability.title_en if lang == "fa" else capability.title_fa
+        capability.public_title = primary or secondary
+        primary_desc = (
+            capability.description_fa if lang == "fa" else capability.description_en
+        )
+        secondary_desc = (
+            capability.description_en if lang == "fa" else capability.description_fa
+        )
+        capability.public_description = primary_desc or secondary_desc
+        items.append(capability)
+    return items
 
 
 def _seo_context(request, profile: Profile, site: SiteSettings | None, lang: str) -> dict:
@@ -201,6 +285,8 @@ def home_context(request, contact_form=None) -> dict:
         "testimonials": Testimonial.objects.filter(published=True),
         "social_links": SocialLink.objects.all(),
         "skill_groups": _skill_groups(lang),
+        "capabilities": _capabilities(lang),
+        "sections": _page_sections(lang),
         "stats": stats,
         "contact_form": contact_form or ContactForm(),
         "current_role": experiences[0] if experiences else None,
@@ -250,6 +336,7 @@ def cv_print(request):
         "education": Education.objects.all(),
         "certifications": Certification.objects.all(),
         "skill_groups": _skill_groups(lang),
+        "capabilities": _capabilities(lang),
         "projects": Project.objects.all()[:6],
         "social_links": SocialLink.objects.all(),
         "summary": _localized(profile, "summary"),

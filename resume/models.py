@@ -102,11 +102,6 @@ class Profile(ImageResizeMixin, SingletonModel):
 
     cv_pdf = models.FileField(_("CV (PDF)"), upload_to="cv/", blank=True)
 
-    show_skills = models.BooleanField(_("Show skills section"), default=True)
-    show_experience = models.BooleanField(_("Show experience section"), default=True)
-    show_projects = models.BooleanField(_("Show projects section"), default=True)
-    show_testimonials = models.BooleanField(_("Show testimonials section"), default=True)
-
     updated_at = models.DateTimeField(_("Updated at"), auto_now=True)
 
     class Meta:
@@ -155,6 +150,89 @@ class Profile(ImageResizeMixin, SingletonModel):
         done = sum(1 for _key, _label, ok in checks if ok)
         percent = round(done * 100 / len(checks))
         return {"checks": checks, "done": done, "total": len(checks), "percent": percent}
+
+
+class Capability(ImageResizeMixin, models.Model):
+    """A service / capability card shown on the public resume."""
+
+    ICON_CHOICES = [
+        ("server", _("Infrastructure")),
+        ("network", _("Networking")),
+        ("code", _("Web development")),
+        ("sparkles", _("AI / RAG")),
+        ("zap", _("Automation")),
+        ("wrench", _("Tools")),
+        ("shield", _("Security")),
+        ("database", _("Database")),
+        ("globe", _("Web / Cloud")),
+        ("skills", _("General")),
+    ]
+
+    resize_fields = {"image": 800}
+
+    title_en = models.CharField(_("Title (English)"), max_length=160)
+    title_fa = models.CharField(_("Title (Persian)"), max_length=160)
+    description_en = models.TextField(_("Description (English)"), blank=True)
+    description_fa = models.TextField(_("Description (Persian)"), blank=True)
+    icon = models.CharField(_("Icon"), max_length=20, choices=ICON_CHOICES, default="server")
+    image = models.ImageField(_("Image"), upload_to="capabilities/", blank=True)
+    is_active = models.BooleanField(_("Visible"), default=True)
+    order = models.PositiveIntegerField(_("Order"), default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = _("Capability")
+        verbose_name_plural = _("Capabilities")
+
+    def __str__(self) -> str:
+        return self.title_en
+
+
+class PageSection(models.Model):
+    """Editable heading, subtitle and visibility for each public section."""
+
+    class Key(models.TextChoices):
+        ABOUT = "about", _("About")
+        CAPABILITIES = "capabilities", _("Capabilities")
+        SKILLS = "skills", _("Skills")
+        EXPERIENCE = "experience", _("Experience")
+        PROJECTS = "projects", _("Projects")
+        EDUCATION = "education", _("Education & certifications")
+        TESTIMONIALS = "testimonials", _("Testimonials")
+        CONTACT = "contact", _("Contact")
+
+    key = models.CharField(_("Section"), max_length=32, unique=True, choices=Key.choices)
+    is_visible = models.BooleanField(_("Visible"), default=True)
+    kicker_en = models.CharField(
+        _("Kicker (English)"), max_length=120, blank=True,
+        help_text=_("Small label above the heading. Leave blank to use the default."),
+    )
+    kicker_fa = models.CharField(_("Kicker (Persian)"), max_length=120, blank=True)
+    title_en = models.CharField(
+        _("Heading (English)"), max_length=160, blank=True,
+        help_text=_("Leave blank to use the default heading."),
+    )
+    title_fa = models.CharField(_("Heading (Persian)"), max_length=160, blank=True)
+    subtitle_en = models.TextField(
+        _("Subtitle (English)"), blank=True,
+        help_text=_("Optional text below the heading. Leave blank to use the default."),
+    )
+    subtitle_fa = models.TextField(_("Subtitle (Persian)"), blank=True)
+
+    class Meta:
+        ordering = ["id"]
+        verbose_name = _("Page section")
+        verbose_name_plural = _("Page sections")
+
+    def __str__(self) -> str:
+        return self.get_key_display()
+
+    @classmethod
+    def ensure_defaults(cls) -> None:
+        existing = set(cls.objects.values_list("key", flat=True))
+        missing = [key for key in cls.Key.values if key not in existing]
+        if missing:
+            cls.objects.bulk_create([cls(key=key) for key in missing])
 
 
 class Skill(models.Model):

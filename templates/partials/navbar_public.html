@@ -9,12 +9,13 @@
       <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="#about">{% translate "About" %}</a>
-      {% if not profile or profile.show_skills %}<a href="#skills">{% translate "Skills" %}</a>{% endif %}
-      {% if not profile or profile.show_experience %}<a href="#experience">{% translate "Experience" %}</a>{% endif %}
-      {% if not profile or profile.show_projects %}<a href="#projects">{% translate "Projects" %}</a>{% endif %}
-      <a href="#education">{% translate "Education" %}</a>
-      <a href="#contact">{% translate "Contact" %}</a>
+      {% if not sections or sections.about.visible %}<a href="#about">{% translate "About" %}</a>{% endif %}
+      {% if capabilities and sections.capabilities.visible %}<a href="#capabilities">{% translate "Capabilities" %}</a>{% endif %}
+      {% if skill_groups and sections.skills.visible %}<a href="#skills">{% translate "Skills" %}</a>{% endif %}
+      {% if experiences and sections.experience.visible %}<a href="#experience">{% translate "Experience" %}</a>{% endif %}
+      {% if projects and sections.projects.visible %}<a href="#projects">{% translate "Projects" %}</a>{% endif %}
+      {% if not sections or sections.education.visible %}<a href="#education">{% translate "Education" %}</a>{% endif %}
+      {% if not sections or sections.contact.visible %}<a href="#contact">{% translate "Contact" %}</a>{% endif %}
     </div>
     <div class="nav-actions">
       <details class="menu lang-menu">

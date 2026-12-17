@@ -1,7 +1,7 @@
 /* django-resume service worker: offline app shell and static asset cache. */
 'use strict';
 
-const CACHE_VERSION = 'django-resume-v1';
+const CACHE_VERSION = 'django-resume-v2';
 const OFFLINE_URL = '/offline/';
 
 const PRECACHE_URLS = [

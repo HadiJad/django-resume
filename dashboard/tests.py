@@ -15,7 +15,7 @@ from django.urls import reverse
 
 from dashboard.auth import clear_failed_attempts, lock_remaining_seconds
 from dashboard.registry import SPECS
-from resume.models import Message, Profile, Skill
+from resume.models import Capability, Certification, Message, PageSection, Profile, Skill
 
 User = get_user_model()
 
@@ -152,6 +152,14 @@ class DashboardPageTests(DashboardTestCase):
         )
         self.assertEqual(response.status_code, 200)
 
+    def test_read_only_page_sections_have_no_create_or_delete_actions(self):
+        response = self.client.get(reverse("dash_list", kwargs={"slug": "page-sections"}))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, reverse("dash_add", kwargs={"slug": "page-sections"}))
+        self.assertNotContains(response, "/delete/")
+        response = self.client.get(reverse("dash_add", kwargs={"slug": "page-sections"}))
+        self.assertEqual(response.status_code, 404)
+
     def test_overview_shows_content_hints(self):
         Profile.objects.filter(pk=1).update(email="", full_name="Hadi")
         response = self.client.get(reverse("dash_home"), {"lang": "en"})
@@ -166,7 +174,7 @@ class DashboardPageTests(DashboardTestCase):
         response = self.client.get(reverse("dash_home"), {"lang": "fa"})
         self.assertContains(response, 'dir="rtl"')
 
-    def test_language_switch_translates_dashboard(self):
+    def test_dashboard_numbers_are_localized_in_persian(self):
         response = self.client.get(reverse("dash_security"), {"lang": "fa"})
         self.assertContains(response, "پس از ۹۰۰ ثانیه بی‌فعالیتی")
         self.assertContains(response, "۵ تلاش ناموفق")
@@ -300,3 +308,115 @@ class PhotoUploadTests(DashboardTestCase):
 
         public = self.client.get(reverse("home"), {"lang": "en"})
         self.assertContains(public, profile.photo.url)
+
+
+class ContentManagementTests(DashboardTestCase):
+    def setUp(self):
+        super().setUp()
+        call_command("seed_resume", stdout=StringIO())
+
+    def _image(self):
+        from io import BytesIO
+
+        from PIL import Image
+
+        buffer = BytesIO()
+        Image.new("RGB", (1000, 700), (30, 90, 200)).save(buffer, format="JPEG")
+        return SimpleUploadedFile("capability.jpg", buffer.getvalue(), content_type="image/jpeg")
+
+    def test_capability_crud_with_image_and_public_render(self):
+        response = self.client.post(
+            reverse("dash_add", kwargs={"slug": "capabilities"}),
+            {
+                "title_en": "Cloud Migration",
+                "title_fa": "مهاجرت ابری",
+                "description_en": "Move services to the cloud safely.",
+                "description_fa": "انتقال امن سرویس‌ها به ابر.",
+                "icon": "globe",
+                "is_active": "on",
+                "order": "5",
+                "image": self._image(),
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        capability = Capability.objects.get(title_en="Cloud Migration")
+        self.assertTrue(capability.image)
+        public = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertContains(public, "Cloud Migration")
+        self.assertContains(public, "Move services to the cloud safely.")
+        self.assertContains(public, capability.image.url)
+
+        response = self.client.post(
+            reverse("dash_edit", kwargs={"slug": "capabilities", "pk": capability.pk}),
+            {
+                "title_en": "Cloud Migration Updated",
+                "title_fa": "مهاجرت ابری",
+                "description_en": "Updated description.",
+                "description_fa": "توضیح به‌روز.",
+                "icon": "globe",
+                "order": "5",
+                # is_active omitted -> unchecked / hidden
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        capability.refresh_from_db()
+        self.assertFalse(capability.is_active)
+        public = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertNotContains(public, "Cloud Migration Updated")
+
+        response = self.client.post(
+            reverse("dash_delete", kwargs={"slug": "capabilities", "pk": capability.pk})
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Capability.objects.filter(pk=capability.pk).exists())
+
+    def test_page_section_heading_and_visibility_are_editable(self):
+        section = PageSection.objects.get(key="skills")
+        response = self.client.post(
+            reverse("dash_edit", kwargs={"slug": "page-sections", "pk": section.pk}),
+            {
+                "key": "skills",
+                "is_visible": "on",
+                "kicker_en": "Custom Kicker",
+                "kicker_fa": "برچسب دلخواه",
+                "title_en": "Custom Skills Heading",
+                "title_fa": "عنوان مهارت‌ها",
+                "subtitle_en": "Custom subtitle text.",
+                "subtitle_fa": "زیرعنوان دلخواه",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        section.refresh_from_db()
+        self.assertTrue(section.is_visible)
+        public = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertContains(public, "Custom Skills Heading")
+        self.assertContains(public, "Custom subtitle text.")
+
+        response = self.client.post(
+            reverse("dash_edit", kwargs={"slug": "page-sections", "pk": section.pk}),
+            {
+                "key": "skills",
+                "kicker_en": "Custom Kicker",
+                "kicker_fa": "برچسب دلخواه",
+                "title_en": "Custom Skills Heading",
+                "title_fa": "عنوان مهارت‌ها",
+                "subtitle_en": "Custom subtitle text.",
+                "subtitle_fa": "زیرعنوان دلخواه",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        section.refresh_from_db()
+        self.assertFalse(section.is_visible)
+        public = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertNotContains(public, 'id="skills"')
+        self.assertNotContains(public, "Custom Skills Heading")
+
+    def test_certification_image_is_rendered_publicly(self):
+        certification = Certification.objects.create(
+            name="MTCNA",
+            issuer="MikroTik",
+            image=self._image(),
+            order=1,
+        )
+        public = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertContains(public, certification.image.url)

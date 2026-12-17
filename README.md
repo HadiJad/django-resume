@@ -28,9 +28,13 @@ and a complete 15-minute idle sign-out policy.
   badges, contact-hours badge, optional “available from” timestamp and CV PDF.
 - Headline statistics (years in IT, projects, skills; optional insurance
   record that is private by default).
-- Professional summary, grouped skill matrix, experience timeline with
-  quantified achievements, featured/completed projects, certifications,
-  education, published testimonials and social links.
+- Professional summary, editable capability cards, grouped skill matrix,
+  experience timeline with quantified achievements, featured/completed
+  projects, certifications (with optional images), education, published
+  testimonials and social links.
+- Every public section (About, Capabilities, Skills, Experience, Projects,
+  Education & certifications, Testimonials, Contact) has an editable bilingual
+  heading, kicker and subtitle plus a visibility toggle.
 - Contact form that stores messages in the dashboard inbox (honeypot-free,
   server-side validation, Persian/Arabic digit normalization).
 - SEO: description, canonical URL, Open Graph tags, JSON-LD `Person`,
@@ -44,10 +48,12 @@ and a complete 15-minute idle sign-out policy.
 - Overview: completeness meter, unread inbox count, last login, quick links,
   recent messages and **“Content needing attention”** hints for missing facts.
 - Profile and site settings with photo upload (server-side thumbnails: profile
-  512 px, projects 1200 px, certifications 800 px, testimonials 256 px,
-  Open Graph 1200 px).
-- Generic CRUD for skills, experience, achievements, projects, education,
-  certifications, testimonials and social links.
+  512 px, capabilities 800 px, projects 1200 px, certifications 800 px,
+  testimonials 256 px, Open Graph 1200 px).
+- Generic CRUD for skills, capabilities, experience, achievements, projects,
+  education, certifications, testimonials and social links.
+- Page sections manager for the bilingual heading, kicker, subtitle and
+  visibility of every public section.
 - Inbox with read/unread toggling and message detail.
 - Security page with password change, last login and the active session
   policy.
@@ -57,6 +63,24 @@ and a complete 15-minute idle sign-out policy.
   `static/css/tokens.css`.
 - Language menu with Iranian and UK flags; `?lang=fa|en` links work without
   JavaScript.
+
+**Content managed from the dashboard:**
+
+| Area | Dashboard page | Editable content |
+|------|----------------|------------------|
+| Profile & contact | Profile | Photo, name, bilingual job title/tagline/summary, location, email, phone + visibility, Telegram/GitHub/LinkedIn/website URLs, availability badge, available-from datetime, remote/relocation preferences, years in IT, insurance record + visibility, contact hours, CV PDF |
+| Capabilities | Capabilities | Bilingual title/description, icon, image, visibility, order |
+| Skills | Skills | Bilingual name/note, category, level 1–5, order |
+| Experience | Experience | Company, bilingual role/location/description, start/end dates, current flag, order |
+| Achievements | Achievements | Parent experience, bilingual text, order |
+| Projects | Projects | Bilingual title/summary/description, slug, status, tech stack, image, repo/live URLs, featured flag, dates, order |
+| Education | Education | Bilingual degree/field/description, institution, dates, order |
+| Certifications | Certifications | Name, issuer, issue date, credential ID, verification URL, image, order |
+| Testimonials | Testimonials | Author, role/company, bilingual quote, date, avatar, published flag, order |
+| Social links | Social links | Platform, URL, icon, order |
+| Page sections | Page sections | Visibility and bilingual kicker/heading/subtitle for all eight public sections (blank fields fall back to built-in defaults) |
+| Site settings | Site settings | Bilingual site name, meta description and footer note, social share image, accent color, default language, contact email |
+| Messages | Messages | Read/unread toggle, detail view, delete |
 
 ### Interaction components
 
@@ -210,7 +234,7 @@ directory and are idempotent where possible.
 | `bash start.sh [--dev]` | Starts systemd service when available, otherwise daemonized Gunicorn on `0.0.0.0:$PORT` with `run/gunicorn.pid`. Refuses to start on an occupied port. `--dev` runs `manage.py runserver`. |
 | `bash stop.sh` | Stops systemd service or the PID-file process; cleans stale PID files. |
 | `bash restart.sh` | `stop` + `start` (or `systemctl restart`). Changing `PORT` in `.env` and running this moves the service. |
-| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | Backs up `db.sqlite3` and `media/` to `backups/update-<timestamp>/`, fetches and fast-forwards the latest GitHub source (saves local edits with `git stash`; `--force` resets tracked code only), updates dependencies (online/offline), refreshes GeoIP, stops the service, migrates (auto-restores the database on failure), collects static, compiles translations and restarts. `.env`, `db.sqlite3` and `media/` are preserved. |
+| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | Backs up `db.sqlite3` and `media/` to `backups/update-<timestamp>/`, fetches and fast-forwards the latest GitHub source (saves local edits with `git stash`; `--force` resets tracked code only), updates dependencies (online/offline), refreshes GeoIP, stops the service, migrates (auto-restores the database on failure), runs the idempotent seed for missing capabilities/page sections, collects static, compiles translations and restarts. `.env`, `db.sqlite3` and `media/` are preserved. |
 | `bash uninstall.sh [--yes] [--backup]` | Removes the systemd unit, cron entry, venv, runtime/log/static artifacts and the project directory; `--backup` archives the database and media first. |
 
 systemd unit template: `deploy/django-resume.service` (User/Group, working
@@ -253,8 +277,10 @@ warning and uses the PID-file fallback plus a cron `@reboot` entry when
 The suite covers digit/date utilities, Jalali round-trips, GeoIP/language
 resolution, profile completeness, seed idempotency, contact form → Message,
 public page rendering in both languages, offline asset audit, login rate
-limiting, idle middleware, dashboard routes, CRUD, inbox and photo resize.
-Current result: **58 tests, all passing** (including PWA manifest, service worker and offline page).
+limiting, idle middleware, dashboard routes, CRUD, inbox, photo resize,
+capability/page-section content management and certification images.
+Current result: **64 tests, all passing** (including PWA manifest, service
+worker, offline page and full dashboard CMS coverage).
 
 Useful manual checks:
 
@@ -299,6 +325,8 @@ bash install.sh --offline --yes 2>&1 | grep -P "[\x{0600}-\x{06FF}]"
    `manage.py compilemessages -l fa`.
 8. Add tests: CRUD page renders, filter JSON contains the column, and any
    public rendering is translated correctly.
+9. If the new model adds public section content, seed defaults from
+   `seed_resume` and run it after migrations in `update.sh`.
 
 ---
 

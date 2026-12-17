@@ -199,6 +199,9 @@ if ! "$PY" manage.py migrate --noinput; then
   die "Database migration failed; previous database restored and service restarted."
 fi
 
+log "Ensuring default content sections and capabilities exist."
+"$PY" manage.py seed_resume >/dev/null || warn "Could not run seed_resume; existing content is unchanged."
+
 log "Collecting static files."
 "$PY" manage.py collectstatic --noinput --clear >/dev/null
 if command -v msgfmt >/dev/null 2>&1; then

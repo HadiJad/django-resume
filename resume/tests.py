@@ -17,8 +17,11 @@ from django.utils import timezone, translation
 from resume import utils
 from resume.models import (
     Achievement,
+    Capability,
+    Education,
     Experience,
     Message,
+    PageSection,
     Profile,
     Project,
     SiteSettings,
@@ -250,11 +253,15 @@ class SeedCommandTests(TestCase):
         self.assertEqual(Project.objects.count(), counts["projects"])
         self.assertEqual(Achievement.objects.count(), counts["achievements"])
         self.assertIn("already present", second.getvalue())
+        self.assertGreater(Capability.objects.count(), 0)
+        self.assertEqual(PageSection.objects.count(), len(PageSection.Key.values))
 
     def test_seed_creates_profile_and_settings(self):
         call_command("seed_resume", stdout=StringIO())
         self.assertTrue(Profile.objects.filter(pk=1).exists())
         self.assertTrue(SiteSettings.objects.filter(pk=1).exists())
+        self.assertTrue(Capability.objects.exists())
+        self.assertEqual(PageSection.objects.count(), len(PageSection.Key.values))
 
 
 class ContactFormTests(TestCase):
@@ -337,6 +344,27 @@ class PublicSiteTests(TestCase):
         self.assertEqual(response["X-Frame-Options"], "DENY")
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertEqual(response["Referrer-Policy"], "strict-origin-when-cross-origin")
+
+    def test_capabilities_and_page_sections_render(self):
+        Capability.objects.create(
+            title_en="Custom Capability",
+            title_fa="توانمندی سفارشی",
+            description_en="Capability description.",
+            description_fa="توضیح توانمندی.",
+            icon="shield",
+            order=1,
+        )
+        section = PageSection.objects.get(key="about")
+        section.kicker_en = "Custom About Kicker"
+        section.title_en = "Custom About Heading"
+        section.save()
+        en = self.client.get(reverse("home"), {"lang": "en"})
+        self.assertContains(en, "Custom Capability")
+        self.assertContains(en, "Capability description.")
+        self.assertContains(en, "Custom About Heading")
+        fa = self.client.get(reverse("home"), {"lang": "fa"})
+        self.assertContains(fa, "توانمندی سفارشی")
+        self.assertContains(fa, "توضیح توانمندی.")
 
     def test_pwa_manifest_and_icons(self):
         for lang in ("fa", "en"):

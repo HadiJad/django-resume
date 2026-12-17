@@ -43,6 +43,20 @@
   </section>
   {% endif %}
 
+  {% if capabilities %}
+  <section class="cv-section">
+    <h2>{% translate "Capabilities" %}</h2>
+    <div class="cv-skills">
+      {% for capability in capabilities %}
+      <div class="cv-skill-group">
+        <h3>{{ capability.public_title }}</h3>
+        {% if capability.public_description %}<p>{{ capability.public_description }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if skill_groups %}
   <section class="cv-section">
     <h2>{% translate "Skills" %}</h2>

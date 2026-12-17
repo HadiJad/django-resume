@@ -155,3 +155,31 @@ aarch64, both wheelhouses were validated by resolving every pinned requirement
 with `pip install --dry-run --no-index --find-links vendor/wheels/aarch64`
 using the `manylinux_2_28_aarch64` platform tag for CPython 3.10 and 3.14.
 Executing aarch64 binaries requires an aarch64 host, which was not available.
+
+## D15. Complete dashboard CMS coverage
+
+The admin dashboard now manages every public content item without touching
+code or the secondary Django admin:
+
+- **Capabilities** (`Capability`) were added as a first-class bilingual model
+  (title, description, icon, image, visibility, order) so the public
+  "What I can do" cards are editable and image-capable. `seed_resume` creates
+  four idempotent defaults; `update.sh` runs it after migrations so existing
+  installations receive them once without overwriting later edits.
+- **Page sections** (`PageSection`) hold visibility and bilingual kicker,
+  heading and subtitle for all eight public sections. The legacy
+  `Profile.show_skills`, `show_experience`, `show_projects` and
+  `show_testimonials` flags are copied into `PageSection` by migration
+  `0003_seed_page_sections` and removed by `0004_remove_profile_section_toggles`;
+  blank overrides fall back to the translated defaults in
+  `resume/views.py::_default_sections()`. `PageSection` is intentionally
+  read-only for creation/deletion in the dashboard (fixed key set, edit only),
+  and the generic list template hides delete actions when `can_delete=False`.
+- **Certification images** already existed in the data model and form; they are
+  now rendered publicly with a theme-token thumbnail, and capability images are
+  rendered with the same resize pipeline (800 px). All other image areas
+  (profile photo, projects, testimonial avatars, OG image, CV PDF) remain
+  editable from the dashboard.
+- Tests were extended for capability CRUD/image/public rendering, page-section
+  heading and visibility editing, read-only page-section guards, certification
+  image rendering and public rendering in both languages (64 tests total).

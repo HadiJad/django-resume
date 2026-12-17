@@ -10,6 +10,18 @@ class ProfileAdmin(admin.ModelAdmin):
     list_display = ("full_name", "job_title_en", "updated_at")
 
 
+@admin.register(models.Capability)
+class CapabilityAdmin(admin.ModelAdmin):
+    list_display = ("title_en", "icon", "is_active", "order")
+    list_filter = ("is_active", "icon")
+
+
+@admin.register(models.PageSection)
+class PageSectionAdmin(admin.ModelAdmin):
+    list_display = ("key", "title_en", "title_fa", "is_visible")
+    list_filter = ("is_visible",)
+
+
 @admin.register(models.Skill)
 class SkillAdmin(admin.ModelAdmin):
     list_display = ("name_en", "category", "level", "order")

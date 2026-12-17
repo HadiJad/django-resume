@@ -55,8 +55,8 @@
 
   <section class="panel stat-panel">
     <div class="panel-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-database"/></svg></div>
-    <div class="stat-number">{{ counts.skills|digits }} · {{ counts.experience|digits }} · {{ counts.projects|digits }}</div>
-    <div class="stat-caption">{% translate "Skills · Experience · Projects" %}</div>
+    <div class="stat-number">{{ counts.skills|digits }} · {{ counts.capabilities|digits }} · {{ counts.experience|digits }} · {{ counts.projects|digits }}</div>
+    <div class="stat-caption">{% translate "Skills · Capabilities · Experience · Projects" %}</div>
   </section>
 
   <section class="panel">
@@ -65,10 +65,12 @@
     </div>
     <div class="quick-links">
       <a class="quick-link" href="{% url 'dash_list' slug='skills' %}"><svg class="icon" aria-hidden="true"><use href="#i-skills"/></svg>{% translate "Skills" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='capabilities' %}"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>{% translate "Capabilities" %}</a>
       <a class="quick-link" href="{% url 'dash_list' slug='experience' %}"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>{% translate "Experience" %}</a>
       <a class="quick-link" href="{% url 'dash_list' slug='projects' %}"><svg class="icon" aria-hidden="true"><use href="#i-projects"/></svg>{% translate "Projects" %}</a>
       <a class="quick-link" href="{% url 'dash_list' slug='certifications' %}"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>{% translate "Certifications" %}</a>
       <a class="quick-link" href="{% url 'dash_list' slug='messages' %}"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg>{% translate "Messages" %}</a>
+      <a class="quick-link" href="{% url 'dash_list' slug='page-sections' %}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>{% translate "Page sections" %}</a>
       <a class="quick-link" href="{% url 'dash_settings' %}"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>{% translate "Site settings" %}</a>
     </div>
   </section>

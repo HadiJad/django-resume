@@ -10,9 +10,11 @@ from dashboard.widgets import PickerInput
 from resume.forms import DigitNormalizationMixin
 from resume.models import (
     Achievement,
+    Capability,
     Certification,
     Education,
     Experience,
+    PageSection,
     Profile,
     Project,
     SiteSettings,
@@ -66,10 +68,6 @@ class ProfileForm(BaseModelForm):
             "contact_hours_start",
             "contact_hours_end",
             "cv_pdf",
-            "show_skills",
-            "show_experience",
-            "show_projects",
-            "show_testimonials",
         ]
         widgets = {
             "available_from": PickerInput("datetime"),
@@ -78,6 +76,48 @@ class ProfileForm(BaseModelForm):
             "summary_en": forms.Textarea(attrs={"rows": 5}),
             "summary_fa": forms.Textarea(attrs={"rows": 5, "dir": "rtl"}),
         }
+
+
+class CapabilityForm(BaseModelForm):
+    class Meta:
+        model = Capability
+        fields = [
+            "title_en",
+            "title_fa",
+            "description_en",
+            "description_fa",
+            "icon",
+            "image",
+            "is_active",
+            "order",
+        ]
+        widgets = {
+            "description_en": forms.Textarea(attrs={"rows": 3}),
+            "description_fa": forms.Textarea(attrs={"rows": 3, "dir": "rtl"}),
+        }
+
+
+class PageSectionForm(BaseModelForm):
+    class Meta:
+        model = PageSection
+        fields = [
+            "key",
+            "is_visible",
+            "kicker_en",
+            "kicker_fa",
+            "title_en",
+            "title_fa",
+            "subtitle_en",
+            "subtitle_fa",
+        ]
+        widgets = {
+            "subtitle_en": forms.Textarea(attrs={"rows": 2}),
+            "subtitle_fa": forms.Textarea(attrs={"rows": 2, "dir": "rtl"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["key"].disabled = True
 
 
 class SkillForm(BaseModelForm):

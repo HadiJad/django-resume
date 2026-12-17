@@ -136,6 +136,9 @@
         <a class="sidebar-link {% if active == 'skills' %}is-active{% endif %}" href="{% url 'dash_list' slug='skills' %}">
           <svg class="icon" aria-hidden="true"><use href="#i-skills"/></svg><span>{% translate "Skills" %}</span>
         </a>
+        <a class="sidebar-link {% if active == 'capabilities' %}is-active{% endif %}" href="{% url 'dash_list' slug='capabilities' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span>{% translate "Capabilities" %}</span>
+        </a>
         <a class="sidebar-link {% if active == 'experience' %}is-active{% endif %}" href="{% url 'dash_list' slug='experience' %}">
           <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>{% translate "Experience" %}</span>
         </a>
@@ -156,6 +159,9 @@
         </a>
         <a class="sidebar-link {% if active == 'social-links' %}is-active{% endif %}" href="{% url 'dash_list' slug='social-links' %}">
           <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>{% translate "Social links" %}</span>
+        </a>
+        <a class="sidebar-link {% if active == 'page-sections' %}is-active{% endif %}" href="{% url 'dash_list' slug='page-sections' %}">
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg><span>{% translate "Page sections" %}</span>
         </a>
         <div class="sidebar-group">{% translate "Inbox & settings" %}</div>
         <a class="sidebar-link {% if active == 'messages' %}is-active{% endif %}" href="{% url 'dash_list' slug='messages' %}">

@@ -99,12 +99,14 @@
               <svg class="icon icon-sm" aria-hidden="true"><use href="#i-edit"/></svg>
             </a>
             {% endif %}
+            {% if spec.can_delete %}
             <form method="post" action="{{ row.delete_url }}" class="inline-form" data-confirm="{% translate 'Are you sure you want to delete this record?' %}">
               {% csrf_token %}
               <button type="submit" class="icon-btn icon-btn-sm danger" title="{% translate 'Delete' %}" aria-label="{% translate 'Delete' %}">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>
               </button>
             </form>
+            {% endif %}
           </td>
         </tr>
         {% empty %}
