@@ -14,3 +14,4 @@ staticfiles/
 *.log
 .coverage
 .pytest_cache/
+backups/

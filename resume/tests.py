@@ -338,6 +338,37 @@ class PublicSiteTests(TestCase):
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertEqual(response["Referrer-Policy"], "strict-origin-when-cross-origin")
 
+    def test_pwa_manifest_and_icons(self):
+        for lang in ("fa", "en"):
+            response = self.client.get(reverse("home"), {"lang": lang})
+            self.assertContains(response, 'rel="manifest"')
+            self.assertContains(response, 'name="theme-color"')
+            self.assertContains(response, "js/pwa.js")
+        manifest = self.client.get(reverse("webmanifest"))
+        self.assertEqual(manifest.status_code, 200)
+        self.assertIn("application/manifest+json", manifest["Content-Type"])
+        import json
+
+        data = json.loads(manifest.content.decode())
+        self.assertEqual(data["display"], "standalone")
+        self.assertEqual(data["start_url"], "/")
+        sizes = {icon["sizes"] for icon in data["icons"]}
+        self.assertIn("192x192", sizes)
+        self.assertIn("512x512", sizes)
+        for icon in data["icons"]:
+            icon_path = BASE_DIR / icon["src"].lstrip("/")
+            self.assertTrue(icon_path.is_file(), icon["src"])
+
+    def test_service_worker_and_offline_page(self):
+        sw = self.client.get(reverse("service_worker"))
+        self.assertEqual(sw.status_code, 200)
+        self.assertIn("javascript", sw["Content-Type"])
+        self.assertEqual(sw["Service-Worker-Allowed"], "/")
+        self.assertIn(b"addEventListener('fetch'", sw.content)
+        offline = self.client.get(reverse("offline"), {"lang": "en"})
+        self.assertEqual(offline.status_code, 200)
+        self.assertContains(offline, "offline")
+
 
 class OfflineAssetAuditTests(TestCase):
     """The offline-first guarantee is also enforced by the test suite."""

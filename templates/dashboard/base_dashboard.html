@@ -6,13 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% translate "Owner dashboard" %} — {{ SITE_NAME }}{% endblock %}</title>
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HadiJad Resume">
+  <link rel="manifest" href="{% url 'webmanifest' %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/icon-192.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon.png' %}">
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1120' : '#f4f6fb');
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
@@ -33,6 +44,7 @@
   <script src="{% static 'js/ui.js' %}" defer></script>
   <script src="{% static 'js/session-idle.js' %}" defer></script>
   <script src="{% static 'js/dashboard.js' %}" defer></script>
+  <script src="{% static 'js/pwa.js' %}" defer></script>
 </head>
 <body class="dashboard-body" data-idle-timeout="{{ idle_timeout }}"{% if site %} style="--accent: {{ site.accent_color }}; --accent-contrast: {{ site.accent_contrast }};"{% endif %}>
 {% include "partials/icons.html" %}

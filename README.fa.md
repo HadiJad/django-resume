@@ -15,6 +15,10 @@
 - **پشتهٔ فناوری:** Django 5.2 LTS، SQLite با WAL، Gunicorn با ۲ worker،
   WhiteNoise، Pillow، jdatetime، python-dotenv و geoip2/maxminddb (اختیاری).
 - **بدون CDN، فونت بیرونی، JS/CSS خارجی یا فراخوانی API در زمان اجرا.**
+- **آمادهٔ PWA روی موبایل:** مانیفست نصب‌پذیر، آیکون‌های اپ، سرویس‌ورکر آفلاین
+  و صفحهٔ جایگزین ذخیره‌شده برای قطعی اتصال.
+- **راهنمای توسعه‌دهنده:** [`docs/DEVELOPER.fa.md`](docs/DEVELOPER.fa.md)
+  (فارسی) و [`docs/DEVELOPER.md`](docs/DEVELOPER.md) (انگلیسی).
 
 ---
 
@@ -34,6 +38,8 @@
 - SEO: توضیحات، نشانی canonical، تگ‌های Open Graph، داده‌های ساخت‌یافتهٔ
   JSON-LD از نوع Person، فایل `sitemap.xml` و `robots.txt`.
 - نمای چاپ `/cv/print/` با فایل `print.css` مخصوص چاپ (بدون نوار منو و ساعت).
+- پشتیبانی PWA: مسیر `/manifest.webmanifest`، سرویس‌ورکر ریشه‌ای `/sw.js`،
+  آیکون‌های PNG ۱۹۲/۵۱۲/maskable، آیکون Apple و صفحهٔ آفلاین `/offline/`.
 
 ### داشبورد مدیر (`/dashboard/`)
 
@@ -209,7 +215,7 @@ bash start.sh --dev           # runserver روی 0.0.0.0:$PORT
 | `bash start.sh [--dev]` | شروع سرویس systemd در صورت وجود، وگرنه Gunicorn دیمن روی `0.0.0.0:$PORT` با `run/gunicorn.pid`. اگر پورت اشغال باشد خطا می‌دهد. `--dev` دستور runserver را اجرا می‌کند. |
 | `bash stop.sh` | توقف سرویس systemd یا فرایند PID و پاک‌کردن فایل PID قدیمی. |
 | `bash restart.sh` | توقف و شروع دوباره (یا `systemctl restart`). با تغییر `PORT` در `.env` و اجرای این فرمان، سرویس جابه‌جا می‌شود. |
-| `bash update.sh [--force] [--refresh-wheels]` | به‌روزرسانی git (یا reset با `--force`)، نصب وابستگی‌ها (آنلاین/آفلاین)، تازه‌سازی GeoIP، مهاجرت، استاتیک، ترجمه و راه‌اندازی دوباره. |
+| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | پشتیبان‌گیری از `db.sqlite3` و `media/` در `backups/update-<timestamp>/`، دریافت و fast-forward آخرین کد GitHub (تغییرات محلی کد با `git stash` حفظ می‌شود؛ `--force` فقط کد ردیابی‌شده را reset می‌کند)، نصب وابستگی‌ها (آنلاین/آفلاین)، تازه‌سازی GeoIP، توقف سرویس، مهاجرت (بازگردانی خودکار پایگاه داده در خطا)، استاتیک، ترجمه و راه‌اندازی دوباره. فایل‌های `.env`، `db.sqlite3` و `media/` حفظ می‌شوند. |
 | `bash uninstall.sh [--yes] [--backup]` | حذف واحد systemd، ورودی cron، venv، فایل‌های اجرا/لاگ/استاتیک و کل پوشهٔ پروژه؛ `--backup` پیش از حذف از پایگاه داده و media نسخهٔ پشتیبان می‌سازد. |
 
 قالب واحد systemd در `deploy/django-resume.service` است (کاربر/گروه، پوشهٔ
@@ -252,7 +258,7 @@ bash start.sh --dev           # runserver روی 0.0.0.0:$PORT
 GeoIP، تکمیل پروفایل، تکرارپذیری seed، فرم تماس → پیام، رندر صفحهٔ عمومی در
 دو زبان، بازرسی آفلاین دارایی‌ها، محدودیت ورود، middleware بی‌فعالیتی،
 مسیرهای داشبورد، CRUD، صندوق پیام و تغییر اندازهٔ عکس است.
-نتیجهٔ فعلی: **۵۶ آزمون، همه موفق**.
+نتیجهٔ فعلی: **۵۸ آزمون، همه موفق** (شامل مانیفست PWA، سرویس‌ورکر و صفحهٔ آفلاین).
 
 بررسی‌های دستی مفید:
 
@@ -325,14 +331,16 @@ bash install.sh --offline --yes 2>&1 | grep -P "[\x{0600}-\x{06FF}]"
 
 ```
 config/            تنظیمات، URLها، WSGI
-resume/            مدل‌ها، ویوهای عمومی، فرم‌ها، i18n، فرمان seed، آزمون‌ها
+resume/            مدل‌ها، ویوهای عمومی، فرم‌ها، i18n، مسیرهای PWA، seed، آزمون‌ها
 dashboard/         احراز هویت، middleware بی‌فعالیتی، registry، CRUD، آزمون‌ها
-templates/         base، public، dashboard، registration، partials
-static/            css/، js/، fonts/، vendor/jalaali.js، img/
+templates/         base، public (شامل offline)، dashboard، registration، partials
+static/            css/، js/ (شامل pwa.js)، sw.js، manifest.webmanifest،
+                   fonts/، vendor/jalaali.js، img/ (آیکون‌های PWA)
 locale/fa/         django.po و django.mo
 geoip/             پایگاه دادهٔ DB-IP و فایل انتساب
 vendor/wheels/     چرخ‌های نصب آفلاین (x86_64 و aarch64)
 deploy/            قالب واحد systemd
+docs/              راهنمای توسعه‌دهنده DEVELOPER.fa.md + DEVELOPER.md
 install.sh …       اسکریپت‌های چرخهٔ عمر
 DECISIONS.md       فرض‌ها و انحراف‌ها
 SUMMARY.md         شواهد معیارهای پذیرش

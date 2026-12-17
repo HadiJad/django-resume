@@ -13,6 +13,10 @@ and a complete 15-minute idle sign-out policy.
 - **Stack:** Django 5.2 LTS, SQLite (WAL), Gunicorn (2 workers), WhiteNoise,
   Pillow, jdatetime, python-dotenv, optional geoip2/maxminddb.
 - **No CDN, external fonts, external JS/CSS, or runtime API calls.**
+- **PWA-ready on mobile:** installable manifest, app icons, offline service
+  worker and a cached offline fallback page.
+- **Developer guide:** [`docs/DEVELOPER.md`](docs/DEVELOPER.md) (English) and
+  [`docs/DEVELOPER.fa.md`](docs/DEVELOPER.fa.md) (Persian).
 
 ---
 
@@ -32,6 +36,8 @@ and a complete 15-minute idle sign-out policy.
 - SEO: description, canonical URL, Open Graph tags, JSON-LD `Person`,
   `sitemap.xml`, `robots.txt`.
 - Print view `/cv/print/` with a dedicated `print.css` (no navbar/clock bar).
+- PWA support: `/manifest.webmanifest`, root-scoped `/sw.js`, 192/512/maskable
+  PNG icons, Apple touch icon and `/offline/` fallback.
 
 ### Owner dashboard (`/dashboard/`)
 
@@ -204,7 +210,7 @@ directory and are idempotent where possible.
 | `bash start.sh [--dev]` | Starts systemd service when available, otherwise daemonized Gunicorn on `0.0.0.0:$PORT` with `run/gunicorn.pid`. Refuses to start on an occupied port. `--dev` runs `manage.py runserver`. |
 | `bash stop.sh` | Stops systemd service or the PID-file process; cleans stale PID files. |
 | `bash restart.sh` | `stop` + `start` (or `systemctl restart`). Changing `PORT` in `.env` and running this moves the service. |
-| `bash update.sh [--force] [--refresh-wheels]` | Fast-forwards git (or resets with `--force`), updates dependencies (online/offline), refreshes GeoIP, migrates, collects static, compiles translations and restarts. |
+| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | Backs up `db.sqlite3` and `media/` to `backups/update-<timestamp>/`, fetches and fast-forwards the latest GitHub source (saves local edits with `git stash`; `--force` resets tracked code only), updates dependencies (online/offline), refreshes GeoIP, stops the service, migrates (auto-restores the database on failure), collects static, compiles translations and restarts. `.env`, `db.sqlite3` and `media/` are preserved. |
 | `bash uninstall.sh [--yes] [--backup]` | Removes the systemd unit, cron entry, venv, runtime/log/static artifacts and the project directory; `--backup` archives the database and media first. |
 
 systemd unit template: `deploy/django-resume.service` (User/Group, working
@@ -248,7 +254,7 @@ The suite covers digit/date utilities, Jalali round-trips, GeoIP/language
 resolution, profile completeness, seed idempotency, contact form → Message,
 public page rendering in both languages, offline asset audit, login rate
 limiting, idle middleware, dashboard routes, CRUD, inbox and photo resize.
-Current result: **56 tests, all passing**.
+Current result: **58 tests, all passing** (including PWA manifest, service worker and offline page).
 
 Useful manual checks:
 
@@ -320,14 +326,16 @@ See §5 of `AGENT_TASK.md` for the full target. Highlights:
 
 ```
 config/            settings, URLs, WSGI
-resume/            models, public views, forms, i18n, seed command, tests
+resume/            models, public views, forms, i18n, PWA endpoints, seed, tests
 dashboard/         auth, idle middleware, registry, CRUD views, tests
-templates/         base, public, dashboard, registration, partials
-static/            css/, js/, fonts/, vendor/jalaali.js, img/
+templates/         base, public (incl. offline), dashboard, registration, partials
+static/            css/, js/ (incl. pwa.js), sw.js, manifest.webmanifest,
+                   fonts/, vendor/jalaali.js, img/ (PWA icons)
 locale/fa/         django.po + django.mo
 geoip/             DB-IP Country Lite database + attribution
 vendor/wheels/     offline wheelhouses (x86_64, aarch64)
 deploy/            systemd unit template
+docs/              DEVELOPER.md + DEVELOPER.fa.md developer guides
 install.sh …       lifecycle scripts
 DECISIONS.md       assumptions and deviations
 SUMMARY.md         acceptance-criteria evidence

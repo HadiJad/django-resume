@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Offline" %} — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% translate "This page is available offline." %}{% endblock %}
+{% block body_class %}offline-page{% endblock %}
+
+{% block content %}
+<section class="offline-card">
+  <div class="container">
+    <div class="offline-panel">
+      <img src="{% static 'img/icon-192.png' %}" alt="" width="96" height="96">
+      <h1>{% translate "You are offline" %}</h1>
+      <p>{% translate "The connection is unavailable. Reconnect to load live content; cached pages and styles remain available." %}</p>
+      <a class="btn btn-primary" href="{% url 'home' %}">
+        {% translate "Try again" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

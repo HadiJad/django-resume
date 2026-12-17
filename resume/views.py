@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 from collections import OrderedDict
+from pathlib import Path
+
+from django.conf import settings
 
 from django.contrib import messages
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
@@ -282,3 +285,38 @@ def robots(request):
         "",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+STATIC_ASSET_DIR = Path(settings.BASE_DIR) / "static"
+
+
+def _static_asset(filename: str, content_type: str, cache_control: str) -> HttpResponse:
+    """Serve a fixed file from the static directory with explicit headers."""
+    path = STATIC_ASSET_DIR / filename
+    if not path.is_file():
+        raise Http404("Static asset not found")
+    response = HttpResponse(path.read_bytes(), content_type=content_type)
+    response["Cache-Control"] = cache_control
+    return response
+
+
+def service_worker(request):
+    response = _static_asset(
+        "sw.js",
+        "application/javascript; charset=utf-8",
+        "no-cache, no-store, must-revalidate",
+    )
+    response["Service-Worker-Allowed"] = "/"
+    return response
+
+
+def webmanifest(request):
+    return _static_asset(
+        "manifest.webmanifest",
+        "application/manifest+json; charset=utf-8",
+        "public, max-age=3600",
+    )
+
+
+def offline(request):
+    return render(request, "public/offline.html")

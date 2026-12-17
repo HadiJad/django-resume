@@ -1305,3 +1305,36 @@ html[dir="rtl"] .social-link:hover {
     inset-inline-start: -21px;
   }
 }
+
+/* ---------- PWA offline page ---------- */
+.offline-page {
+  min-height: 100vh;
+}
+.offline-card {
+  padding: calc(var(--clock-bar-height) + var(--nav-height) + var(--space-7)) 0 var(--space-7);
+}
+.offline-panel {
+  max-width: 560px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.offline-panel img {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-lg);
+}
+.offline-panel h1 {
+  color: var(--text);
+  margin-bottom: var(--space-3);
+}
+.offline-panel p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-5);
+}

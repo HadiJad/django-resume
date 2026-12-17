@@ -10,7 +10,7 @@ machine, no browser) are listed at the end and recorded in `DECISIONS.md`.
 
 ## Result
 
-- `python manage.py test` — **56 tests, OK**.
+- `python manage.py test` — **58 tests, OK** (includes PWA manifest, service worker and offline page).
 - `python manage.py check` — no issues.
 - `python manage.py check --deploy` — 4 HTTPS-only warnings, reviewed below.
 - Offline audit — **zero matches**.
@@ -40,9 +40,10 @@ machine, no browser) are listed at the end and recorded in `DECISIONS.md`.
 | 17 | Excel-like filters, checklists, pickers in popovers, clear all | Every table header renders `data-type` and a filter toggle; each popover is built client-side with distinct-value checklists, text/number operators, date/time/datetime range pickers, per-column clear and a global button labelled `Clear all filters` / `لغو فیلترها`. `static/js/table-filters.js` also handles sorting, pagination and the live “X of Y” counter. |
 | 18 | HC picker supports date/time/datetime, locale-aware, in forms and filters | `dashboard/widgets.py::PickerInput` emits visible locale input + hidden ISO value; `dashboard/tests.py` asserts `data-picker="date"`, `"time"` and `"datetime"` across profile and experience forms. The filter popover reuses the same `pickerMarkup` modes. FA uses the Jalali grid, EN the Gregorian grid; both support month/year navigation and typed validation. |
 | 19 | Every icon/font renders fully offline | All 16 referenced static assets (fonts, CSS, JS, images) returned 200 from the running server. Fonts are vendored woff2 with `@font-face`; icons are an inline SVG sprite. The offline audit `grep -rEn "https?://" templates/ static/ | grep -vE "example|localhost"` produced **no output** (exit 1). |
-| 20 | Tests green; `check --deploy` reviewed | `Ran 56 tests ... OK`; `check` clean. `check --deploy` reports W004/W008/W012/W016 only, because HSTS, SSL redirect and secure cookies are intentionally off for the default HTTP/LAN install; they are `.env` switches for a TLS reverse proxy. |
-| 21 | `README.md` and `README.fa.md` complete and accurate | Both cover features, architecture, quickstart, offline install, environment variables, scripts, security, tests, extension guide, troubleshooting, layout and license. Every command and variable matches the implementation. |
-| 22 | Conventional commits; repo pushed; no secrets | 14 commits use `feat|test|chore|refactor(scope): ...`. `.env`, `db.sqlite3`, `media/`, `logs/`, `run/` and `staticfiles/` are ignored; `git ls-files` contains only `.env.example` (no secret), and a grep for hard-coded `SECRET_KEY` values found none. Push target `HadiJad/django-resume`. |
+| 20 | Tests green; `check --deploy` reviewed | `Ran 58 tests ... OK`; `check` clean. `check --deploy` reports W004/W008/W012/W016 only, because HSTS, SSL redirect and secure cookies are intentionally off for the default HTTP/LAN install; they are `.env` switches for a TLS reverse proxy. |
+| 21 | `README.md` and `README.fa.md` complete and accurate | Both cover features, architecture, quickstart, offline install, environment variables, scripts, security, tests, extension guide, troubleshooting, layout and license. Every command and variable matches the implementation. Dedicated developer guides live in `docs/DEVELOPER.md` and `docs/DEVELOPER.fa.md`. |
+| 22 | Mobile PWA, safe self-update and data preservation | Web app manifest, 192/512/maskable icons, apple-touch-icon, root-scoped service worker (`/sw.js`) with offline fallback (`/offline/`) and theme-color harmony. `update.sh` backs up SQLite via the online backup API plus `media/` into ignored `backups/`, fast-forwards GitHub source without touching `.env`/data, and restores the database if migration fails. Verified live on port 8011: install, HTTP 200 on PWA endpoints, admin login, and an update that preserved a test message record. |
+| 23 | Conventional commits; repo pushed; no secrets | Commits use `feat|test|chore|refactor(scope): ...`. `.env`, `db.sqlite3`, `media/`, `logs/`, `run/` and `staticfiles/` are ignored; `git ls-files` contains only `.env.example` (no secret), and a grep for hard-coded `SECRET_KEY` values found none. Push target `HadiJad/django-resume`. |
 
 ### Security review
 
@@ -79,7 +80,7 @@ machine, no browser) are listed at the end and recorded in `DECISIONS.md`.
 
 ```bash
 bash install.sh --offline --yes       # fresh venv, migrate, seed, admin, start
-.venv/bin/python manage.py test       # 56 tests
+.venv/bin/python manage.py test       # 58 tests
 .venv/bin/python manage.py check --deploy
 grep -rEn "https?://" templates/ static/ | grep -vE "example|localhost"
 bash restart.sh                       # pick up .env changes

@@ -1513,3 +1513,25 @@ msgid ""
 "Authorized access only. You will be signed out automatically after 15 "
 "minutes of inactivity."
 msgstr "فقط دسترسی مجاز. پس از ۱۵ دقیقه بی‌فعالیتی به‌طور خودکار خارج می‌شوید."
+
+#: templates/public/offline.html:4
+msgid "Offline"
+msgstr "آفلاین"
+
+#: templates/public/offline.html:5
+msgid "This page is available offline."
+msgstr "این صفحه در حالت آفلاین در دسترس است."
+
+#: templates/public/offline.html:14
+msgid "You are offline"
+msgstr "اتصال اینترنت قطع است"
+
+#: templates/public/offline.html:15
+msgid ""
+"The connection is unavailable. Reconnect to load live content; cached pages "
+"and styles remain available."
+msgstr "اتصال در دسترس نیست. برای بارگذاری محتوای زنده دوباره متصل شوید؛ صفحه‌ها و استایل‌های ذخیره‌شده در دسترس می‌مانند."
+
+#: templates/public/offline.html:18
+msgid "Try again"
+msgstr "تلاش دوباره"

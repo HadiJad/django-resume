@@ -10,6 +10,10 @@
 
   function apply(theme, persist) {
     document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#0a1120' : '#f4f6fb');
+    }
     if (persist) {
       try {
         localStorage.setItem(STORAGE_KEY, theme);
