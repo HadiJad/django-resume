@@ -39,15 +39,17 @@ class SingletonModel(models.Model):
 
 
 class ImageResizeMixin:
-    """Resize newly uploaded images before they are stored."""
+    """Crop and resize newly uploaded images to standard dimensions."""
 
-    resize_fields: dict[str, int] = {}
+    resize_fields: dict[str, tuple[int, int] | int] = {}
 
     def save(self, *args, **kwargs):
-        for field_name, max_size in self.resize_fields.items():
+        for field_name, target_size in self.resize_fields.items():
             field_file = getattr(self, field_name)
             if field_file and getattr(field_file, "_committed", True) is False:
-                resized = resize_upload(field_file, max_size=max_size)
+                if isinstance(target_size, int):
+                    target_size = (target_size, target_size)
+                resized = resize_upload(field_file, target_size)
                 if resized is not None:
                     setattr(self, field_name, resized)
         super().save(*args, **kwargs)
@@ -56,9 +58,17 @@ class ImageResizeMixin:
 class Profile(ImageResizeMixin, SingletonModel):
     """The owner's headline profile. Exactly one row is used."""
 
-    resize_fields = {"photo": 512}
+    resize_fields = {"photo": (512, 512)}
 
-    photo = models.ImageField(_("Photo"), upload_to="profile/", blank=True)
+    photo = models.ImageField(
+        _("Photo"),
+        upload_to="profile/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to a 512 × 512 px "
+            "square JPEG. Best: a clear headshot at 800 × 800 px or larger."
+        ),
+    )
     full_name = models.CharField(_("Full name"), max_length=120)
     job_title_en = models.CharField(_("Job title (English)"), max_length=160)
     job_title_fa = models.CharField(_("Job title (Persian)"), max_length=160)
@@ -168,14 +178,22 @@ class Capability(ImageResizeMixin, models.Model):
         ("skills", _("General")),
     ]
 
-    resize_fields = {"image": 800}
+    resize_fields = {"image": (800, 450)}
 
     title_en = models.CharField(_("Title (English)"), max_length=160)
     title_fa = models.CharField(_("Title (Persian)"), max_length=160)
     description_en = models.TextField(_("Description (English)"), blank=True)
     description_fa = models.TextField(_("Description (Persian)"), blank=True)
     icon = models.CharField(_("Icon"), max_length=20, choices=ICON_CHOICES, default="server")
-    image = models.ImageField(_("Image"), upload_to="capabilities/", blank=True)
+    image = models.ImageField(
+        _("Image"),
+        upload_to="capabilities/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to an 800 × 450 px "
+            "(16:9) JPEG. Best: a landscape image at 1200 × 675 px or larger."
+        ),
+    )
     is_active = models.BooleanField(_("Visible"), default=True)
     order = models.PositiveIntegerField(_("Order"), default=0)
 
@@ -312,7 +330,7 @@ class Project(ImageResizeMixin, models.Model):
         IN_PROGRESS = "in_progress", _("In progress")
         COMPLETED = "completed", _("Completed")
 
-    resize_fields = {"image": 1200}
+    resize_fields = {"image": (1200, 675)}
 
     title_en = models.CharField(_("Title (English)"), max_length=160)
     title_fa = models.CharField(_("Title (Persian)"), max_length=160)
@@ -330,7 +348,15 @@ class Project(ImageResizeMixin, models.Model):
         blank=True,
         help_text=_("Comma-separated tags, for example: Django, Python, RAG"),
     )
-    image = models.ImageField(_("Image"), upload_to="projects/", blank=True)
+    image = models.ImageField(
+        _("Image"),
+        upload_to="projects/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to a 1200 × 675 px "
+            "(16:9) JPEG. Best: a landscape screenshot at 1600 × 900 px or larger."
+        ),
+    )
     repo_url = models.URLField(_("Repository URL"), blank=True)
     live_url = models.URLField(_("Live URL"), blank=True)
     featured = models.BooleanField(_("Featured"), default=False)
@@ -385,14 +411,22 @@ class Education(models.Model):
 
 
 class Certification(ImageResizeMixin, models.Model):
-    resize_fields = {"image": 800}
+    resize_fields = {"image": (800, 450)}
 
     name = models.CharField(_("Name"), max_length=160)
     issuer = models.CharField(_("Issuer"), max_length=160)
     issue_date = models.DateField(_("Issue date"), blank=True, null=True)
     credential_id = models.CharField(_("Credential ID"), max_length=120, blank=True)
     url = models.URLField(_("Verification URL"), blank=True)
-    image = models.ImageField(_("Image"), upload_to="certifications/", blank=True)
+    image = models.ImageField(
+        _("Image"),
+        upload_to="certifications/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to an 800 × 450 px "
+            "(16:9) JPEG. Best: a horizontal scan at 1000 × 563 px or larger."
+        ),
+    )
     order = models.PositiveIntegerField(_("Order"), default=0)
 
     class Meta:
@@ -405,14 +439,22 @@ class Certification(ImageResizeMixin, models.Model):
 
 
 class Testimonial(ImageResizeMixin, models.Model):
-    resize_fields = {"avatar": 256}
+    resize_fields = {"avatar": (256, 256)}
 
     author = models.CharField(_("Author"), max_length=120)
     role_company = models.CharField(_("Role and company"), max_length=160, blank=True)
     quote_en = models.TextField(_("Quote (English)"))
     quote_fa = models.TextField(_("Quote (Persian)"))
     date = models.DateField(_("Date"), default=timezone.localdate)
-    avatar = models.ImageField(_("Avatar"), upload_to="testimonials/", blank=True)
+    avatar = models.ImageField(
+        _("Avatar"),
+        upload_to="testimonials/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to a 256 × 256 px "
+            "square JPEG. Best: a square headshot at 512 × 512 px or larger."
+        ),
+    )
     published = models.BooleanField(_("Published"), default=True)
     order = models.PositiveIntegerField(_("Order"), default=0)
 
@@ -469,7 +511,7 @@ class Message(models.Model):
 
 
 class SiteSettings(ImageResizeMixin, SingletonModel):
-    resize_fields = {"og_image": 1200}
+    resize_fields = {"og_image": (1200, 630)}
 
     site_name_en = models.CharField(_("Site name (English)"), max_length=120, default="HadiJad Resume")
     site_name_fa = models.CharField(_("Site name (Persian)"), max_length=120, default="رزومه هادی")
@@ -479,7 +521,15 @@ class SiteSettings(ImageResizeMixin, SingletonModel):
     meta_description_fa = models.CharField(
         _("Meta description (Persian)"), max_length=300, blank=True
     )
-    og_image = models.ImageField(_("Social share image"), upload_to="site/", blank=True)
+    og_image = models.ImageField(
+        _("Social share image"),
+        upload_to="site/",
+        blank=True,
+        help_text=_(
+            "Any image is center-cropped and converted automatically to a 1200 × 630 px "
+            "JPEG for social sharing. Best: a landscape image at 1200 × 630 px or larger."
+        ),
+    )
     footer_note_en = models.CharField(_("Footer note (English)"), max_length=300, blank=True)
     footer_note_fa = models.CharField(_("Footer note (Persian)"), max_length=300, blank=True)
     accent_color = models.CharField(

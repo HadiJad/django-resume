@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import re
+import tempfile
 from datetime import date, datetime, time
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 
 from django.conf import settings
 from django.core.cache import cache
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
@@ -18,6 +20,7 @@ from resume import utils
 from resume.models import (
     Achievement,
     Capability,
+    Certification,
     Education,
     Experience,
     Message,
@@ -26,6 +29,7 @@ from resume.models import (
     Project,
     SiteSettings,
     Skill,
+    Testimonial,
 )
 
 BASE_DIR = Path(settings.BASE_DIR)
@@ -423,3 +427,119 @@ class OfflineAssetAuditTests(TestCase):
 
     def test_static_files_have_no_external_assets(self):
         self._scan("static")
+
+
+class ImagePipelineTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self._media_dir = tempfile.TemporaryDirectory()
+        self._media_override = override_settings(MEDIA_ROOT=self._media_dir.name)
+        self._media_override.enable()
+
+    def tearDown(self):
+        self._media_override.disable()
+        self._media_dir.cleanup()
+        super().tearDown()
+
+    def _upload(self, width, height, name="image.png", mode="RGB"):
+        try:
+            from PIL import Image
+        except ImportError:  # pragma: no cover
+            self.skipTest("Pillow unavailable")
+        buffer = BytesIO()
+        color = (30, 90, 200, 128) if mode == "RGBA" else (30, 90, 200)
+        Image.new(mode, (width, height), color).save(buffer, format="PNG")
+        return SimpleUploadedFile(name, buffer.getvalue(), content_type="image/png")
+
+    def _size(self, field_file):
+        from PIL import Image
+
+        with Image.open(field_file.path) as image:
+            self.assertEqual(image.format, "JPEG")
+            return image.size
+
+    def test_every_image_field_is_converted_to_standard_size(self):
+        profile = Profile.objects.create(
+            full_name="Hadi Test",
+            job_title_en="Engineer",
+            job_title_fa="مهندس",
+            summary_en="Summary",
+            summary_fa="خلاصه",
+            photo=self._upload(1000, 600, "portrait.png", "RGBA"),
+        )
+        capability = Capability.objects.create(
+            title_en="Capability",
+            title_fa="توانمندی",
+            image=self._upload(500, 800, "capability.png"),
+        )
+        project = Project.objects.create(
+            title_en="Project",
+            title_fa="پروژه",
+            image=self._upload(1000, 700, "project.png"),
+        )
+        certification = Certification.objects.create(
+            name="Cert",
+            issuer="Issuer",
+            image=self._upload(640, 480, "cert.png"),
+        )
+        testimonial = Testimonial.objects.create(
+            author="Author",
+            quote_en="Great work",
+            quote_fa="کار عالی",
+            avatar=self._upload(300, 500, "avatar.png"),
+        )
+        site = SiteSettings.load()
+        site.og_image = self._upload(800, 800, "og.png")
+        site.save()
+
+        self.assertEqual(self._size(profile.photo), (512, 512))
+        self.assertEqual(self._size(capability.image), (800, 450))
+        self.assertEqual(self._size(project.image), (1200, 675))
+        self.assertEqual(self._size(certification.image), (800, 450))
+        self.assertEqual(self._size(testimonial.avatar), (256, 256))
+        self.assertEqual(self._size(site.og_image), (1200, 630))
+
+    def test_normalize_media_converts_legacy_files_once(self):
+        profile = Profile.objects.create(
+            full_name="Legacy",
+            job_title_en="Role",
+            job_title_fa="نقش",
+            summary_en="Summary",
+            summary_fa="خلاصه",
+        )
+        legacy_dir = Path(settings.MEDIA_ROOT) / "profile"
+        legacy_dir.mkdir(parents=True, exist_ok=True)
+        from PIL import Image
+
+        legacy_path = legacy_dir / "legacy.jpg"
+        Image.new("RGB", (1200, 800), (200, 40, 40)).save(legacy_path, format="JPEG")
+        Profile.objects.filter(pk=profile.pk).update(photo="profile/legacy.jpg")
+        cache.clear()
+
+        out = StringIO()
+        call_command("normalize_media", stdout=out)
+        profile.refresh_from_db()
+        self.assertNotEqual(profile.photo.name, "profile/legacy.jpg")
+        self.assertEqual(self._size(profile.photo), (512, 512))
+        self.assertFalse(legacy_path.exists())
+        self.assertIn("Normalized 1 image(s).", out.getvalue())
+
+        first_name = profile.photo.name
+        out = StringIO()
+        call_command("normalize_media", stdout=out)
+        profile.refresh_from_db()
+        self.assertEqual(profile.photo.name, first_name)
+        self.assertIn("already match", out.getvalue())
+
+    def test_media_is_served_when_debug_is_false(self):
+        media_dir = Path(settings.MEDIA_ROOT) / "profile"
+        media_dir.mkdir(parents=True, exist_ok=True)
+        media_path = media_dir / "served.jpg"
+        media_path.write_bytes(b"fake-jpeg-bytes")
+        with override_settings(DEBUG=False):
+            response = self.client.get("/media/profile/served.jpg")
+            missing = self.client.get("/media/profile/missing.jpg")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/jpeg")
+        self.assertEqual(b"".join(response.streaming_content), b"fake-jpeg-bytes")
+        self.assertEqual(missing.status_code, 404)

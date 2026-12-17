@@ -177,9 +177,41 @@ code or the secondary Django admin:
   and the generic list template hides delete actions when `can_delete=False`.
 - **Certification images** already existed in the data model and form; they are
   now rendered publicly with a theme-token thumbnail, and capability images are
-  rendered with the same resize pipeline (800 px). All other image areas
+  rendered with the same resize pipeline (800 × 450). All other image areas
   (profile photo, projects, testimonial avatars, OG image, CV PDF) remain
   editable from the dashboard.
 - Tests were extended for capability CRUD/image/public rendering, page-section
   heading and visibility editing, read-only page-section guards, certification
-  image rendering and public rendering in both languages (64 tests total).
+  image rendering and public rendering in both languages. D16 adds tests for
+  exact image sizes, legacy normalization, production media serving and
+  upload display (67 tests total).
+
+
+## D16. Image display, media serving and standard dimensions
+
+**Root cause of uploaded images not appearing:** uploads were saved correctly
+under `media/`, but `config/urls.py` only added the `MEDIA_URL` route when
+`DEBUG=True`. Production (`DEBUG=False` on Gunicorn) serves static files through
+WhiteNoise, which does not serve user uploads, so `/media/...` returned 404 and
+both the public page and dashboard preview were broken. The route is now always
+registered via `media_file()` with `document_root=settings.MEDIA_ROOT` read at
+request time (so tests/overrides work), while disabled index listing and
+traversal protection remain in Django's `static.serve`. A reverse proxy may
+serve `/media/` directly for performance.
+
+**Standard image sizes:** `resize_upload()` now uses `ImageOps.fit` to
+center-crop and scale every uploaded image to exact output dimensions instead of
+only bounding the longest side. Transparency is flattened onto white, EXIF
+orientation is applied and output is optimized JPEG. Targets: profile photo
+512×512, capability 800×450, project 1200×675, certification 800×450,
+testimonial avatar 256×256, Open Graph 1200×630. Model field `help_text` (shown
+in dashboard forms) states the output size and recommended upload size; public
+template `width`/`height` attributes match the standard ratios so layout does
+not shift.
+
+**Existing uploads:** `manage.py normalize_media [--dry-run]` walks all image
+fields, skips files that are already exact-size JPEGs, converts legacy uploads,
+updates the database field, clears singleton caches and removes the old file.
+`update.sh` runs it after migrations/seed (and also runs the idempotent
+`seed_resume` for new capabilities/page sections) so existing installations are
+fixed on update without touching `.env`, database records or other media.

@@ -162,7 +162,7 @@
       {% for capability in capabilities %}
       <article class="capability-card">
         {% if capability.image %}
-        <img class="capability-media" src="{{ capability.image.url }}" alt="{{ capability.public_title }}" loading="lazy" width="800" height="500">
+        <img class="capability-media" src="{{ capability.image.url }}" alt="{{ capability.public_title }}" loading="lazy" width="800" height="450">
         {% endif %}
         <div class="capability-body">
           <div class="capability-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-{{ capability.icon }}"/></svg></div>
@@ -335,7 +335,7 @@
           <div class="meta">{{ item.issuer }}{% if item.issue_date %} · {{ item.issue_date|fdate }}{% endif %}</div>
           {% if item.credential_id %}<p class="desc">{% translate "Credential ID" %}: <span class="ltr" dir="ltr">{{ item.credential_id }}</span></p>{% endif %}
           {% if item.url %}<a class="link-btn" href="{{ item.url }}" target="_blank" rel="noopener"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>{% translate "Verify" %}</a>{% endif %}
-          {% if item.image %}<img class="cert-thumb" src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy" width="800" height="500">{% endif %}
+          {% if item.image %}<img class="cert-thumb" src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy" width="800" height="450">{% endif %}
         </div>
       </article>
       {% endfor %}

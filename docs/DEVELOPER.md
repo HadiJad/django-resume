@@ -58,7 +58,7 @@ Change the password immediately from `/dashboard/security/`.
 | Script | Purpose |
 |--------|---------|
 | `install.sh` | Creates `.venv`, installs requirements (PyPI or offline wheelhouse), keeps/creates `.env`, runs migrations, collects static files, compiles translations, seeds content, creates `admin`, installs systemd unit or PID fallback, starts the service. |
-| `update.sh` | Fetches the latest `origin` branch from GitHub, backs up `db.sqlite3` (SQLite online backup API) and `media/` to `backups/update-<timestamp>/`, updates tracked source safely, installs dependencies, refreshes GeoIP, stops the service, migrates, runs the idempotent seed for missing default capabilities and page sections, collects static files, compiles translations and restarts. On a migration failure the database backup is restored automatically and the service is restarted. |
+| `update.sh` | Fetches the latest `origin` branch from GitHub, backs up `db.sqlite3` (SQLite online backup API) and `media/` to `backups/update-<timestamp>/`, updates tracked source safely, installs dependencies, refreshes GeoIP, stops the service, migrates, runs the idempotent seed for missing default capabilities and page sections, normalizes existing uploaded images, collects static files, compiles translations and restarts. On a migration failure the database backup is restored automatically and the service is restarted. |
 | `start.sh` / `stop.sh` / `restart.sh` | Service lifecycle using systemd when available, otherwise Gunicorn + PID file. |
 | `uninstall.sh` | Removes service/cron/venv/project; `--backup` archives `db.sqlite3` and `media/` first. |
 
@@ -147,9 +147,28 @@ Every public content area is editable from `/dashboard/`:
 - `PageSection.ensure_defaults()` inserts any missing section keys at runtime,
   so adding a new `PageSection.Key` needs no data migration for existing
   databases.
-- Image uploads are re-encoded and resized by `ImageResizeMixin`: profile
-  512 px, capability 800 px, project 1200 px, certification 800 px, testimonial
-  256 px, OG image 1200 px.
+- Image uploads are standardized by `ImageResizeMixin` / `resume/images.py`
+  (`resize_upload`): EXIF-rotated, center-cropped with `ImageOps.fit`, flattened
+  onto white when transparent, and saved as optimized JPEG at the exact target
+  dimensions:
+  - profile photo `512 × 512` (square)
+  - capability image `800 × 450` (16:9)
+  - project image `1200 × 675` (16:9)
+  - certification image `800 × 450` (16:9)
+  - testimonial avatar `256 × 256` (square)
+  - social share (OG) image `1200 × 630`
+  Tiny images are scaled up and large ones down, so any upload renders
+  consistently. Dashboard form help text (from the model field `help_text`)
+  documents the output and recommended source sizes; templates use matching
+  `width`/`height` attributes.
+- `config/urls.py::media_file` serves `MEDIA_ROOT` at `MEDIA_URL` in every mode
+  (`DEBUG=False` included) through `django.views.static.serve`, because Gunicorn
+  + WhiteNoise serve `staticfiles/` but not uploads. A reverse proxy can serve
+  `/media/` directly for higher throughput and keep this route as fallback.
+- `manage.py normalize_media [--dry-run]` converts existing uploads that predate
+  the standard sizes, updates the model field and deletes the old file; it is
+  idempotent (already-standard JPEGs are skipped) and `update.sh` runs it after
+  migrations. All output is English-only.
 - `Capability` cards and `Certification` images are both rendered on the public
   page and in the dashboard; the `cert-thumb` and `capability-media` styles use
   theme tokens only.
@@ -185,9 +204,10 @@ Every public content area is editable from `/dashboard/`:
 .venv/bin/python manage.py check
 ```
 
-Current suite: **64 tests** (utilities, i18n/GeoIP, dashboard auth/CRUD,
-capability and page-section CMS coverage, certification images, PWA endpoints
-and offline asset audit).
+Current suite: **67 tests** (utilities, i18n/GeoIP, dashboard auth/CRUD,
+capability and page-section CMS coverage, certification images, exact image
+standardization for every image field, legacy normalizer idempotency,
+production media serving, PWA endpoints and offline asset audit).
 
 - Template/static offline audit: `templates/` and `static/` must contain no
   external URLs.

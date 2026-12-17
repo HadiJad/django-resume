@@ -47,9 +47,10 @@ and a complete 15-minute idle sign-out policy.
 
 - Overview: completeness meter, unread inbox count, last login, quick links,
   recent messages and **“Content needing attention”** hints for missing facts.
-- Profile and site settings with photo upload (server-side thumbnails: profile
-  512 px, capabilities 800 px, projects 1200 px, certifications 800 px,
-  testimonials 256 px, Open Graph 1200 px).
+- Profile and site settings with photo upload. Any uploaded image is
+  center-cropped and converted to a standard JPEG size (profile 512 × 512,
+  capabilities 800 × 450, projects 1200 × 675, certifications 800 × 450,
+  testimonials 256 × 256, Open Graph 1200 × 630).
 - Generic CRUD for skills, capabilities, experience, achievements, projects,
   education, certifications, testimonials and social links.
 - Page sections manager for the bilingual heading, kicker, subtitle and
@@ -81,6 +82,26 @@ and a complete 15-minute idle sign-out policy.
 | Page sections | Page sections | Visibility and bilingual kicker/heading/subtitle for all eight public sections (blank fields fall back to built-in defaults) |
 | Site settings | Site settings | Bilingual site name, meta description and footer note, social share image, accent color, default language, contact email |
 | Messages | Messages | Read/unread toggle, detail view, delete |
+
+**Image sizes and automatic conversion:**
+
+Every uploaded image is EXIF-rotated, center-cropped, flattened onto white when
+transparent and converted to a JPEG at the exact standard size below. Smaller
+images are scaled up and larger ones are scaled down, so any upload renders
+consistently on the public page; keep the main subject near the center. The
+dashboard form help text shows the same sizes. Uploaded files are served from
+`/media/` in all modes (including `DEBUG=False`), and existing uploads can be
+normalized with `manage.py normalize_media` (`update.sh` runs it automatically).
+
+| Image | Dashboard page | Standard output | Recommended upload |
+|-------|----------------|-----------------|--------------------|
+| Profile photo | Profile | 512 × 512 px square JPEG | 800 × 800 px or larger, 1:1 |
+| Capability image | Capabilities | 800 × 450 px (16:9) JPEG | 1200 × 675 px or larger, 16:9 |
+| Project image | Projects | 1200 × 675 px (16:9) JPEG | 1600 × 900 px or larger, 16:9 |
+| Certification image | Certifications | 800 × 450 px (16:9) JPEG | 1000 × 563 px or larger, 16:9 |
+| Testimonial avatar | Testimonials | 256 × 256 px square JPEG | 512 × 512 px or larger, 1:1 |
+| Social share image | Site settings | 1200 × 630 px JPEG | 1200 × 630 px or larger, ~1.91:1 |
+| CV file | Profile | PDF (not resized) | PDF document |
 
 ### Interaction components
 
@@ -234,7 +255,7 @@ directory and are idempotent where possible.
 | `bash start.sh [--dev]` | Starts systemd service when available, otherwise daemonized Gunicorn on `0.0.0.0:$PORT` with `run/gunicorn.pid`. Refuses to start on an occupied port. `--dev` runs `manage.py runserver`. |
 | `bash stop.sh` | Stops systemd service or the PID-file process; cleans stale PID files. |
 | `bash restart.sh` | `stop` + `start` (or `systemctl restart`). Changing `PORT` in `.env` and running this moves the service. |
-| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | Backs up `db.sqlite3` and `media/` to `backups/update-<timestamp>/`, fetches and fast-forwards the latest GitHub source (saves local edits with `git stash`; `--force` resets tracked code only), updates dependencies (online/offline), refreshes GeoIP, stops the service, migrates (auto-restores the database on failure), runs the idempotent seed for missing capabilities/page sections, collects static, compiles translations and restarts. `.env`, `db.sqlite3` and `media/` are preserved. |
+| `bash update.sh [--force] [--no-backup] [--refresh-wheels]` | Backs up `db.sqlite3` and `media/` to `backups/update-<timestamp>/`, fetches and fast-forwards the latest GitHub source (saves local edits with `git stash`; `--force` resets tracked code only), updates dependencies (online/offline), refreshes GeoIP, stops the service, migrates (auto-restores the database on failure), runs the idempotent seed for missing capabilities/page sections, normalizes existing uploaded images to standard sizes, collects static, compiles translations and restarts. `.env`, `db.sqlite3` and `media/` are preserved. |
 | `bash uninstall.sh [--yes] [--backup]` | Removes the systemd unit, cron entry, venv, runtime/log/static artifacts and the project directory; `--backup` archives the database and media first. |
 
 systemd unit template: `deploy/django-resume.service` (User/Group, working
@@ -257,8 +278,8 @@ warning and uses the PID-file fallback plus a cron `@reboot` entry when
 - CSRF protection is enabled on every form, including sign-out.
 - Security headers: `X-Frame-Options: DENY`, `nosniff`, strict referrer
   policy, same-origin opener policy.
-- Uploaded images are re-encoded to JPEG through Pillow and resized before
-  storage.
+- Uploaded images are center-cropped, re-encoded to optimized JPEG through
+  Pillow at exact standard dimensions before storage (see section 3).
 - The public contact form never exposes the owner’s email address; messages
   land in the dashboard inbox.
 - Never commit `.env`, `db.sqlite3`, `media/`, `logs/`, `run/` or
@@ -277,10 +298,11 @@ warning and uses the PID-file fallback plus a cron `@reboot` entry when
 The suite covers digit/date utilities, Jalali round-trips, GeoIP/language
 resolution, profile completeness, seed idempotency, contact form → Message,
 public page rendering in both languages, offline asset audit, login rate
-limiting, idle middleware, dashboard routes, CRUD, inbox, photo resize,
-capability/page-section content management and certification images.
-Current result: **64 tests, all passing** (including PWA manifest, service
-worker, offline page and full dashboard CMS coverage).
+limiting, idle middleware, dashboard routes, CRUD, inbox, exact image
+standardization for every upload field, legacy image normalization, production
+media serving, capability/page-section content management and certification
+images. Current result: **67 tests, all passing** (including PWA manifest,
+service worker, offline page and full dashboard CMS coverage).
 
 Useful manual checks:
 
@@ -340,6 +362,7 @@ bash install.sh --offline --yes 2>&1 | grep -P "[\x{0600}-\x{06FF}]"
 | Pillow cannot be installed | The bundled wheels cover CPython 3.10–3.14. On an unusual Python/ABI, install `libjpeg-dev zlib1g-dev` and rebuild, or use a supported Python. |
 | `admin` login fails after reinstall | `install.sh` preserves an existing `admin` user/password. Use `manage.py changepassword admin` to reset it. |
 | Static assets 404 | Run `.venv/bin/python manage.py collectstatic --noinput`; ensure Gunicorn uses `config.wsgi` (WhiteNoise is in middleware). |
+| Uploaded image does not show | Ensure the service is restarted after updating so `/media/` is routed, then run `.venv/bin/python manage.py normalize_media`. Check that the file exists under `media/` and loads at `/media/...`. |
 | Public site shows English on a LAN | Private IPs default to Persian; use `?lang=fa` or set `DEFAULT_LANGUAGE=fa`. Check the `lang` cookie. |
 | GeoIP does not affect language | Put a valid `.mmdb` in `geoip/` or set `GEOIP_DB`; without a database the app falls back to cookie/default rules. |
 | Signed out too quickly | `IDLE_TIMEOUT` in `.env` is in seconds (default 900); restart after changing it. |

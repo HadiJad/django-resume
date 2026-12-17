@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import time
 from datetime import date
 from io import StringIO
@@ -29,7 +30,15 @@ class DashboardTestCase(TestCase):
 
     def setUp(self):
         cache.clear()
+        self._media_dir = tempfile.TemporaryDirectory()
+        self._media_override = override_settings(MEDIA_ROOT=self._media_dir.name)
+        self._media_override.enable()
         self.client.force_login(self.user)
+
+    def tearDown(self):
+        self._media_override.disable()
+        self._media_dir.cleanup()
+        super().tearDown()
 
 
 class LoginTests(TestCase):
@@ -304,10 +313,16 @@ class PhotoUploadTests(DashboardTestCase):
         from PIL import Image as PILImage
 
         with PILImage.open(profile.photo.path) as image:
-            self.assertLessEqual(max(image.size), 512)
+            self.assertEqual(image.size, (512, 512))
+            self.assertEqual(image.format, "JPEG")
 
         public = self.client.get(reverse("home"), {"lang": "en"})
         self.assertContains(public, profile.photo.url)
+        with override_settings(DEBUG=False):
+            media = self.client.get(profile.photo.url)
+            self.assertEqual(media.status_code, 200)
+            self.assertEqual(media["Content-Type"], "image/jpeg")
+            self.assertTrue(b"".join(media.streaming_content))
 
 
 class ContentManagementTests(DashboardTestCase):
@@ -341,6 +356,11 @@ class ContentManagementTests(DashboardTestCase):
         self.assertEqual(response.status_code, 302)
         capability = Capability.objects.get(title_en="Cloud Migration")
         self.assertTrue(capability.image)
+        from PIL import Image as PILImage
+
+        with PILImage.open(capability.image.path) as image:
+            self.assertEqual(image.size, (800, 450))
+            self.assertEqual(image.format, "JPEG")
         public = self.client.get(reverse("home"), {"lang": "en"})
         self.assertContains(public, "Cloud Migration")
         self.assertContains(public, "Move services to the cloud safely.")

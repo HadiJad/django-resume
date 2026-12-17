@@ -202,6 +202,9 @@ fi
 log "Ensuring default content sections and capabilities exist."
 "$PY" manage.py seed_resume >/dev/null || warn "Could not run seed_resume; existing content is unchanged."
 
+log "Normalizing uploaded images to their standard sizes."
+"$PY" manage.py normalize_media >/dev/null || warn "Image normalization skipped; existing files are unchanged."
+
 log "Collecting static files."
 "$PY" manage.py collectstatic --noinput --clear >/dev/null
 if command -v msgfmt >/dev/null 2>&1; then

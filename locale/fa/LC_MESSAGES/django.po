@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 23:07+0330\n"
+"POT-Creation-Date: 2026-12-17 23:46+0330\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fa <LL@li.org>\n"
@@ -31,101 +31,101 @@ msgstr "خوش آمدید."
 msgid "You were signed out due to inactivity."
 msgstr "به دلیل بی‌فعالیتی از حساب خود خارج شدید."
 
-#: dashboard/registry.py:79 resume/models.py:202 resume/models.py:270
+#: dashboard/registry.py:79 resume/models.py:215 resume/models.py:283
 #: resume/views.py:264 templates/dashboard/base_dashboard.html:137
 #: templates/dashboard/overview.html:67
 #: templates/partials/navbar_public.html:14 templates/public/cv_print.html:62
 msgid "Skills"
 msgstr "مهارت‌ها"
 
-#: dashboard/registry.py:80 resume/models.py:269
+#: dashboard/registry.py:80 resume/models.py:282
 msgid "Skill"
 msgstr "مهارت"
 
-#: dashboard/registry.py:86 resume/models.py:252
+#: dashboard/registry.py:86 resume/models.py:265
 msgid "Name (English)"
 msgstr "نام (انگلیسی)"
 
-#: dashboard/registry.py:87 resume/models.py:253
+#: dashboard/registry.py:87 resume/models.py:266
 msgid "Name (Persian)"
 msgstr "نام (فارسی)"
 
-#: dashboard/registry.py:88 resume/models.py:255
+#: dashboard/registry.py:88 resume/models.py:268
 msgid "Category"
 msgstr "دسته‌بندی"
 
-#: dashboard/registry.py:89 resume/models.py:258
+#: dashboard/registry.py:89 resume/models.py:271
 msgid "Level"
 msgstr "سطح"
 
 #: dashboard/registry.py:90 dashboard/registry.py:107 dashboard/registry.py:125
 #: dashboard/registry.py:141 dashboard/registry.py:160
 #: dashboard/registry.py:178 dashboard/registry.py:195
-#: dashboard/registry.py:212 dashboard/registry.py:228 resume/models.py:185
-#: resume/models.py:263 resume/models.py:287 resume/models.py:304
-#: resume/models.py:344 resume/models.py:381 resume/models.py:401
-#: resume/models.py:422 resume/models.py:447
+#: dashboard/registry.py:212 dashboard/registry.py:228 resume/models.py:198
+#: resume/models.py:276 resume/models.py:300 resume/models.py:317
+#: resume/models.py:365 resume/models.py:402 resume/models.py:430
+#: resume/models.py:459 resume/models.py:484
 msgid "Order"
 msgstr "ترتیب"
 
-#: dashboard/registry.py:96 dashboard/views.py:96 resume/models.py:190
-#: resume/models.py:201 resume/views.py:98 resume/views.py:103
+#: dashboard/registry.py:96 dashboard/views.py:96 resume/models.py:203
+#: resume/models.py:214 resume/views.py:98 resume/views.py:103
 #: templates/dashboard/base_dashboard.html:140
 #: templates/dashboard/overview.html:68
 #: templates/partials/navbar_public.html:13 templates/public/cv_print.html:48
 msgid "Capabilities"
 msgstr "توانمندی‌ها"
 
-#: dashboard/registry.py:97 resume/models.py:189
+#: dashboard/registry.py:97 resume/models.py:202
 msgid "Capability"
 msgstr "توانمندی"
 
-#: dashboard/registry.py:103 dashboard/registry.py:154 resume/models.py:178
-#: resume/models.py:322
+#: dashboard/registry.py:103 dashboard/registry.py:154 resume/models.py:183
+#: resume/models.py:335
 msgid "Title (English)"
 msgstr "عنوان (انگلیسی)"
 
-#: dashboard/registry.py:104 dashboard/registry.py:155 resume/models.py:179
-#: resume/models.py:323
+#: dashboard/registry.py:104 dashboard/registry.py:155 resume/models.py:184
+#: resume/models.py:336
 msgid "Title (Persian)"
 msgstr "عنوان (فارسی)"
 
-#: dashboard/registry.py:105 dashboard/registry.py:227 resume/models.py:182
-#: resume/models.py:445
+#: dashboard/registry.py:105 dashboard/registry.py:227 resume/models.py:187
+#: resume/models.py:482
 msgid "Icon"
 msgstr "نماد"
 
-#: dashboard/registry.py:106 dashboard/registry.py:246 resume/models.py:184
-#: resume/models.py:210
+#: dashboard/registry.py:106 dashboard/registry.py:246 resume/models.py:197
+#: resume/models.py:223
 msgid "Visible"
 msgstr "قابل نمایش"
 
 #: dashboard/registry.py:113 dashboard/registry.py:114
-#: dashboard/registry.py:138 resume/models.py:203 resume/models.py:291
-#: resume/models.py:292 resume/views.py:109
+#: dashboard/registry.py:138 resume/models.py:216 resume/models.py:304
+#: resume/models.py:305 resume/views.py:109
 #: templates/dashboard/base_dashboard.html:143
 #: templates/dashboard/overview.html:69
 #: templates/partials/navbar_public.html:15 templates/public/cv_print.html:76
 msgid "Experience"
 msgstr "سابقه کاری"
 
-#: dashboard/registry.py:120 resume/models.py:277
+#: dashboard/registry.py:120 resume/models.py:290
 msgid "Company"
 msgstr "شرکت"
 
-#: dashboard/registry.py:121 resume/models.py:278
+#: dashboard/registry.py:121 resume/models.py:291
 msgid "Role (English)"
 msgstr "نقش (انگلیسی)"
 
 #: dashboard/registry.py:122 dashboard/registry.py:158
-#: dashboard/registry.py:176 resume/models.py:280 resume/models.py:342
-#: resume/models.py:377
+#: dashboard/registry.py:176 resume/models.py:293 resume/models.py:363
+#: resume/models.py:398
 msgid "Start date"
 msgstr "تاریخ شروع"
 
 #: dashboard/registry.py:123 dashboard/registry.py:159
-#: dashboard/registry.py:177 resume/models.py:281 resume/models.py:343
-#: resume/models.py:378
+#: dashboard/registry.py:177 resume/models.py:294 resume/models.py:364
+#: resume/models.py:399
 msgid "End date"
 msgstr "تاریخ پایان"
 
@@ -133,175 +133,175 @@ msgstr "تاریخ پایان"
 msgid "Current"
 msgstr "کنونی"
 
-#: dashboard/registry.py:131 dashboard/views.py:125 resume/models.py:309
+#: dashboard/registry.py:131 dashboard/views.py:125 resume/models.py:322
 #: templates/dashboard/base_dashboard.html:146
 msgid "Achievements"
 msgstr "دستاوردها"
 
-#: dashboard/registry.py:132 resume/models.py:308
+#: dashboard/registry.py:132 resume/models.py:321
 msgid "Achievement"
 msgstr "دستاورد"
 
-#: dashboard/registry.py:139 resume/models.py:302
+#: dashboard/registry.py:139 resume/models.py:315
 msgid "Achievement (English)"
 msgstr "دستاورد (انگلیسی)"
 
-#: dashboard/registry.py:140 resume/models.py:303
+#: dashboard/registry.py:140 resume/models.py:316
 msgid "Achievement (Persian)"
 msgstr "دستاورد (فارسی)"
 
-#: dashboard/registry.py:147 resume/models.py:204 resume/models.py:349
+#: dashboard/registry.py:147 resume/models.py:217 resume/models.py:370
 #: resume/views.py:258 templates/dashboard/base_dashboard.html:149
 #: templates/dashboard/overview.html:70
 #: templates/partials/navbar_public.html:16 templates/public/cv_print.html:129
 msgid "Projects"
 msgstr "پروژه‌ها"
 
-#: dashboard/registry.py:148 resume/models.py:348
+#: dashboard/registry.py:148 resume/models.py:369
 msgid "Project"
 msgstr "پروژه"
 
-#: dashboard/registry.py:156 resume/models.py:326
+#: dashboard/registry.py:156 resume/models.py:339
 #: templates/dashboard/message_detail.html:49
 msgid "Status"
 msgstr "وضعیت"
 
-#: dashboard/registry.py:157 resume/models.py:341
+#: dashboard/registry.py:157 resume/models.py:362
 msgid "Featured"
 msgstr "ویژه"
 
-#: dashboard/registry.py:166 dashboard/registry.py:167 resume/models.py:385
-#: resume/models.py:386 templates/dashboard/base_dashboard.html:152
+#: dashboard/registry.py:166 dashboard/registry.py:167 resume/models.py:406
+#: resume/models.py:407 templates/dashboard/base_dashboard.html:152
 #: templates/partials/navbar_public.html:17
 msgid "Education"
 msgstr "تحصیلات"
 
-#: dashboard/registry.py:173 resume/models.py:372
+#: dashboard/registry.py:173 resume/models.py:393
 msgid "Degree (English)"
 msgstr "مدرک (انگلیسی)"
 
-#: dashboard/registry.py:174 resume/models.py:373
+#: dashboard/registry.py:174 resume/models.py:394
 msgid "Degree (Persian)"
 msgstr "مدرک (فارسی)"
 
-#: dashboard/registry.py:175 resume/models.py:376
+#: dashboard/registry.py:175 resume/models.py:397
 msgid "Institution"
 msgstr "مؤسسه"
 
-#: dashboard/registry.py:184 dashboard/views.py:110 resume/models.py:406
+#: dashboard/registry.py:184 dashboard/views.py:110 resume/models.py:435
 #: templates/dashboard/base_dashboard.html:155
 #: templates/dashboard/overview.html:71
 msgid "Certifications"
 msgstr "گواهینامه‌ها"
 
-#: dashboard/registry.py:185 resume/models.py:405
+#: dashboard/registry.py:185 resume/models.py:434
 msgid "Certification"
 msgstr "گواهینامه"
 
-#: dashboard/registry.py:191 dashboard/registry.py:263 resume/models.py:395
-#: resume/models.py:459
+#: dashboard/registry.py:191 dashboard/registry.py:263 resume/models.py:416
+#: resume/models.py:496
 msgid "Name"
 msgstr "نام"
 
-#: dashboard/registry.py:192 resume/models.py:396
+#: dashboard/registry.py:192 resume/models.py:417
 msgid "Issuer"
 msgstr "صادرکننده"
 
-#: dashboard/registry.py:193 resume/models.py:397
+#: dashboard/registry.py:193 resume/models.py:418
 msgid "Issue date"
 msgstr "تاریخ صدور"
 
-#: dashboard/registry.py:194 resume/models.py:398
+#: dashboard/registry.py:194 resume/models.py:419
 #: templates/public/index.html:336
 msgid "Credential ID"
 msgstr "شناسه گواهینامه"
 
-#: dashboard/registry.py:201 dashboard/views.py:116 resume/models.py:206
-#: resume/models.py:427 templates/dashboard/base_dashboard.html:158
+#: dashboard/registry.py:201 dashboard/views.py:116 resume/models.py:219
+#: resume/models.py:464 templates/dashboard/base_dashboard.html:158
 msgid "Testimonials"
 msgstr "توصیه‌نامه‌ها"
 
-#: dashboard/registry.py:202 resume/models.py:426
+#: dashboard/registry.py:202 resume/models.py:463
 msgid "Testimonial"
 msgstr "توصیه‌نامه"
 
-#: dashboard/registry.py:208 resume/models.py:415
+#: dashboard/registry.py:208 resume/models.py:444
 msgid "Author"
 msgstr "نویسنده"
 
-#: dashboard/registry.py:209 resume/models.py:416
+#: dashboard/registry.py:209 resume/models.py:445
 msgid "Role and company"
 msgstr "نقش و شرکت"
 
-#: dashboard/registry.py:210 resume/models.py:419
+#: dashboard/registry.py:210 resume/models.py:448
 msgid "Date"
 msgstr "تاریخ"
 
-#: dashboard/registry.py:211 resume/models.py:421
+#: dashboard/registry.py:211 resume/models.py:458
 msgid "Published"
 msgstr "منتشرشده"
 
-#: dashboard/registry.py:218 resume/models.py:452
+#: dashboard/registry.py:218 resume/models.py:489
 #: templates/dashboard/base_dashboard.html:161
 msgid "Social links"
 msgstr "شبکه‌های اجتماعی"
 
-#: dashboard/registry.py:219 resume/models.py:451
+#: dashboard/registry.py:219 resume/models.py:488
 msgid "Social link"
 msgstr "شبکه اجتماعی"
 
-#: dashboard/registry.py:225 resume/models.py:442
+#: dashboard/registry.py:225 resume/models.py:479
 msgid "Platform"
 msgstr "پلتفرم"
 
-#: dashboard/registry.py:226 resume/models.py:443
+#: dashboard/registry.py:226 resume/models.py:480
 msgid "URL"
 msgstr "نشانی"
 
-#: dashboard/registry.py:234 resume/models.py:230
+#: dashboard/registry.py:234 resume/models.py:243
 #: templates/dashboard/base_dashboard.html:164
 #: templates/dashboard/overview.html:73
 msgid "Page sections"
 msgstr "بخش‌های صفحه"
 
-#: dashboard/registry.py:235 resume/models.py:229
+#: dashboard/registry.py:235 resume/models.py:242
 msgid "Page section"
 msgstr "بخش صفحه"
 
-#: dashboard/registry.py:243 resume/models.py:209
+#: dashboard/registry.py:243 resume/models.py:222
 msgid "Section"
 msgstr "بخش"
 
-#: dashboard/registry.py:244 resume/models.py:217
+#: dashboard/registry.py:244 resume/models.py:230
 msgid "Heading (English)"
 msgstr "عنوان (انگلیسی)"
 
-#: dashboard/registry.py:245 resume/models.py:220
+#: dashboard/registry.py:245 resume/models.py:233
 msgid "Heading (Persian)"
 msgstr "عنوان (فارسی)"
 
-#: dashboard/registry.py:252 resume/models.py:470
+#: dashboard/registry.py:252 resume/models.py:507
 #: templates/dashboard/base_dashboard.html:169
 #: templates/dashboard/overview.html:72
 msgid "Messages"
 msgstr "پیام‌ها"
 
-#: dashboard/registry.py:253 resume/forms.py:37 resume/models.py:462
-#: resume/models.py:469
+#: dashboard/registry.py:253 resume/forms.py:37 resume/models.py:499
+#: resume/models.py:506
 msgid "Message"
 msgstr "پیام"
 
-#: dashboard/registry.py:262 resume/forms.py:36 resume/models.py:461
+#: dashboard/registry.py:262 resume/forms.py:36 resume/models.py:498
 msgid "Subject"
 msgstr "موضوع"
 
-#: dashboard/registry.py:264 dashboard/views.py:81 resume/models.py:72
-#: resume/models.py:438 resume/models.py:460
+#: dashboard/registry.py:264 dashboard/views.py:81 resume/models.py:82
+#: resume/models.py:475 resume/models.py:497
 #: templates/dashboard/message_detail.html:35 templates/public/index.html:124
 msgid "Email"
 msgstr "ایمیل"
 
-#: dashboard/registry.py:265 resume/models.py:463
+#: dashboard/registry.py:265 resume/models.py:500
 #: templates/dashboard/message_detail.html:39
 msgid "Received"
 msgstr "دریافت"
@@ -310,12 +310,12 @@ msgstr "دریافت"
 msgid "Time of day"
 msgstr "زمان روز"
 
-#: dashboard/registry.py:267 resume/models.py:465
+#: dashboard/registry.py:267 resume/models.py:502
 #: templates/dashboard/message_detail.html:51
 msgid "Read"
 msgstr "خوانده‌شده"
 
-#: dashboard/views.py:77 resume/models.py:147
+#: dashboard/views.py:77 resume/models.py:152
 msgid "Profile photo"
 msgstr "عکس پروفایل"
 
@@ -323,7 +323,7 @@ msgstr "عکس پروفایل"
 msgid "EDIT: upload a professional photo."
 msgstr "ویرایش: یک عکس حرفه‌ای بارگذاری کنید."
 
-#: dashboard/views.py:79 resume/models.py:62
+#: dashboard/views.py:79 resume/models.py:72
 msgid "Full name"
 msgstr "نام کامل"
 
@@ -336,7 +336,7 @@ msgstr ""
 msgid "EDIT: add the email address employers should use."
 msgstr "ویرایش: نشانی ایمیلی را که کارفرمایان باید استفاده کنند اضافه کنید."
 
-#: dashboard/views.py:83 resume/models.py:73 templates/public/index.html:130
+#: dashboard/views.py:83 resume/models.py:83 templates/public/index.html:130
 msgid "Phone"
 msgstr "تلفن"
 
@@ -344,7 +344,7 @@ msgstr "تلفن"
 msgid "EDIT: add a phone number and enable its visibility."
 msgstr "ویرایش: شماره تلفن را اضافه کرده و نمایش آن را فعال کنید."
 
-#: dashboard/views.py:85 resume/models.py:437
+#: dashboard/views.py:85 resume/models.py:474
 msgid "Telegram"
 msgstr "تلگرام"
 
@@ -352,7 +352,7 @@ msgstr "تلگرام"
 msgid "EDIT: add a Telegram profile URL."
 msgstr "ویرایش: نشانی پروفایل تلگرام را اضافه کنید."
 
-#: dashboard/views.py:87 resume/models.py:436
+#: dashboard/views.py:87 resume/models.py:473
 msgid "LinkedIn"
 msgstr "لینکدین"
 
@@ -468,7 +468,7 @@ msgstr "رکورد حذف شد."
 msgid "Profile updated."
 msgstr "پروفایل به‌روزرسانی شد."
 
-#: dashboard/views.py:357 resume/models.py:113 resume/models.py:114
+#: dashboard/views.py:357 resume/models.py:118 resume/models.py:119
 #: resume/views.py:93 templates/dashboard/base_dashboard.html:105
 #: templates/dashboard/base_dashboard.html:133
 msgid "Profile"
@@ -478,7 +478,7 @@ msgstr "پروفایل"
 msgid "Site settings updated."
 msgstr "تنظیمات سایت به‌روزرسانی شد."
 
-#: dashboard/views.py:370 resume/models.py:505 resume/models.py:506
+#: dashboard/views.py:370 resume/models.py:550 resume/models.py:551
 #: templates/dashboard/base_dashboard.html:173
 #: templates/dashboard/overview.html:74
 msgid "Site settings"
@@ -492,7 +492,7 @@ msgstr "به‌عنوان خوانده‌شده علامت زده شد."
 msgid "Marked as unread."
 msgstr "به‌عنوان خوانده‌نشده علامت زده شد."
 
-#: dashboard/views.py:421 resume/models.py:170
+#: dashboard/views.py:421 resume/models.py:175
 #: templates/dashboard/base_dashboard.html:109
 #: templates/dashboard/base_dashboard.html:176
 #: templates/dashboard/security.html:4 templates/dashboard/security.html:9
@@ -798,390 +798,410 @@ msgstr "پیام خود را اینجا بنویسید…"
 msgid "Please write at least 10 characters."
 msgstr "لطفاً حداقل ۱۰ کاراکتر بنویسید."
 
-#: resume/models.py:61
+#: resume/models.py:64
 msgid "Photo"
 msgstr "عکس"
 
-#: resume/models.py:63
+#: resume/models.py:68
+msgid ""
+"Any image is center-cropped and converted automatically to a 512 × 512 px "
+"square JPEG. Best: a clear headshot at 800 × 800 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG مربعی ۵۱۲ × ۵۱۲ پیکسل تبدیل می‌شود. بهترین گزینه: عکس چهرهٔ واضح با اندازهٔ ۸۰۰ × ۸۰۰ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:73
 msgid "Job title (English)"
 msgstr "عنوان شغلی (انگلیسی)"
 
-#: resume/models.py:64
+#: resume/models.py:74
 msgid "Job title (Persian)"
 msgstr "عنوان شغلی (فارسی)"
 
-#: resume/models.py:65
+#: resume/models.py:75
 msgid "Tagline (English)"
 msgstr "شعار (انگلیسی)"
 
-#: resume/models.py:66
+#: resume/models.py:76
 msgid "Tagline (Persian)"
 msgstr "شعار (فارسی)"
 
-#: resume/models.py:67 resume/models.py:328
+#: resume/models.py:77 resume/models.py:341
 msgid "Summary (English)"
 msgstr "خلاصه (انگلیسی)"
 
-#: resume/models.py:68 resume/models.py:329
+#: resume/models.py:78 resume/models.py:342
 msgid "Summary (Persian)"
 msgstr "خلاصه (فارسی)"
 
-#: resume/models.py:70 resume/models.py:282
+#: resume/models.py:80 resume/models.py:295
 msgid "Location (English)"
 msgstr "موقعیت مکانی (انگلیسی)"
 
-#: resume/models.py:71 resume/models.py:283
+#: resume/models.py:81 resume/models.py:296
 msgid "Location (Persian)"
 msgstr "موقعیت مکانی (فارسی)"
 
-#: resume/models.py:74
+#: resume/models.py:84
 msgid "Show phone number"
 msgstr "نمایش شماره تلفن"
 
-#: resume/models.py:76
+#: resume/models.py:86
 msgid "Telegram URL"
 msgstr "نشانی تلگرام"
 
-#: resume/models.py:77
+#: resume/models.py:87
 msgid "GitHub URL"
 msgstr "نشانی گیت‌هاب"
 
-#: resume/models.py:78
+#: resume/models.py:88
 msgid "LinkedIn URL"
 msgstr "نشانی لینکدین"
 
-#: resume/models.py:79
+#: resume/models.py:89
 msgid "Website URL"
 msgstr "نشانی وب‌سایت"
 
-#: resume/models.py:81
+#: resume/models.py:91
 msgid "Open to work badge"
 msgstr "نشان آماده به کار"
 
-#: resume/models.py:82 templates/public/index.html:52
+#: resume/models.py:92 templates/public/index.html:52
 msgid "Available from"
 msgstr "آماده از تاریخ"
 
-#: resume/models.py:83
+#: resume/models.py:93
 msgid "Open to remote work"
 msgstr "آماده کار دورکاری"
 
-#: resume/models.py:84 templates/public/index.html:44
+#: resume/models.py:94 templates/public/index.html:44
 msgid "Willing to relocate"
 msgstr "تمایل به جابه‌جایی"
 
-#: resume/models.py:87 resume/views.py:252
+#: resume/models.py:97 resume/views.py:252
 msgid "Years in IT"
 msgstr "سال‌های فعالیت در IT"
 
-#: resume/models.py:90
+#: resume/models.py:100
 msgid "Used for the headline 'years in IT' statistic."
 msgstr "برای آمار سرصفحه «سال‌های فعالیت در IT» استفاده می‌شود."
 
-#: resume/models.py:93
+#: resume/models.py:103
 msgid "Insurance record (years)"
 msgstr "سابقه بیمه (سال)"
 
-#: resume/models.py:96
+#: resume/models.py:106
 msgid "Private by default; shown only when the toggle is on."
 msgstr "به‌طور پیش‌فرض خصوصی است؛ فقط با روشن بودن گزینه نمایش داده می‌شود."
 
-#: resume/models.py:98
+#: resume/models.py:108
 msgid "Show insurance record"
 msgstr "نمایش سابقه بیمه"
 
-#: resume/models.py:100
+#: resume/models.py:110
 msgid "Contact hours from"
 msgstr "ساعات تماس از"
 
-#: resume/models.py:101
+#: resume/models.py:111
 msgid "Contact hours to"
 msgstr "ساعات تماس تا"
 
-#: resume/models.py:103
+#: resume/models.py:113
 msgid "CV (PDF)"
 msgstr "رزومه (PDF)"
 
-#: resume/models.py:105
-msgid "Show skills section"
-msgstr "نمایش بخش مهارت‌ها"
-
-#: resume/models.py:106
-msgid "Show experience section"
-msgstr "نمایش بخش سابقه کاری"
-
-#: resume/models.py:107
-msgid "Show projects section"
-msgstr "نمایش بخش پروژه‌ها"
-
-#: resume/models.py:108
-msgid "Show testimonials section"
-msgstr "نمایش بخش توصیه‌نامه‌ها"
-
-#: resume/models.py:110
+#: resume/models.py:115
 msgid "Updated at"
 msgstr "آخرین به‌روزرسانی"
 
-#: resume/models.py:148
+#: resume/models.py:153
 msgid "Professional summary"
 msgstr "خلاصه حرفه‌ای"
 
-#: resume/models.py:149
+#: resume/models.py:154
 msgid "At least three skills"
 msgstr "حداقل سه مهارت"
 
-#: resume/models.py:150
+#: resume/models.py:155
 msgid "Experience with achievements"
 msgstr "سابقه کاری همراه با دستاورد"
 
-#: resume/models.py:151
+#: resume/models.py:156
 msgid "At least one project"
 msgstr "حداقل یک پروژه"
 
-#: resume/models.py:152
+#: resume/models.py:157
 msgid "GitHub link"
 msgstr "پیوند گیت‌هاب"
 
-#: resume/models.py:153
+#: resume/models.py:158
 msgid "Email or phone"
 msgstr "ایمیل یا تلفن"
 
-#: resume/models.py:164 resume/models.py:245
+#: resume/models.py:169 resume/models.py:258
 msgid "Infrastructure"
 msgstr "زیرساخت"
 
-#: resume/models.py:165 resume/models.py:247
+#: resume/models.py:170 resume/models.py:260
 msgid "Networking"
 msgstr "شبکه"
 
-#: resume/models.py:166
+#: resume/models.py:171
 msgid "Web development"
 msgstr "توسعه وب"
 
-#: resume/models.py:167
+#: resume/models.py:172
 msgid "AI / RAG"
 msgstr "هوش مصنوعی / RAG"
 
-#: resume/models.py:168 resume/models.py:249
+#: resume/models.py:173 resume/models.py:262
 msgid "Automation"
 msgstr "اتوماسیون"
 
-#: resume/models.py:169 resume/models.py:250
+#: resume/models.py:174 resume/models.py:263
 msgid "Tools"
 msgstr "ابزارها"
 
-#: resume/models.py:171
+#: resume/models.py:176
 msgid "Database"
 msgstr "پایگاه داده"
 
-#: resume/models.py:172
+#: resume/models.py:177
 msgid "Web / Cloud"
 msgstr "وب / ابر"
 
-#: resume/models.py:173
+#: resume/models.py:178
 msgid "General"
 msgstr "عمومی"
 
-#: resume/models.py:180 resume/models.py:284 resume/models.py:330
-#: resume/models.py:379
+#: resume/models.py:185 resume/models.py:297 resume/models.py:343
+#: resume/models.py:400
 msgid "Description (English)"
 msgstr "توضیحات (انگلیسی)"
 
-#: resume/models.py:181 resume/models.py:285 resume/models.py:331
-#: resume/models.py:380
+#: resume/models.py:186 resume/models.py:298 resume/models.py:344
+#: resume/models.py:401
 msgid "Description (Persian)"
 msgstr "توضیحات (فارسی)"
 
-#: resume/models.py:183 resume/models.py:338 resume/models.py:400
+#: resume/models.py:189 resume/models.py:352 resume/models.py:422
 msgid "Image"
 msgstr "تصویر"
 
-#: resume/models.py:200 templates/partials/navbar_public.html:12
+#: resume/models.py:193
+msgid ""
+"Any image is center-cropped and converted automatically to an 800 × 450 px "
+"(16:9) JPEG. Best: a landscape image at 1200 × 675 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG افقی ۸۰۰ × ۴۵۰ پیکسل (۱۶:۹) تبدیل می‌شود. بهترین گزینه: تصویر افقی با اندازهٔ ۱۲۰۰ × ۶۷۵ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:213 templates/partials/navbar_public.html:12
 msgid "About"
 msgstr "درباره"
 
-#: resume/models.py:205 resume/views.py:119 templates/public/cv_print.html:102
+#: resume/models.py:218 resume/views.py:119 templates/public/cv_print.html:102
 msgid "Education & certifications"
 msgstr "تحصیلات و گواهینامه‌ها"
 
-#: resume/models.py:207 resume/views.py:128
+#: resume/models.py:220 resume/views.py:128
 #: templates/partials/navbar_public.html:18
 msgid "Contact"
 msgstr "تماس"
 
-#: resume/models.py:212
+#: resume/models.py:225
 msgid "Kicker (English)"
 msgstr "برچسب بالای عنوان (انگلیسی)"
 
-#: resume/models.py:213
+#: resume/models.py:226
 msgid "Small label above the heading. Leave blank to use the default."
 msgstr "برچسب کوچک بالای عنوان. برای استفاده از متن پیش‌فرض خالی بگذارید."
 
-#: resume/models.py:215
+#: resume/models.py:228
 msgid "Kicker (Persian)"
 msgstr "برچسب بالای عنوان (فارسی)"
 
-#: resume/models.py:218
+#: resume/models.py:231
 msgid "Leave blank to use the default heading."
 msgstr "برای استفاده از عنوان پیش‌فرض خالی بگذارید."
 
-#: resume/models.py:222
+#: resume/models.py:235
 msgid "Subtitle (English)"
 msgstr "زیرعنوان (انگلیسی)"
 
-#: resume/models.py:223
+#: resume/models.py:236
 msgid "Optional text below the heading. Leave blank to use the default."
 msgstr "متن اختیاری زیر عنوان. برای استفاده از متن پیش‌فرض خالی بگذارید."
 
-#: resume/models.py:225
+#: resume/models.py:238
 msgid "Subtitle (Persian)"
 msgstr "زیرعنوان (فارسی)"
 
-#: resume/models.py:246
+#: resume/models.py:259
 msgid "Backend"
 msgstr "بک‌اند"
 
-#: resume/models.py:248
+#: resume/models.py:261
 msgid "AI"
 msgstr "هوش مصنوعی"
 
-#: resume/models.py:261
+#: resume/models.py:274
 msgid "1 (basic) to 5 (expert)"
 msgstr "۱ (مقدماتی) تا ۵ (حرفه‌ای)"
 
-#: resume/models.py:264
+#: resume/models.py:277
 msgid "Note (English)"
 msgstr "یادداشت (انگلیسی)"
 
-#: resume/models.py:265
+#: resume/models.py:278
 msgid "Note (Persian)"
 msgstr "یادداشت (فارسی)"
 
-#: resume/models.py:279
+#: resume/models.py:292
 msgid "Role (Persian)"
 msgstr "نقش (فارسی)"
 
-#: resume/models.py:286
+#: resume/models.py:299
 msgid "Current role"
 msgstr "نقش کنونی"
 
-#: resume/models.py:317
+#: resume/models.py:330
 msgid "In progress"
 msgstr "در حال انجام"
 
-#: resume/models.py:318
+#: resume/models.py:331
 msgid "Completed"
 msgstr "تکمیل‌شده"
 
-#: resume/models.py:324
+#: resume/models.py:337
 msgid "Slug"
 msgstr "شناسه"
 
-#: resume/models.py:333
+#: resume/models.py:346
 msgid "Tech stack"
 msgstr "فناوری‌ها"
 
-#: resume/models.py:336
+#: resume/models.py:349
 msgid "Comma-separated tags, for example: Django, Python, RAG"
 msgstr "برچسب‌ها با کاما جدا شوند، برای مثال: Django، Python، RAG"
 
-#: resume/models.py:339
+#: resume/models.py:356
+msgid ""
+"Any image is center-cropped and converted automatically to a 1200 × 675 px "
+"(16:9) JPEG. Best: a landscape screenshot at 1600 × 900 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG افقی ۱۲۰۰ × ۶۷۵ پیکسل (۱۶:۹) تبدیل می‌شود. بهترین گزینه: اسکرین‌شات افقی با اندازهٔ ۱۶۰۰ × ۹۰۰ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:360
 msgid "Repository URL"
 msgstr "نشانی مخزن"
 
-#: resume/models.py:340
+#: resume/models.py:361
 msgid "Live URL"
 msgstr "نشانی نسخه زنده"
 
-#: resume/models.py:374
+#: resume/models.py:395
 msgid "Field (English)"
 msgstr "رشته (انگلیسی)"
 
-#: resume/models.py:375
+#: resume/models.py:396
 msgid "Field (Persian)"
 msgstr "رشته (فارسی)"
 
-#: resume/models.py:399
+#: resume/models.py:420
 msgid "Verification URL"
 msgstr "نشانی اعتبارسنجی"
 
-#: resume/models.py:417
+#: resume/models.py:426
+msgid ""
+"Any image is center-cropped and converted automatically to an 800 × 450 px "
+"(16:9) JPEG. Best: a horizontal scan at 1000 × 563 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG افقی ۸۰۰ × ۴۵۰ پیکسل (۱۶:۹) تبدیل می‌شود. بهترین گزینه: تصویر یا اسکن افقی گواهی‌نامه با اندازهٔ ۱۰۰۰ × ۵۶۳ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:446
 msgid "Quote (English)"
 msgstr "نقل‌قول (انگلیسی)"
 
-#: resume/models.py:418
+#: resume/models.py:447
 msgid "Quote (Persian)"
 msgstr "نقل‌قول (فارسی)"
 
-#: resume/models.py:420
+#: resume/models.py:450
 msgid "Avatar"
 msgstr "تصویر نمایه"
 
-#: resume/models.py:435
+#: resume/models.py:454
+msgid ""
+"Any image is center-cropped and converted automatically to a 256 × 256 px "
+"square JPEG. Best: a square headshot at 512 × 512 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG مربعی ۲۵۶ × ۲۵۶ پیکسل تبدیل می‌شود. بهترین گزینه: عکس چهرهٔ مربعی با اندازهٔ ۵۱۲ × ۵۱۲ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:472
 msgid "GitHub"
 msgstr "گیت‌هاب"
 
-#: resume/models.py:439
+#: resume/models.py:476
 msgid "Website"
 msgstr "وب‌سایت"
 
-#: resume/models.py:464 templates/dashboard/message_detail.html:44
+#: resume/models.py:501 templates/dashboard/message_detail.html:44
 msgid "IP address"
 msgstr "نشانی IP"
 
-#: resume/models.py:479
+#: resume/models.py:516
 msgid "Site name (English)"
 msgstr "نام سایت (انگلیسی)"
 
-#: resume/models.py:480
+#: resume/models.py:517
 msgid "Site name (Persian)"
 msgstr "نام سایت (فارسی)"
 
-#: resume/models.py:482
+#: resume/models.py:519
 msgid "Meta description (English)"
 msgstr "توضیحات متا (انگلیسی)"
 
-#: resume/models.py:485
+#: resume/models.py:522
 msgid "Meta description (Persian)"
 msgstr "توضیحات متا (فارسی)"
 
-#: resume/models.py:487
+#: resume/models.py:525
 msgid "Social share image"
 msgstr "تصویر اشتراک‌گذاری"
 
-#: resume/models.py:488
+#: resume/models.py:529
+msgid ""
+"Any image is center-cropped and converted automatically to a 1200 × 630 px "
+"JPEG for social sharing. Best: a landscape image at 1200 × 630 px or larger."
+msgstr "هر تصویری به‌طور خودکار از مرکز برش خورده و به JPEG ۱۲۰۰ × ۶۳۰ پیکسل برای اشتراک‌گذاری در شبکه‌های اجتماعی تبدیل می‌شود. بهترین گزینه: تصویر افقی ۱۲۰۰ × ۶۳۰ پیکسل یا بزرگ‌تر."
+
+#: resume/models.py:533
 msgid "Footer note (English)"
 msgstr "یادداشت پاورقی (انگلیسی)"
 
-#: resume/models.py:489
+#: resume/models.py:534
 msgid "Footer note (Persian)"
 msgstr "یادداشت پاورقی (فارسی)"
 
-#: resume/models.py:491
+#: resume/models.py:536
 msgid "Accent color"
 msgstr "رنگ تأکیدی"
 
-#: resume/models.py:494
+#: resume/models.py:539
 msgid "Hex color, for example #2563eb"
 msgstr "رنگ هگز، برای مثال #2563eb"
 
-#: resume/models.py:497
+#: resume/models.py:542
 msgid "Default language"
 msgstr "زبان پیش‌فرض"
 
-#: resume/models.py:499
+#: resume/models.py:544
 msgid "Automatic (IP based)"
 msgstr "خودکار (بر اساس IP)"
 
-#: resume/models.py:499
+#: resume/models.py:544
 msgid "Persian"
 msgstr "فارسی"
 
-#: resume/models.py:499
+#: resume/models.py:544
 msgid "English"
 msgstr "انگلیسی"
 
-#: resume/models.py:502
+#: resume/models.py:547
 msgid "Contact email"
 msgstr "ایمیل تماس"
 
@@ -1197,7 +1217,8 @@ msgstr "چه کارهایی می‌توانم انجام دهم"
 msgid ""
 "Services and capabilities I deliver from infrastructure to production web "
 "applications."
-msgstr "خدمات و توانمندی‌هایی که از زیرساخت تا وب‌اپلیکیشن‌های عملیاتی ارائه می‌دهم."
+msgstr ""
+"خدمات و توانمندی‌هایی که از زیرساخت تا وب‌اپلیکیشن‌های عملیاتی ارائه می‌دهم."
 
 #: resume/views.py:104
 msgid "Skills matrix"
@@ -1374,23 +1395,23 @@ msgstr "علامت‌گذاری به‌عنوان خوانده‌نشده"
 msgid "Edit"
 msgstr "ویرایش"
 
-#: templates/dashboard/list.html:102
+#: templates/dashboard/list.html:103
 msgid "Are you sure you want to delete this record?"
 msgstr "آیا از حذف این رکورد مطمئن هستید؟"
 
-#: templates/dashboard/list.html:104 templates/dashboard/message_detail.html:69
+#: templates/dashboard/list.html:105 templates/dashboard/message_detail.html:69
 msgid "Delete"
 msgstr "حذف"
 
-#: templates/dashboard/list.html:113
+#: templates/dashboard/list.html:115
 msgid "No records yet. Add the first one."
 msgstr "هنوز رکوردی نیست. اولین مورد را اضافه کنید."
 
-#: templates/dashboard/list.html:119
+#: templates/dashboard/list.html:121
 msgid "No rows match the active filters."
 msgstr "هیچ ردیفی با فیلترهای فعال مطابقت ندارد."
 
-#: templates/dashboard/list.html:127
+#: templates/dashboard/list.html:129
 msgid "Pagination"
 msgstr "صفحه‌بندی"
 
